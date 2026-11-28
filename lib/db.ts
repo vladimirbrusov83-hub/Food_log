@@ -230,25 +230,37 @@ export async function getRecentFoods(limit = 20): Promise<RecentFood[]> {
 
 /**
  * Every word has to appear in the name, brand or store, so "aldi greek yogurt"
- * finds Friendly Farms. `store` narrows to one shop's products.
+ * finds Friendly Farms. `store` narrows to one shop's products. If that finds
+ * nothing, one word may miss.
  */
 export async function searchFoods(query: string, limit = 40, store: string | null = null): Promise<Food[]> {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6);
   if (!words.length) return [];
   const patterns = words.map((w) => `%${w}%`);
-  const rows = (await sql`
-    SELECT * FROM foods
-     WHERE (SELECT bool_and(lower(name || ' ' || coalesce(brand, '') || ' ' || coalesce(store, '')) LIKE p)
-              FROM unnest(${patterns}::text[]) AS p)
-       AND (${store}::text IS NULL OR store = ${store})
+  const rows = await searchRows(patterns, words, limit, store, words.length);
+  // One extra word the product doesn't carry ("organic", "lean") used to empty
+  // the list. Nothing found → allow one word to miss, best matches first.
+  if (!rows.length && words.length > 1) return withServings(await searchRows(patterns, words, limit, store, words.length - 1));
+  return withServings(rows);
+}
+
+async function searchRows(patterns: string[], words: string[], limit: number, store: string | null, need: number): Promise<FoodRow[]> {
+  return (await sql`
+    SELECT * FROM (
+      SELECT *, (SELECT count(*) FROM unnest(${patterns}::text[]) AS p
+                  WHERE lower(name || ' ' || coalesce(brand, '') || ' ' || coalesce(store, '')) LIKE p) AS hits
+        FROM foods
+       WHERE (${store}::text IS NULL OR store = ${store})
+    ) f
+     WHERE hits >= ${need}
      ORDER BY
+       hits DESC,
        -- A name that starts with what he typed beats one that merely contains it.
        (lower(name) LIKE ${words[0] + "%"}) DESC,
        -- His own foods, then the store-brand products he buys, then the generic library.
        (source IN ('off', 'manual')) DESC, (source = 'store') DESC,
        length(name), name
      LIMIT ${limit}`) as FoodRow[];
-  return withServings(rows);
 }
 
 /** Which stores have products loaded — the add screen only shows those tabs. */

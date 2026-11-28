@@ -28,7 +28,7 @@ export function cleanServingLabel(label: string): string | null {
   return `${n} ${name}`;
 }
 
-export function usableServings<T extends { label: string }>(list: T[]): T[] {
+export function usableServings<T extends { label: string; grams: number }>(list: T[]): T[] {
   const out: T[] = [];
   const seen = new Set<string>();
   for (const s of list) {
@@ -37,7 +37,10 @@ export function usableServings<T extends { label: string }>(list: T[]): T[] {
     seen.add(label.toLowerCase());
     out.push({ ...s, label });
   }
-  return out;
+  // A store product's "1 pack" is the whole package. When that is several of its
+  // own servings (a 340 g box of pasta = 1,200 kcal), say so on the button.
+  const smallest = Math.min(...out.filter((s) => s.label !== "1 pack").map((s) => s.grams));
+  return out.map((s) => (s.label === "1 pack" && s.grams > smallest * 2.5 ? { ...s, label: "1 whole pack" } : s));
 }
 
 /** Quantities like 0.5, 1, 1.5 — never "1.5000001". */

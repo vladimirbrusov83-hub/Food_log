@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { adoptOffProduct, resolveBarcode, saveFood } from "@/app/actions";
 import { FoodForm } from "./food-form";
 import type { OffProduct } from "@/lib/off";
+import type { Food } from "@/lib/types";
 import { Button, Card, inputClass } from "./ui";
 
 /**
@@ -25,6 +26,7 @@ type Phase =
   | { k: "scanning" }
   | { k: "looking"; barcode: string }
   | { k: "unknown"; barcode: string }
+  | { k: "suspect"; product: OffProduct }
   | { k: "error"; message: string };
 
 type Detector = { detect: (s: CanvasImageSource) => Promise<{ rawValue: string }[]> };
@@ -72,6 +74,10 @@ export function Scanner({ day, meal }: { day: string; meal: string }) {
     const result = await resolveBarcode(barcode);
     if (result.status === "known") {
       router.push(`/add/${result.food.id}?d=${day}&meal=${encodeURIComponent(meal)}`);
+      return;
+    }
+    if (result.status === "found" && result.product.problem) {
+      setPhase({ k: "suspect", product: result.product });
       return;
     }
     if (result.status === "found") {
@@ -165,6 +171,9 @@ export function Scanner({ day, meal }: { day: string; meal: string }) {
   if (phase.k === "unknown") {
     return <UnknownBarcode barcode={phase.barcode} day={day} meal={meal} />;
   }
+  if (phase.k === "suspect") {
+    return <SuspectProduct product={phase.product} day={day} meal={meal} />;
+  }
 
   return (
     <div className="space-y-4">
@@ -236,6 +245,35 @@ function UnknownBarcode(
         <p className="tnum mt-2 text-xs text-ink-faint">Barcode {barcode}</p>
       </Card>
       <FoodForm action={saveFood} hidden={{ barcode, day, meal }} submitLabel="Save and choose amount" />
+    </div>
+  );
+}
+
+/**
+ * Found in Open Food Facts, but the numbers fail the same checks the store
+ * foods went through — usually a per-serving value typed into the per-100 g box.
+ * The form opens with OFF's numbers so only the wrong ones need retyping.
+ */
+function SuspectProduct(
+  { product: p, day, meal }: { product: OffProduct; day: string; meal: string },
+) {
+  const food: Food = {
+    id: 0, name: p.name, brand: p.brand, barcode: p.barcode,
+    kcal: p.kcal, protein: p.protein, carb: p.carb, fat: p.fat, fiber: p.fiber,
+    source: "off", store: null,
+    servings: p.servingGrams ? [{ id: 0, label: p.servingLabel, grams: p.servingGrams }] : [],
+  };
+  return (
+    <div className="space-y-4">
+      <Card className="p-5">
+        <p className="font-semibold">Check the numbers</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-dim">
+          Open Food Facts has this product, but its numbers don&apos;t add up: {p.problem}.
+          Compare them with the label before saving.
+        </p>
+        <p className="tnum mt-2 text-xs text-ink-faint">Barcode {p.barcode}</p>
+      </Card>
+      <FoodForm action={saveFood} hidden={{ barcode: p.barcode, day, meal }} food={food} submitLabel="Save and choose amount" />
     </div>
   );
 }

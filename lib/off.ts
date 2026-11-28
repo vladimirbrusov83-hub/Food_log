@@ -28,7 +28,28 @@ export type OffProduct = {
   servingGrams: number | null;
   /** The label's own name for that serving: "1 container", else "1 serving". */
   servingLabel: string;
+  /** Why the numbers can't be trusted as they are, or null when they pass. */
+  problem: string | null;
 };
+
+/**
+ * The same checks the store-food build runs (scripts/build-store-foods.mjs).
+ * OFF is crowd-typed; a scan that fails one goes to the form with the numbers
+ * filled in and the reason shown, instead of straight into the library.
+ */
+export function checkNumbers(n: { kcal: number; protein: number; carb: number; fat: number; fiber?: number | null }): string | null {
+  if ([n.kcal, n.protein, n.carb, n.fat].some((x) => x < 0)) return "one of them is negative";
+  if (n.kcal > 902) return `${Math.round(n.kcal)} kcal per 100 g is more than pure fat`;
+  if (n.protein + n.carb + n.fat > 101) return "fat, carbs and protein come to more than 100 g in 100 g";
+  const est = n.protein * 4 + n.carb * 4 + n.fat * 9;
+  if (Math.abs(est - n.kcal) > Math.max(40, n.kcal * 0.3))
+    return `${Math.round(n.kcal)} kcal per 100 g, but its fat, carbs and protein add up to ${Math.round(est)}`;
+  if (n.fiber != null && n.fiber > n.carb + 0.5) return "there is more fiber than total carbs";
+  return null;
+}
+
+/** Over 500 g is a whole tub someone typed as the serving, not a serving. */
+const sensibleServing = (g: number | null) => (g !== null && g > 0 && g <= 500 ? g : null);
 
 /** Volume and imperial words; a serving named in them is just "1 serving". */
 const VOLUME = /\b(cups?|oz|onz|oza|ozs|ounces?|fl|lbs?|pints?|quarts?|gallons?|tbsp|tablespoons?|tsp|teaspoons?|ml|l)\b/i;
@@ -87,8 +108,9 @@ function toProduct(barcode: string, p: Record<string, unknown>): OffProduct | nu
     kcal: Math.round(kcal),
     protein, carb, fat,
     fiber: num(n["fiber_100g"]),   // null, not 0, when OFF doesn't know
-    servingGrams: num(p.serving_quantity) ?? parseServingGrams(p.serving_size as string | undefined),
+    servingGrams: sensibleServing(num(p.serving_quantity) ?? parseServingGrams(p.serving_size as string | undefined)),
     servingLabel: parseServingLabel(p.serving_size as string | undefined),
+    problem: checkNumbers({ kcal, protein, carb, fat, fiber: num(n["fiber_100g"]) }),
   };
 }
 

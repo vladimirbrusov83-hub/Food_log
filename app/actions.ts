@@ -228,7 +228,9 @@ export async function searchEverything(query: string, store: string | null = nul
   const seen = new Set(mine.map((f) => f.barcode).filter(Boolean));
   return {
     mine,
-    off: off.filter((p) => !seen.has(p.barcode)).slice(0, 10),
+    // A crowd-typed product whose numbers don't add up is left out of search;
+    // scanning it still works, and lands on the form with the reason shown.
+    off: off.filter((p) => !seen.has(p.barcode) && !p.problem).slice(0, 10),
   };
 }
 
