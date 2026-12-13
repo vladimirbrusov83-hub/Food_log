@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { deleteEntryInPlace, moveEntryToMeal, removeMeal } from "@/app/actions";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
+import { digestHours, hoursText } from "@/lib/digest";
 import { portionText } from "@/lib/servings";
 import type { Entry, Meal } from "@/lib/types";
 import { MacroInline } from "./macro-bar";
@@ -29,6 +30,8 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
   const entries = meal.entries.filter((e) => !gone.includes(e.id));
   const empty = entries.length === 0;
   const total = sumMacros(entries.map((e) => forGrams(e, e.grams)));
+  const digest = empty ? 0 : digestHours(total.kcal);
+  const doneAt = useDoneAt(entries, day, digest);
 
   // Fresh data from the server replaces the optimistic hiding — otherwise a
   // food moved out and back again would stay hidden. A meal that just got
@@ -118,6 +121,11 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
                 <MacroInline m={total} />
               </span>
             )}
+            {!empty && (
+              <span className="block text-[0.8125rem] text-ink-faint">
+                Approx. digested in {hoursText(digest)}{doneAt ? ` · at ${doneAt}` : ""}
+              </span>
+            )}
           </span>
           {!empty && (
             <Icon name="chevron"
@@ -179,4 +187,25 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
       )}
     </Card>
   );
+}
+
+/**
+ * Clock time the meal should be digested by: the last food's log time plus
+ * the estimate. Only when that food was logged on the day being shown — a
+ * breakfast typed in that evening has no real eating time. Worked out after
+ * mount, in the phone's own timezone (the server is UTC).
+ */
+function useDoneAt(entries: Entry[], day: string, hours: number): string | null {
+  const [text, setText] = useState<string | null>(null);
+  const last = entries.reduce<string | undefined>(
+    (a, e) => (e.loggedAt && (!a || e.loggedAt > a) ? e.loggedAt : a), undefined);
+  useEffect(() => {
+    if (!last || !hours) return setText(null);
+    const t = new Date(last);
+    const local = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    if (local !== day) return setText(null);
+    const done = new Date(t.getTime() + hours * 3600_000);
+    setText(done.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s/g, "").toLowerCase());
+  }, [last, day, hours]);
+  return text;
 }

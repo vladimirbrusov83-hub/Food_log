@@ -30,6 +30,8 @@ export type Entry = Macros & {
   /** "1 slice" and 2 when logged as servings; both null when logged in grams. */
   servingLabel: string | null;
   servingQty: number | null;
+  /** When it was logged (ISO). Only the day screen loads it. */
+  loggedAt?: string;
 };
 
 /** How much of a food: grams always, plus the serving it was picked as, if any. */

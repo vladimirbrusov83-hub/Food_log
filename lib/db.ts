@@ -65,7 +65,8 @@ export async function getDay(day: string): Promise<Meal[]> {
     SELECT m.id, m.name, m.sort_index,
            e.id AS entry_id, e.food_id, e.name AS entry_name, e.brand, e.grams,
            e.serving_label, e.serving_qty,
-           e.kcal_100g, e.protein_100g, e.carb_100g, e.fat_100g, e.fiber_100g
+           e.kcal_100g, e.protein_100g, e.carb_100g, e.fat_100g, e.fiber_100g,
+           e.created_at
       FROM day_meals m
       LEFT JOIN entries e ON e.day_meal_id = m.id
      WHERE m.day = ${day}
@@ -80,7 +81,7 @@ export async function getDay(day: string): Promise<Meal[]> {
     food_id: number | null; entry_name: string; brand: string | null; grams: number;
     serving_label: string | null; serving_qty: number | null;
     kcal_100g: number; protein_100g: number; carb_100g: number;
-    fat_100g: number; fiber_100g: number | null;
+    fat_100g: number; fiber_100g: number | null; created_at: Date | string | null;
   }[]) {
     const meal = meals.get(r.name) ?? { id: null, name: r.name, sortIndex: r.sort_index, entries: [] };
     meal.id = Number(r.id);
@@ -92,6 +93,7 @@ export async function getDay(day: string): Promise<Meal[]> {
         servingLabel: r.serving_label, servingQty: r.serving_qty,
         kcal: r.kcal_100g, protein: r.protein_100g, carb: r.carb_100g,
         fat: r.fat_100g, fiber: r.fiber_100g,
+        loggedAt: r.created_at ? new Date(r.created_at).toISOString() : undefined,
       });
     }
     meals.set(r.name, meal);
