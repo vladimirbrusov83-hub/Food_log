@@ -18,13 +18,15 @@ type Mode = "serving" | "grams";
  * action, hidden fields and button text all come from the caller.
  */
 export function PortionForm(
-  { food, initial, action, hidden, submitLabel, children }:
+  { food, initial, action, hidden, submitLabel, servingsOnly = false, children }:
   {
     food: Pick<Food, "kcal" | "protein" | "carb" | "fat" | "fiber" | "servings">;
     initial: Portion | null;
     action: (fd: FormData) => void | Promise<void>;
     hidden: Record<string, string | number>;
     submitLabel: string;
+    /** No Grams tab: a quick add has no real weight to type. */
+    servingsOnly?: boolean;
     children?: React.ReactNode;
   },
 ) {
@@ -44,6 +46,14 @@ export function PortionForm(
   const valid = Number.isFinite(total) && total > 0;
   const m = forGrams(food, valid ? total : 0);
 
+  // A typo check, not a judgement: 1500 g of peanut butter or "30" servings
+  // asks once. The second tap at the same amount goes through.
+  // An amount he already had before (last time's, or the entry being edited) is not asked about.
+  const same = !!initial && Math.abs(initial.grams - total) < 0.05;
+  const huge = valid && !same && (m.kcal >= 1500 || (mode === "serving" && qtyNum >= 20));
+  const [askedAt, setAskedAt] = useState<number | null>(null);
+  const asking = huge && askedAt === total;
+
   function switchTo(next: Mode) {
     if (next === mode || !serving) return;
     // Carry the amount across, so switching never loses what he typed.
@@ -60,7 +70,8 @@ export function PortionForm(
   };
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} className="space-y-4"
+          onSubmit={(e) => { if (huge && askedAt !== total) { e.preventDefault(); setAskedAt(total); } }}>
       {Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <input type="hidden" name="grams" value={valid ? String(Math.round(total * 10) / 10) : ""} />
       {mode === "serving" && serving && (
@@ -101,7 +112,7 @@ export function PortionForm(
       </Card>
 
       <Card className="p-5">
-        {servings.length > 0 && (
+        {servings.length > 0 && !servingsOnly && (
           <div role="tablist" aria-label="Portion by" className="mb-5 grid grid-cols-2 rounded-2xl bg-sunken p-1">
             {(["serving", "grams"] as const).map((k) => (
               <button
@@ -180,13 +191,21 @@ export function PortionForm(
 
       {children}
 
+      {asking && (
+        <p role="alert" className="rounded-2xl bg-sunken px-4 py-3 text-center text-sm text-ink">
+          That’s <span className="tnum font-semibold">{kcal(m.kcal).toLocaleString("en-US")} kcal</span>
+          {mode === "serving" && serving ? <> ({qtyText(qtyNum)} × {serving.label.replace(/^1\s+/, "")})</> : <> ({g(total)} g)</>} for one item.
+          Tap again if that’s right.
+        </p>
+      )}
+
       {/* Right under the amount, not pinned to the bottom edge: he asked for it
           higher, where the thumb already is after picking a portion. */}
       <button
         type="submit" disabled={!valid}
         className="press flex min-h-14 w-full items-center justify-between rounded-2xl bg-accent px-5 text-base font-semibold text-white shadow-float disabled:opacity-40"
       >
-        <span>{submitLabel}</span>
+        <span>{asking ? "Yes, add it" : submitLabel}</span>
         <span className="tnum text-white/80">{kcal(m.kcal)} kcal</span>
       </button>
     </form>

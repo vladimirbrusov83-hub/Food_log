@@ -185,6 +185,71 @@ export async function moveEntry(entryId: number, day: string, mealName: string):
   await sql`UPDATE entries SET day_meal_id = ${mealId} WHERE id = ${entryId}`;
 }
 
+/** A meal already logged, and the day it was on — the add screen's "Past meals". */
+export type PastMeal = Meal & { id: number; day: string };
+
+/**
+ * The last two weeks of meals that have food in them, newest day first, up to
+ * and including `day` — copying lunch into dinner works too. The meal being
+ * filled is left out. Same name first within a day, so yesterday's Breakfast
+ * leads when filling today's.
+ */
+export async function getPastMeals(day: string, meal: string, limit = 24): Promise<PastMeal[]> {
+  const rows = (await sql`
+    SELECT m.id, m.name, m.sort_index, to_char(m.day, 'YYYY-MM-DD') AS day,
+           e.id AS entry_id, e.food_id, e.name AS entry_name, e.brand, e.grams,
+           e.serving_label, e.serving_qty,
+           e.kcal_100g, e.protein_100g, e.carb_100g, e.fat_100g, e.fiber_100g
+      FROM day_meals m JOIN entries e ON e.day_meal_id = m.id
+     WHERE m.day BETWEEN ${shiftDayIso(day, -14)} AND ${day}
+       AND NOT (m.day = ${day} AND m.name = ${meal})
+     ORDER BY m.day DESC, (m.name = ${meal}) DESC, m.sort_index, m.id, e.created_at, e.id`) as Record<string, never>[];
+  const out = new Map<number, PastMeal>();
+  for (const r of rows as unknown as {
+    id: number; name: string; sort_index: number; day: string; entry_id: number;
+    food_id: number | null; entry_name: string; brand: string | null; grams: number;
+    serving_label: string | null; serving_qty: number | null;
+    kcal_100g: number; protein_100g: number; carb_100g: number; fat_100g: number; fiber_100g: number | null;
+  }[]) {
+    const id = Number(r.id);
+    if (!out.has(id)) {
+      if (out.size >= limit) break;
+      out.set(id, { id, name: r.name, sortIndex: r.sort_index, day: r.day, entries: [] });
+    }
+    out.get(id)!.entries.push({
+      id: Number(r.entry_id), foodId: r.food_id === null ? null : Number(r.food_id),
+      name: r.entry_name, brand: r.brand, grams: r.grams,
+      servingLabel: r.serving_label, servingQty: r.serving_qty,
+      kcal: r.kcal_100g, protein: r.protein_100g, carb: r.carb_100g,
+      fat: r.fat_100g, fiber: r.fiber_100g,
+    });
+  }
+  return [...out.values()];
+}
+
+/** The 14-days-back bound, worked out from the phone's day string, not the server clock. */
+function shiftDayIso(day: string, days: number): string {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+/**
+ * Every food of one meal, copied into (day, meal) in the same order. The copies
+ * take the original entries' snapshots as they are: what he ate then is what he
+ * is logging again, whatever the food says now.
+ */
+export async function copyMealEntries(fromMealId: number, day: string, mealName: string): Promise<void> {
+  const mealId = await findOrCreateMeal(day, mealName);
+  await sql`
+    INSERT INTO entries
+      (day_meal_id, food_id, name, brand, grams, serving_label, serving_qty,
+       kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g)
+    SELECT ${mealId}, food_id, name, brand, grams, serving_label, serving_qty,
+           kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g
+      FROM entries WHERE day_meal_id = ${fromMealId}
+     ORDER BY created_at, id`;
+}
+
 export async function deleteMeal(mealId: number): Promise<void> {
   await sql`DELETE FROM day_meals WHERE id = ${mealId}`;
 }

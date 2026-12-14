@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as db from "@/lib/db";
 import { lookupBarcode } from "@/lib/off";
+import { QUICK_GRAMS, QUICK_LABEL } from "@/lib/servings";
 import type { Food, Portion } from "@/lib/types";
 
 /* Every action takes the day as a string the phone worked out for itself.
@@ -86,6 +87,41 @@ export async function deleteEntryInPlace(entryId: number) {
 export async function moveEntryToMeal(entryId: number, day: string, meal: string) {
   await db.moveEntry(entryId, day, meal);
   revalidatePath("/");
+}
+
+/** "Past meals" on the add screen: everything in that meal, again, into this one. */
+export async function copyMeal(formData: FormData) {
+  const day = String(formData.get("day"));
+  const meal = String(formData.get("meal"));
+  const from = Number(formData.get("fromMealId"));
+  if (!day || !meal || !(from > 0)) return;
+  await db.copyMealEntries(from, day, meal);
+  revalidatePath("/");
+  redirect(`/?d=${day}`);
+}
+
+/**
+ * A meal typed in as fat / carbs / protein, with no food behind it — a
+ * restaurant plate. Stored like any entry: one "quick add" portion is 100 g of
+ * a food whose per-100 g numbers are what he typed, so every total still works.
+ */
+export async function quickAdd(formData: FormData) {
+  const day = String(formData.get("day"));
+  const meal = String(formData.get("meal"));
+  const num = (k: string) => {
+    const n = Number(String(formData.get(k) ?? "").trim().replace(",", "."));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+  const fat = num("fat"), carb = num("carb"), protein = num("protein");
+  const kcal = num("kcal") || fat * 9 + carb * 4 + protein * 4;
+  if (!day || !meal || !(kcal > 0)) return;
+  await db.addEntry(day, meal, {
+    foodId: null, name: String(formData.get("name") ?? "").trim() || "Quick add", brand: null,
+    grams: QUICK_GRAMS, servingLabel: QUICK_LABEL, servingQty: 1,
+    kcal, protein, carb, fat, fiber: null,
+  });
+  revalidatePath("/");
+  redirect(`/?d=${day}`);
 }
 
 export async function addMeal(formData: FormData) {

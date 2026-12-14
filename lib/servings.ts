@@ -47,7 +47,17 @@ export function usableServings<T extends { label: string; grams: number }>(list:
 export const qtyText = (n: number) => String(Math.round(n * 100) / 100);
 
 /** How an entry reads in a list: "2 × slice · 56 g", or just "150 g". */
+/**
+ * A quick add (typed-in macros, no food) is stored as one "quick add" portion
+ * of 100 g. The grams are bookkeeping, not a weight, so they are never shown.
+ */
+export const QUICK_LABEL = "1 quick add";
+export const QUICK_GRAMS = 100;
+
 export function portionText(p: { grams: number; servingLabel: string | null; servingQty: number | null }): string {
+  if (p.servingLabel === QUICK_LABEL) {
+    return p.servingQty && p.servingQty !== 1 ? `${qtyText(p.servingQty)} × quick add` : "Quick add";
+  }
   const grams = `${Math.round(p.grams * 10) / 10} g`;
   if (!p.servingLabel || !p.servingQty) return grams;
   const unit = p.servingLabel.replace(/^1\s+/, "");

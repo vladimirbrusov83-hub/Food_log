@@ -102,6 +102,7 @@ const ICONS: Record<string, string> = {
   target: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01",
   check: "M5 12.5l4.5 4.5L19 7.5",
   trash: "M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13",
+  bolt: "M13 3L5 13.5h6L10 21l8-10.5h-6z",
 };
 
 export function Icon({ name, className = "h-5 w-5", strokeWidth = 2 }:

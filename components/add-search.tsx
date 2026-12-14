@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
-import { addMany, adoptOffProduct, searchEverything } from "@/app/actions";
+import { addMany, adoptOffProduct, copyMeal, searchEverything } from "@/app/actions";
 import { forGrams, g, kcal, sumMacros } from "@/lib/macros";
 import { dayLabel, toDayString } from "@/lib/day";
 import { portionText } from "@/lib/servings";
 import { type Food, type Meal, type Portion, type RecentFood } from "@/lib/types";
 import type { OffProduct } from "@/lib/off";
+import type { PastMeal } from "@/lib/db";
 import { MacroInline } from "./macro-bar";
 import { Icon, LinkButton, List, SectionLabel } from "./ui";
 
@@ -27,8 +28,8 @@ import { Icon, LinkButton, List, SectionLabel } from "./ui";
 /** A ticked food and the portion it will go in at. */
 type Ticked = { food: Food; portion: Portion };
 export function AddSearch(
-  { day, meal, recent, mine, logged }:
-  { day: string; meal: string; recent: RecentFood[]; mine: Food[]; logged: Meal[] },
+  { day, meal, recent, mine, logged, past }:
+  { day: string; meal: string; recent: RecentFood[]; mine: Food[]; logged: Meal[]; past: PastMeal[] },
 ) {
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<string>(recent.length || !mine.length ? "recent" : "mine");
@@ -41,7 +42,12 @@ export function AddSearch(
   // "Today" unless the day being filled is another one. Read after mount: the
   // server does not know the phone's date.
   const [dayName, setDayName] = useState("Today");
-  useEffect(() => setDayName(dayLabel(day, toDayString(new Date()))), [day]);
+  const [today, setToday] = useState<string | null>(null);
+  useEffect(() => {
+    const t = toDayString(new Date());
+    setToday(t);
+    setDayName(dayLabel(day, t));
+  }, [day]);
   const [results, setResults] = useState<{ mine: Food[]; loose: boolean; off: OffProduct[] } | null>(null);
   const [pending, start] = useTransition();
 
@@ -55,7 +61,7 @@ export function AddSearch(
     return () => clearTimeout(t);
   }, [query]);
 
-  const tabs: [string, string][] = [["today", dayName], ["recent", "Recent"], ["mine", "My foods"]];
+  const tabs: [string, string][] = [["today", dayName], ["recent", "Recent"], ["meals", "Past meals"], ["mine", "My foods"]];
 
   const q = `d=${day}&meal=${encodeURIComponent(meal)}`;
   const href = (foodId: number) => `/add/${foodId}?${q}`;
@@ -81,9 +87,10 @@ export function AddSearch(
       </label>
 
       {results === null && (
-        <div className="grid grid-cols-2 gap-3">
-          <Action href={`/scan?${q}`} icon="scan" title="Scan barcode" />
+        <div className="grid grid-cols-3 gap-2.5">
+          <Action href={`/scan?${q}`} icon="scan" title="Scan" />
           <Action href={`/foods/new?${q}`} icon="pencil" title="Create food" />
+          <Action href={`/quick?${q}`} icon="bolt" title="Quick add" />
         </div>
       )}
 
@@ -127,6 +134,12 @@ export function AddSearch(
         </>
       ) : tab === "today" ? (
         <DaySoFar day={day} logged={logged} />
+      ) : tab === "meals" ? (
+        past.length === 0 ? (
+          <Hint>Meals from the last two weeks show up here. One tap copies a whole meal into {meal}.</Hint>
+        ) : (
+          <List>{past.map((pm) => <PastMealRow key={pm.id} past={pm} day={day} meal={meal} today={today} />)}</List>
+        )
       ) : tab === "recent" ? (
         recent.length === 0 ? (
           <Hint>Foods you log show up here, with the amount you had last time. One tap on + logs it again.</Hint>
@@ -232,12 +245,41 @@ function DaySoFar({ day, logged }: { day: string; logged: Meal[] }) {
 
 function Action({ href, icon, title }: { href: string; icon: string; title: string }) {
   return (
-    <Link href={href} className="press flex min-h-14 items-center gap-2.5 rounded-2xl bg-surface px-3 shadow-card">
+    <Link href={href} className="press flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl bg-surface px-2 py-2.5 shadow-card">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
         <Icon name={icon} className="h-5 w-5" />
       </span>
-      <span className="whitespace-nowrap text-[0.875rem] font-semibold">{title}</span>
+      <span className="whitespace-nowrap text-[0.8125rem] font-semibold">{title}</span>
     </Link>
+  );
+}
+
+/** A meal from the last two weeks: what was in it, and one tap to have it again. */
+function PastMealRow({ past, day, meal, today }: { past: PastMeal; day: string; meal: string; today: string | null }) {
+  const total = sumMacros(past.entries.map((e) => forGrams(e, e.grams)));
+  const when = today ? dayLabel(past.day, today) : past.day;
+  return (
+    <li>
+      <form action={copyMeal} className="flex items-center gap-2 py-2.5 pl-5 pr-2">
+        <input type="hidden" name="day" value={day} />
+        <input type="hidden" name="meal" value={meal} />
+        <input type="hidden" name="fromMealId" value={past.id} />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline justify-between gap-2">
+            <span className="truncate text-[0.9375rem] font-medium">{when} · {past.name}</span>
+            <span className="tnum shrink-0 text-[0.9375rem] font-semibold">
+              {kcal(total.kcal)}<span className="ml-0.5 text-xs font-medium text-ink-faint">kcal</span>
+            </span>
+          </span>
+          <span className="line-clamp-2 text-[0.8125rem] text-ink-dim">{past.entries.map((e) => e.name).join(" · ")}</span>
+          <MacroInline m={total} className="mt-0.5" />
+        </span>
+        <button type="submit" aria-label={`Copy ${when} ${past.name} into ${meal}`}
+                className="press min-h-11 shrink-0 rounded-full bg-accent-soft px-3.5 text-sm font-semibold text-accent-ink">
+          Copy
+        </button>
+      </form>
+    </li>
   );
 }
 

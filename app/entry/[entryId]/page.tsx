@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { removeEntry, updateEntry } from "@/app/actions";
 import { getEntry, getFood } from "@/lib/db";
 import { PortionForm } from "@/components/portion-form";
+import { QUICK_LABEL } from "@/lib/servings";
+import type { Entry, Serving } from "@/lib/types";
 import { Button, TopBar } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
@@ -32,7 +34,8 @@ export default async function EntryPage({ params }: { params: Promise<{ entryId:
       {entry.brand && <p className="-mt-1 mb-3 px-1 text-sm text-ink-dim">{entry.brand}</p>}
       <div className="pt-2">
         <PortionForm
-          food={{ ...entry, servings: food?.servings ?? [] }}
+          food={{ ...entry, servings: food?.servings.length ? food.servings : ownServing(entry) }}
+          servingsOnly={entry.servingLabel === QUICK_LABEL}
           initial={entry}
           action={updateEntry}
           hidden={{ entryId: entry.id, day: entry.day }}
@@ -47,4 +50,12 @@ export default async function EntryPage({ params }: { params: Promise<{ entryId:
       </form>
     </main>
   );
+}
+
+/**
+ * No food behind the entry (a quick add, or a food since deleted): its own
+ * serving is still known from the entry, so 2 × or ½ × still works.
+ */
+function ownServing(e: Entry): Serving[] {
+  return e.servingLabel && e.servingQty ? [{ id: 0, label: e.servingLabel, grams: e.grams / e.servingQty }] : [];
 }

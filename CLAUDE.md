@@ -90,6 +90,16 @@ of things already decided and traps that look like bugs.
 - **`db/extra-foods.json`**: plain foods SR Legacy lacks (energy gel, seitan,
   casein powder…), each with a `basis` for its numbers. `db:push` seeds them as
   `source = 'usda'` with the USDA list; `build:foods` never touches the file.
+- **Past meals / Quick add / "Sure?"** (2026-12-14): the add screen's "Past
+  meals" tab lists the last 14 days' meals (`getPastMeals`, the target meal left
+  out); Copy runs `copyMealEntries`, which copies the old entries' snapshots as
+  they are (what he ate then, not the food's numbers now). Quick add
+  (`/quick`) is an entry with `food_id` null, one "1 quick add" portion of 100 g
+  whose per-100 g numbers are what he typed; `portionText` never shows those
+  grams, and the edit screen hides the Grams tab for it. Calories = 9/4/4 unless
+  typed. The portion and quick-add forms ask once ("Tap again if that's right")
+  at ≥1500 kcal or ≥20 servings, never for the amount he had last time; it is a
+  typo check, not a judgement.
 - Running `next build` while `npm run dev` is up deletes `.next` underneath it
   and the dev server then 500s on every request. Stop it, `rm -rf .next`,
   restart.
@@ -106,5 +116,5 @@ as working until it has been tried on a phone over https.
 
 `DATABASE_URL` (Neon pooled, its **own** Neon project — not IronLogWeb's, not
 ClientProgram's) and `APP_PASSCODE`. See `.env.example` and `docs/DEPLOY.md`.
-The GitHub repo is private, but nothing with a secret in it goes in a tracked
+The GitHub repo is PUBLIC, so nothing with a secret in it goes in a tracked
 file.
