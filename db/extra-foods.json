@@ -1,0 +1,11 @@
+[
+  {"name": "Casein protein powder", "basis": "typical micellar casein label: 24 g protein, 120 kcal per 33 g scoop", "kcal": 364, "protein": 72.7, "carb": 9.1, "fat": 3, "fiber": null, "servings": [{"label": "1 scoop", "grams": 33}]},
+  {"name": "Energy gel", "basis": "typical running gel label: 100 kcal, 22 g carbs per 32 g packet", "kcal": 313, "protein": 0, "carb": 68.8, "fat": 0, "fiber": 0, "servings": [{"label": "1 packet", "grams": 32}]},
+  {"name": "Seitan", "basis": "typical packaged seitan label, ~25 g protein per 100 g", "kcal": 130, "protein": 25, "carb": 4, "fat": 1.5, "fiber": 0.6, "servings": []},
+  {"name": "Vital wheat gluten", "basis": "USDA SR Legacy: Vital wheat gluten", "kcal": 370, "protein": 75.2, "carb": 13.8, "fat": 1.9, "fiber": 0.6, "servings": []},
+  {"name": "Cherry tomatoes, raw", "basis": "USDA SR Legacy: Tomatoes, red, ripe, raw (1 cherry = 17 g)", "kcal": 18, "protein": 0.9, "carb": 3.9, "fat": 0.2, "fiber": 1.2, "servings": [{"label": "1 cherry tomato", "grams": 17}]},
+  {"name": "Bagel, whole wheat", "basis": "USDA SR Legacy: Bagels, wheat", "kcal": 250, "protein": 10.2, "carb": 48.9, "fat": 1.5, "fiber": 4.1, "servings": [{"label": "1 medium", "grams": 98}]},
+  {"name": "Veggie burger", "basis": "USDA SR Legacy: Veggie burgers or soyburgers, unprepared", "kcal": 177, "protein": 15.7, "carb": 14.3, "fat": 6.3, "fiber": 4.9, "servings": [{"label": "1 patty", "grams": 70}]},
+  {"name": "Mixed greens (spring mix)", "basis": "USDA SR Legacy: Lettuce, cos or romaine, raw (closest plain leafy greens)", "kcal": 17, "protein": 1.2, "carb": 3.3, "fat": 0.3, "fiber": 2.1, "servings": []},
+  {"name": "Mixed berries, frozen", "basis": "typical frozen mixed berries label (strawberry, blueberry, raspberry, blackberry): 70 kcal, 17 g carbs, 4 g fiber per 140 g", "kcal": 50, "protein": 0.7, "carb": 12.1, "fat": 0.3, "fiber": 2.9, "servings": []}
+]

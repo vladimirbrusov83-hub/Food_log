@@ -225,9 +225,11 @@ export async function searchEverything(query: string, store: string | null = nul
     db.searchFoods(query, 40, store),
     !store && query.trim().length >= 3 ? searchProducts(query) : Promise.resolve([]),
   ]);
-  const seen = new Set(mine.map((f) => f.barcode).filter(Boolean));
+  const seen = new Set(mine.foods.map((f) => f.barcode).filter(Boolean));
   return {
-    mine,
+    mine: mine.foods,
+    // Nothing had every word typed; these are the closest, one word short.
+    loose: mine.loose,
     // A crowd-typed product whose numbers don't add up is left out of search;
     // scanning it still works, and lands on the form with the reason shown.
     off: off.filter((p) => !seen.has(p.barcode) && !p.problem).slice(0, 10),

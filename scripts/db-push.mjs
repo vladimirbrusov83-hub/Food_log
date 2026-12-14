@@ -33,6 +33,9 @@ for (const statement of statements) {
 }
 
 const foods = JSON.parse(readFileSync(new URL("../db/usda-foods.json", import.meta.url), "utf8"));
+// Plain foods SR Legacy doesn't have (energy gel, seitan, casein powder), typed
+// in by hand with where each number came from. Seeded as the same generic library.
+foods.push(...JSON.parse(readFileSync(new URL("../db/extra-foods.json", import.meta.url), "utf8")));
 
 // foods_seed_key is (lower(name), source) for source = 'usda', so re-running
 // adds nothing and overwrites nothing. A food he edited by hand stays edited.

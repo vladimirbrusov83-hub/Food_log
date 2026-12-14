@@ -67,6 +67,17 @@ of things already decided and traps that look like bugs.
   slow carbs; the "~6–7 h" casein line needs 25 g, below that "for hours"). Separate from
   `lib/digest.ts` (stomach emptying, calories only). Check a rule change by
   sorting the whole library with a script — never by reading the JSONs.
+- **Search** (2026-12-14, after the Llama sim): the rules live in `lib/search.ts`
+  (pure; `~/Documents/FoodLogSim` compiles it and replays every sim query —
+  `node replay-search.mjs`). Words match at the start of a word ("apple" is not
+  in Pineapple), plural or singular. A shop name in the query ("aldi", "great
+  value") only ranks that shop's products up, never filters, never counts as a
+  match. When nothing has every word, rows that match the last word typed come
+  first and the screen says "No exact match · closest". Known misses: "rice"
+  opens on Rice Crisps, "carrot sticks" / "tofu scramble" on sticks/scrambled.
+- **`db/extra-foods.json`**: plain foods SR Legacy lacks (energy gel, seitan,
+  casein powder…), each with a `basis` for its numbers. `db:push` seeds them as
+  `source = 'usda'` with the USDA list; `build:foods` never touches the file.
 - Running `next build` while `npm run dev` is up deletes `.next` underneath it
   and the dev server then 500s on every request. Stop it, `rm -rf .next`,
   restart.

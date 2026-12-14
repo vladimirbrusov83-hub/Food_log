@@ -1,6 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 import { STANDARD_MEALS, type Entry, type Food, type Meal, type Portion, type RecentFood, type Serving } from "./types";
 import { usableServings } from "./servings";
+import { parseQuery, rankFoods } from "./search";
 
 type Neon = ReturnType<typeof neon>;
 let client: Neon | undefined;
@@ -231,38 +232,41 @@ export async function getRecentFoods(limit = 20): Promise<RecentFood[]> {
 }
 
 /**
- * Every word has to appear in the name, brand or store, so "aldi greek yogurt"
- * finds Friendly Farms. `store` narrows to one shop's products. If that finds
- * nothing, one word may miss.
+ * Every food word has to start a word in the name or brand, so "aldi greek
+ * yogurt" finds Friendly Farms and "apple" skips Pineapple. A shop named in the
+ * query only moves its products up (lib/search.ts). `store` narrows to one
+ * shop. If nothing has every word, one may miss and `loose` says so.
  */
-export async function searchFoods(query: string, limit = 40, store: string | null = null): Promise<Food[]> {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6);
-  if (!words.length) return [];
-  const patterns = words.map((w) => `%${w}%`);
-  const rows = await searchRows(patterns, words, limit, store, words.length);
+export async function searchFoods(query: string, limit = 40, store: string | null = null): Promise<{ foods: Food[]; loose: boolean }> {
+  const q = parseQuery(query);
+  if (!q.words.length) {
+    // Only a shop name typed: that shop's products.
+    return { foods: q.store ? await getStoreFoods(q.store, limit) : [], loose: false };
+  }
+  let rows = await searchRows(q.patterns, store, q.words.length);
+  let loose = false;
   // One extra word the product doesn't carry ("organic", "lean") used to empty
   // the list. Nothing found → allow one word to miss, best matches first.
-  if (!rows.length && words.length > 1) return withServings(await searchRows(patterns, words, limit, store, words.length - 1));
-  return withServings(rows);
+  if (!rows.length && q.words.length > 1) {
+    rows = await searchRows(q.patterns, store, q.words.length - 1, q.patterns[q.patterns.length - 1]);
+    loose = rows.length > 0;
+  }
+  return { foods: await withServings(rankFoods(rows, q, loose).slice(0, limit)), loose };
 }
 
-async function searchRows(patterns: string[], words: string[], limit: number, store: string | null, need: number): Promise<FoodRow[]> {
-  return (await sql`
+async function searchRows(patterns: string[], store: string | null, need: number, orLast: string | null = null): Promise<(FoodRow & { hits: number })[]> {
+  const rows = (await sql`
     SELECT * FROM (
       SELECT *, (SELECT count(*) FROM unnest(${patterns}::text[]) AS p
-                  WHERE lower(name || ' ' || coalesce(brand, '') || ' ' || coalesce(store, '')) LIKE p) AS hits
+                  WHERE lower(name || ' ' || coalesce(brand, '')) ~ p) AS hits
         FROM foods
        WHERE (${store}::text IS NULL OR store = ${store})
     ) f
      WHERE hits >= ${need}
-     ORDER BY
-       hits DESC,
-       -- A name that starts with what he typed beats one that merely contains it.
-       (lower(name) LIKE ${words[0] + "%"}) DESC,
-       -- His own foods, then the store-brand products he buys, then the generic library.
-       (source IN ('off', 'manual')) DESC, (source = 'store') DESC,
-       length(name), name
-     LIMIT ${limit}`) as FoodRow[];
+        OR (${orLast}::text IS NOT NULL AND lower(name || ' ' || coalesce(brand, '')) ~ ${orLast})
+     ORDER BY hits DESC, length(name)
+     LIMIT 600`) as (FoodRow & { hits: number | string })[];
+  return rows.map((r) => ({ ...r, hits: Number(r.hits) }));
 }
 
 /** Which stores have products loaded — the add screen only shows those tabs. */

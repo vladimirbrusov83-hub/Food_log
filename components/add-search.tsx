@@ -42,7 +42,7 @@ export function AddSearch(
   // server does not know the phone's date.
   const [dayName, setDayName] = useState("Today");
   useEffect(() => setDayName(dayLabel(day, toDayString(new Date()))), [day]);
-  const [results, setResults] = useState<{ mine: Food[]; off: OffProduct[] } | null>(null);
+  const [results, setResults] = useState<{ mine: Food[]; loose: boolean; off: OffProduct[] } | null>(null);
   const [pending, start] = useTransition();
 
   useEffect(() => {
@@ -101,7 +101,7 @@ export function AddSearch(
       {results !== null ? (
         <>
           <section>
-            <SectionLabel>Library</SectionLabel>
+            <SectionLabel right={results.loose ? <span className="text-xs text-ink-faint">No exact match · closest</span> : undefined}>Library</SectionLabel>
             {results.mine.length === 0 ? (
               <Hint>Nothing in your library matches “{query.trim()}”.</Hint>
             ) : (
