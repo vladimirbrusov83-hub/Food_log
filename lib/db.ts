@@ -452,3 +452,100 @@ export async function saveTargets(t: Targets): Promise<void> {
     INSERT INTO targets (id, protein, carb, fat) VALUES (1, ${t.protein}, ${t.carb}, ${t.fat})
     ON CONFLICT (id) DO UPDATE SET protein = excluded.protein, carb = excluded.carb, fat = excluded.fat`;
 }
+
+/* ── Favorites ─────────────────────────────────────────────────────────────
+   A saved food at a portion, or a whole meal. See db/schema.sql. */
+
+export type FavoriteItem = Omit<Entry, "id" | "loggedAt">;
+export type Favorite = { id: number; name: string; items: FavoriteItem[] };
+
+/** Newest first. Items show the food's current numbers when it still exists —
+ *  the same numbers adding it would log. */
+export async function getFavorites(): Promise<Favorite[]> {
+  const rows = (await sql`
+    SELECT fv.id, fv.name, fi.food_id, fi.grams, fi.serving_label, fi.serving_qty,
+           coalesce(f.name, fi.name) AS item_name,
+           CASE WHEN f.id IS NULL THEN fi.brand        ELSE f.brand        END AS brand,
+           CASE WHEN f.id IS NULL THEN fi.kcal_100g    ELSE f.kcal_100g    END AS kcal,
+           CASE WHEN f.id IS NULL THEN fi.protein_100g ELSE f.protein_100g END AS protein,
+           CASE WHEN f.id IS NULL THEN fi.carb_100g    ELSE f.carb_100g    END AS carb,
+           CASE WHEN f.id IS NULL THEN fi.fat_100g     ELSE f.fat_100g     END AS fat,
+           CASE WHEN f.id IS NULL THEN fi.fiber_100g   ELSE f.fiber_100g   END AS fiber
+      FROM favorites fv
+      JOIN favorite_items fi ON fi.favorite_id = fv.id
+      LEFT JOIN foods f ON f.id = fi.food_id
+     ORDER BY fv.created_at DESC, fv.id DESC, fi.position, fi.id`) as Record<string, never>[];
+  const out = new Map<number, Favorite>();
+  for (const r of rows as unknown as {
+    id: number; name: string; food_id: number | null; grams: number; serving_label: string | null;
+    serving_qty: number | null; item_name: string; brand: string | null;
+    kcal: number; protein: number; carb: number; fat: number; fiber: number | null;
+  }[]) {
+    const id = Number(r.id);
+    if (!out.has(id)) out.set(id, { id, name: r.name, items: [] });
+    out.get(id)!.items.push({
+      foodId: r.food_id === null ? null : Number(r.food_id), name: r.item_name, brand: r.brand,
+      grams: r.grams, servingLabel: r.serving_label, servingQty: r.serving_qty,
+      kcal: r.kcal, protein: r.protein, carb: r.carb, fat: r.fat, fiber: r.fiber,
+    });
+  }
+  return [...out.values()];
+}
+
+async function newFavorite(name: string): Promise<number> {
+  const [row] = (await sql`INSERT INTO favorites (name) VALUES (${name}) RETURNING id`) as { id: number }[];
+  return Number(row.id);
+}
+
+/** Foods at portions (one food, or several ticked on the add screen). */
+export async function saveFoodsFavorite(name: string, items: ({ foodId: number } & Portion)[]): Promise<number | null> {
+  if (!items.length) return null;
+  const favId = await newFavorite(name);
+  let pos = 0;
+  for (const it of items) {
+    await sql`
+      INSERT INTO favorite_items (favorite_id, food_id, name, brand, grams, serving_label, serving_qty,
+                                  kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, position)
+      SELECT ${favId}, id, name, brand, ${it.grams}, ${it.servingLabel}, ${it.servingQty},
+             kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, ${pos++}
+        FROM foods WHERE id = ${it.foodId}`;
+  }
+  return favId;
+}
+
+/** Everything in a logged meal, as it was logged. */
+export async function saveMealFavorite(name: string, mealId: number): Promise<number> {
+  const favId = await newFavorite(name);
+  await sql`
+    INSERT INTO favorite_items (favorite_id, food_id, name, brand, grams, serving_label, serving_qty,
+                                kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, position)
+    SELECT ${favId}, food_id, name, brand, grams, serving_label, serving_qty,
+           kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+           (row_number() OVER (ORDER BY created_at, id))::int
+      FROM entries WHERE day_meal_id = ${mealId}`;
+  return favId;
+}
+
+/** A favorite into a day's meal: new entries, each a fresh snapshot. */
+export async function addFavoriteToDay(favoriteId: number, day: string, mealName: string): Promise<void> {
+  const mealId = await findOrCreateMeal(day, mealName);
+  await sql`
+    INSERT INTO entries
+      (day_meal_id, food_id, name, brand, grams, serving_label, serving_qty,
+       kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g)
+    SELECT ${mealId}, fi.food_id, coalesce(f.name, fi.name),
+           CASE WHEN f.id IS NULL THEN fi.brand ELSE f.brand END,
+           fi.grams, fi.serving_label, fi.serving_qty,
+           CASE WHEN f.id IS NULL THEN fi.kcal_100g    ELSE f.kcal_100g    END,
+           CASE WHEN f.id IS NULL THEN fi.protein_100g ELSE f.protein_100g END,
+           CASE WHEN f.id IS NULL THEN fi.carb_100g    ELSE f.carb_100g    END,
+           CASE WHEN f.id IS NULL THEN fi.fat_100g     ELSE f.fat_100g     END,
+           CASE WHEN f.id IS NULL THEN fi.fiber_100g   ELSE f.fiber_100g   END
+      FROM favorite_items fi LEFT JOIN foods f ON f.id = fi.food_id
+     WHERE fi.favorite_id = ${favoriteId}
+     ORDER BY fi.position, fi.id`;
+}
+
+export async function deleteFavorite(id: number): Promise<void> {
+  await sql`DELETE FROM favorites WHERE id = ${id}`;
+}

@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
-import { addMany, adoptOffProduct, copyMeal, searchEverything } from "@/app/actions";
+import { addFavorite, addMany, adoptOffProduct, copyMeal, removeFavorite, saveFavorite, searchEverything } from "@/app/actions";
 import { forGrams, g, kcal, sumMacros } from "@/lib/macros";
 import { dayLabel, toDayString } from "@/lib/day";
 import { portionText } from "@/lib/servings";
 import { type Food, type Meal, type Portion, type RecentFood } from "@/lib/types";
 import type { OffProduct } from "@/lib/off";
-import type { PastMeal } from "@/lib/db";
+import type { Favorite, PastMeal } from "@/lib/db";
 import { MacroInline } from "./macro-bar";
 import { Icon, LinkButton, List, SectionLabel } from "./ui";
 
@@ -18,7 +18,10 @@ import { Icon, LinkButton, List, SectionLabel } from "./ui";
  * action; an OFF hit is saved into his own library the moment he picks it, so
  * it is instant the second time.
  *
- * Opens on Recent. The Today tab is the day so far, to check what is already in.
+ * Opens on Favorites once he has any, else Recent. The Today tab is the day so
+ * far, to check what is already in. Favorites are saved from the portion
+ * screen (one food at an amount), from ticked foods (the star in the footer),
+ * or from a whole meal on the Today and Past meals tabs.
  *
  * The circle on a row ticks it; tick several and the footer adds them all at
  * once, each at the portion its row shows. Tapping the row itself still opens
@@ -28,11 +31,13 @@ import { Icon, LinkButton, List, SectionLabel } from "./ui";
 /** A ticked food and the portion it will go in at. */
 type Ticked = { food: Food; portion: Portion };
 export function AddSearch(
-  { day, meal, recent, mine, logged, past }:
-  { day: string; meal: string; recent: RecentFood[]; mine: Food[]; logged: Meal[]; past: PastMeal[] },
+  { day, meal, recent, mine, logged, past, favorites, initialTab }:
+  { day: string; meal: string; recent: RecentFood[]; mine: Food[]; logged: Meal[]; past: PastMeal[];
+    favorites: Favorite[]; initialTab?: string },
 ) {
   const [query, setQuery] = useState("");
-  const [tab, setTab] = useState<string>(recent.length || !mine.length ? "recent" : "mine");
+  const [tab, setTab] = useState<string>(
+    initialTab ?? (favorites.length ? "fav" : recent.length || !mine.length ? "recent" : "mine"));
   const [picked, setPicked] = useState<Ticked[]>([]);
   const isPicked = (id: number) => picked.some((p) => p.food.id === id);
   const toggle = (food: Food, portion: Portion) =>
@@ -61,7 +66,7 @@ export function AddSearch(
     return () => clearTimeout(t);
   }, [query]);
 
-  const tabs: [string, string][] = [["today", dayName], ["recent", "Recent"], ["meals", "Past meals"], ["mine", "My foods"]];
+  const tabs: [string, string][] = [["today", dayName], ["fav", "Favorites"], ["recent", "Recent"], ["meals", "Past meals"], ["mine", "My foods"]];
 
   const q = `d=${day}&meal=${encodeURIComponent(meal)}`;
   const href = (foodId: number) => `/add/${foodId}?${q}`;
@@ -134,6 +139,8 @@ export function AddSearch(
         </>
       ) : tab === "today" ? (
         <DaySoFar day={day} logged={logged} />
+      ) : tab === "fav" ? (
+        <Favorites favorites={favorites} day={day} meal={meal} />
       ) : tab === "meals" ? (
         past.length === 0 ? (
           <Hint>Meals from the last two weeks show up here. One tap copies a whole meal into {meal}.</Hint>
@@ -152,16 +159,28 @@ export function AddSearch(
         <List>{mine.map((f) => <FoodRow key={f.id} food={f} href={href(f.id)} picked={isPicked(f.id)} onPick={toggle} />)}</List>
       )}
 
-      {picked.length > 0 && <AddPicked day={day} meal={meal} picked={picked} onClear={() => setPicked([])} />}
+      {picked.length > 0 && <AddPicked day={day} meal={meal} picked={picked} onClear={() => setPicked([])}
+                                        onSaved={() => { setPicked([]); setTab("fav"); }} />}
     </div>
   );
 }
 
 /** The footer for ticked foods: one tap logs them all. */
-function AddPicked({ day, meal, picked, onClear }: { day: string; meal: string; picked: Ticked[]; onClear: () => void }) {
+function AddPicked({ day, meal, picked, onClear, onSaved }:
+  { day: string; meal: string; picked: Ticked[]; onClear: () => void; onSaved: () => void }) {
   const total = picked.reduce((n, p) => n + forGrams(p.food, p.portion.grams).kcal, 0);
   const items = picked.map((p) => ({ foodId: p.food.id, ...p.portion }));
-  return (
+  const [naming, setNaming] = useState(false);
+  return (<>
+    {naming && (
+      <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6.5rem)] z-40 px-4">
+        <div className="mx-auto max-w-md rounded-2xl bg-surface p-3 shadow-float">
+          <NameFavorite initial={defaultName(picked.map((p) => p.food.name))}
+                        onCancel={() => setNaming(false)}
+                        onSave={async (name) => { await saveFavorite(name, { foods: items }); setNaming(false); onSaved(); }} />
+        </div>
+      </div>
+    )}
     <form action={addMany}
           className="fixed inset-x-0 bottom-0 z-40 bg-gradient-to-t from-bg from-60% to-transparent px-4 pb-[calc(env(safe-area-inset-bottom)+1.75rem)] pt-6">
       <input type="hidden" name="day" value={day} />
@@ -169,17 +188,22 @@ function AddPicked({ day, meal, picked, onClear }: { day: string; meal: string; 
       <input type="hidden" name="items" value={JSON.stringify(items)} />
       <div className="mx-auto flex max-w-md items-center gap-2">
         <button type="button" onClick={onClear}
-                className="press min-h-14 shrink-0 rounded-2xl bg-surface px-4 text-[0.9375rem] font-semibold text-ink-dim shadow-card">
+                className="press min-h-14 shrink-0 rounded-2xl bg-surface px-3 text-[0.9375rem] font-semibold text-ink-dim shadow-card">
           Clear
         </button>
+        <button type="button" onClick={() => setNaming((v) => !v)} aria-label="Save ticked foods as a favorite"
+                className="press flex min-h-14 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface text-accent-ink shadow-card">
+          <Icon name="star" className="h-5 w-5" />
+        </button>
         <button type="submit"
-                className="press flex min-h-14 min-w-0 flex-1 items-center justify-between gap-2 rounded-2xl bg-accent px-5 text-base font-semibold text-white shadow-float">
-          <span className="truncate">Add {picked.length} to {meal}</span>
+                className="press flex min-h-14 min-w-0 flex-1 items-center justify-between gap-2 rounded-2xl bg-accent px-4 text-base font-semibold text-white shadow-float">
+          {/* The meal is in the title above; with the star here "to Breakfast" no longer fits at 375px. */}
+          <span className="truncate">Add {picked.length} {picked.length === 1 ? "food" : "foods"}</span>
           <span className="tnum shrink-0 text-white/80">{kcal(total)} kcal</span>
         </button>
       </div>
     </form>
-  );
+  </>);
 }
 
 /** The round tick on a row. */
@@ -233,6 +257,10 @@ function DaySoFar({ day, logged }: { day: string; logged: Meal[] }) {
                     );
                   })}
                 </List>
+                {m.id !== null && (
+                  <SaveMealFavorite mealId={m.id} names={m.entries.map((e) => e.name)}
+                                    label={`Save ${m.name} as a favorite`} />
+                )}
               </section>
             );
           })}
@@ -279,7 +307,124 @@ function PastMealRow({ past, day, meal, today }: { past: PastMeal; day: string; 
           Copy
         </button>
       </form>
+      <div className="-mt-1 pb-1.5 pl-3 pr-2">
+        <SaveMealFavorite mealId={past.id} names={past.entries.map((e) => e.name)} label="Save as favorite" small />
+      </div>
     </li>
+  );
+}
+
+/** Favorites: one tap adds the food or the whole meal to this meal. "Edit" swaps Add for Remove. */
+function Favorites({ favorites, day, meal }: { favorites: Favorite[]; day: string; meal: string }) {
+  const [editing, setEditing] = useState(false);
+  const [gone, setGone] = useState<number[]>([]);
+  const [, start] = useTransition();
+  const list = favorites.filter((f) => !gone.includes(f.id));
+  if (list.length === 0) {
+    return (
+      <Hint>
+        Save a food at the amount you have it (the star on its add screen), tick a few foods and tap the star,
+        or save a whole meal from {"“"}Today{"”"} or {"“"}Past meals{"”"}. One tap then adds it here.
+      </Hint>
+    );
+  }
+  return (
+    <section>
+      <SectionLabel right={
+        <button type="button" onClick={() => setEditing((v) => !v)}
+                className="press min-h-9 rounded-full px-2 text-sm font-semibold text-accent-ink">
+          {editing ? "Done" : "Edit"}
+        </button>
+      }>Favorites</SectionLabel>
+      <List>
+        {list.map((f) => {
+          const total = sumMacros(f.items.map((e) => forGrams(e, e.grams)));
+          const one = f.items.length === 1 ? f.items[0] : null;
+          return (
+            <li key={f.id}>
+              <form action={addFavorite} className="flex items-center gap-2 py-2.5 pl-5 pr-2">
+                <input type="hidden" name="day" value={day} />
+                <input type="hidden" name="meal" value={meal} />
+                <input type="hidden" name="favoriteId" value={f.id} />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline justify-between gap-2">
+                    <span className="truncate text-[0.9375rem] font-medium">{f.name}</span>
+                    <span className="tnum shrink-0 text-[0.9375rem] font-semibold">
+                      {kcal(total.kcal)}<span className="ml-0.5 text-xs font-medium text-ink-faint">kcal</span>
+                    </span>
+                  </span>
+                  <span className="line-clamp-2 text-[0.8125rem] text-ink-dim">
+                    {one ? [portionText(one), one.brand].filter(Boolean).join(" · ") : f.items.map((e) => e.name).join(" · ")}
+                  </span>
+                  <MacroInline m={total} className="mt-0.5" />
+                </span>
+                {editing ? (
+                  <button type="button" aria-label={`Remove ${f.name} from favorites`}
+                          onClick={() => { setGone((g) => [...g, f.id]); start(() => removeFavorite(f.id)); }}
+                          className="press min-h-11 shrink-0 rounded-full px-3.5 text-sm font-semibold text-bad">
+                    Remove
+                  </button>
+                ) : (
+                  <button type="submit" aria-label={`Add ${f.name} to ${meal}`}
+                          className="press min-h-11 shrink-0 rounded-full bg-accent-soft px-3.5 text-sm font-semibold text-accent-ink">
+                    Add
+                  </button>
+                )}
+              </form>
+            </li>
+          );
+        })}
+      </List>
+    </section>
+  );
+}
+
+/** "Bagel, Cream cheese, Coffee" — a starting name he can change. */
+function defaultName(names: string[]): string {
+  const s = names.join(", ");
+  return s.length > 40 ? `${s.slice(0, 39).trimEnd()}…` : s;
+}
+
+/** A name box with Save / Cancel. 16px text so iOS doesn't zoom in. */
+function NameFavorite({ initial, onSave, onCancel }:
+  { initial: string; onSave: (name: string) => Promise<void>; onCancel: () => void }) {
+  const [name, setName] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  return (
+    <form className="flex items-center gap-2"
+          onSubmit={async (e) => { e.preventDefault(); setBusy(true); try { await onSave(name); } finally { setBusy(false); } }}>
+      <input value={name} onChange={(e) => setName(e.target.value)} aria-label="Favorite name" maxLength={80}
+             className="min-h-11 min-w-0 flex-1 rounded-xl bg-sunken px-3 text-base focus:outline-2 focus:outline-accent" />
+      <button type="button" onClick={onCancel} className="press min-h-11 shrink-0 rounded-full px-2 text-sm font-semibold text-ink-dim">
+        Cancel
+      </button>
+      <button type="submit" disabled={busy}
+              className="press min-h-11 shrink-0 rounded-full bg-accent px-4 text-sm font-semibold text-white disabled:opacity-50">
+        Save
+      </button>
+    </form>
+  );
+}
+
+/** A star button under a meal; opens the name box, then says it's saved. */
+function SaveMealFavorite({ mealId, names, label, small = false }:
+  { mealId: number; names: string[]; label: string; small?: boolean }) {
+  const [state, setState] = useState<"idle" | "naming" | "saved">("idle");
+  if (state === "naming") {
+    return (
+      <div className="mt-2">
+        <NameFavorite initial={defaultName(names)} onCancel={() => setState("idle")}
+                      onSave={async (name) => { await saveFavorite(name, { mealId }); setState("saved"); }} />
+      </div>
+    );
+  }
+  return (
+    <button type="button" disabled={state === "saved"} onClick={() => setState("naming")}
+            className={`press flex min-h-11 items-center gap-1.5 rounded-full px-2 font-semibold text-accent-ink disabled:text-ink-faint ${
+              small ? "text-[0.8125rem]" : "mt-1 text-sm"}`}>
+      <Icon name={state === "saved" ? "check" : "star"} className="h-4 w-4" />
+      {state === "saved" ? "Saved to Favorites" : label}
+    </button>
   );
 }
 

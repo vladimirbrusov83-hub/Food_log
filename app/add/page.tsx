@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getDay, getMyFoods, getPastMeals, getRecentFoods } from "@/lib/db";
+import { getDay, getFavorites, getMyFoods, getPastMeals, getRecentFoods } from "@/lib/db";
 import { isDayString } from "@/lib/day";
 import { AddSearch } from "@/components/add-search";
 import { Empty, TopBar } from "@/components/ui";
@@ -7,16 +7,16 @@ import { Empty, TopBar } from "@/components/ui";
 export const dynamic = "force-dynamic";
 
 export default async function AddPage(
-  { searchParams }: { searchParams: Promise<{ d?: string; meal?: string }> },
+  { searchParams }: { searchParams: Promise<{ d?: string; meal?: string; tab?: string }> },
 ) {
-  const { d, meal } = await searchParams;
+  const { d, meal, tab } = await searchParams;
   if (!isDayString(d) || !meal) {
     return <Empty>Open this from a meal on the day screen.</Empty>;
   }
 
   // He eats the same things. After a week or two the Recent list is the whole app.
-  const [recent, mine, meals, past] = await Promise.all([
-    getRecentFoods(), getMyFoods(), getDay(d), getPastMeals(d, meal),
+  const [recent, mine, meals, past, favorites] = await Promise.all([
+    getRecentFoods(), getMyFoods(), getDay(d), getPastMeals(d, meal), getFavorites(),
   ]);
   // What is already in the day, the meal being added to first.
   const logged = meals
@@ -32,7 +32,8 @@ export default async function AddPage(
                 </Link>
               } />
 
-      <AddSearch day={d} meal={meal} recent={recent} mine={mine} logged={logged} past={past} />
+      <AddSearch day={d} meal={meal} recent={recent} mine={mine} logged={logged} past={past}
+                 favorites={favorites} initialTab={tab} />
     </main>
   );
 }

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { logFood } from "@/app/actions";
+import { logFood, saveFoodFavorite } from "@/app/actions";
 import { getFood, getLastPortion } from "@/lib/db";
 import { isDayString } from "@/lib/day";
 import { PortionForm } from "@/components/portion-form";
-import { Empty, TopBar } from "@/components/ui";
+import { Empty, Icon, TopBar } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +44,12 @@ export default async function PortionPage({
           action={logFood}
           hidden={{ day: d, meal, foodId: food.id }}
           submitLabel={`Add to ${meal}`}
+          after={
+            <button type="submit" formAction={saveFoodFavorite}
+                    className="press flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl text-[0.9375rem] font-semibold text-accent-ink">
+              <Icon name="star" className="h-4 w-4" /> Save this amount as a favorite
+            </button>
+          }
         />
       </div>
     </main>

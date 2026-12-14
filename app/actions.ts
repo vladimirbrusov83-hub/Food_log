@@ -96,6 +96,49 @@ export async function moveEntryToMeal(entryId: number, day: string, meal: string
   revalidatePath("/");
 }
 
+/* ── Favorites (add screen) ── */
+
+const favName = (v: FormDataEntryValue | null, fallback: string) =>
+  (String(v ?? "").trim() || fallback).slice(0, 80);
+
+/** "Save as favorite" on the portion screen: this food at this amount. */
+export async function saveFoodFavorite(formData: FormData) {
+  const day = String(formData.get("day"));
+  const meal = String(formData.get("meal"));
+  const portion = readPortion(formData);
+  const foodId = Number(formData.get("foodId"));
+  const food = await db.getFood(foodId);
+  if (!food || !portion) return;
+  await db.saveFoodsFavorite(food.name, [{ foodId, ...portion }]);
+  revalidatePath("/add");
+  redirect(`/add?d=${day}&meal=${encodeURIComponent(meal)}&tab=fav`);
+}
+
+/** Ticked foods saved together, or a logged meal, under a name he typed. */
+export async function saveFavorite(
+  name: string,
+  from: { foods: ({ foodId: number } & Portion)[] } | { mealId: number },
+) {
+  if ("mealId" in from) await db.saveMealFavorite(favName(name, "Favorite meal"), Number(from.mealId));
+  else await db.saveFoodsFavorite(favName(name, "Favorite"), from.foods.filter((f) => f.grams > 0));
+  revalidatePath("/add");
+}
+
+export async function addFavorite(formData: FormData) {
+  const day = String(formData.get("day"));
+  const meal = String(formData.get("meal"));
+  const id = Number(formData.get("favoriteId"));
+  if (!day || !meal || !(id > 0)) return;
+  await db.addFavoriteToDay(id, day, meal);
+  revalidatePath("/");
+  redirect(`/?d=${day}`);
+}
+
+export async function removeFavorite(id: number) {
+  await db.deleteFavorite(id);
+  revalidatePath("/add");
+}
+
 /** "Past meals" on the add screen: everything in that meal, again, into this one. */
 export async function copyMeal(formData: FormData) {
   const day = String(formData.get("day"));

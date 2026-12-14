@@ -18,7 +18,7 @@ type Mode = "serving" | "grams";
  * action, hidden fields and button text all come from the caller.
  */
 export function PortionForm(
-  { food, initial, action, hidden, submitLabel, servingsOnly = false, children }:
+  { food, initial, action, hidden, submitLabel, servingsOnly = false, children, after }:
   {
     food: Pick<Food, "kcal" | "protein" | "carb" | "fat" | "fiber" | "servings">;
     initial: Portion | null;
@@ -28,6 +28,8 @@ export function PortionForm(
     /** No Grams tab: a quick add has no real weight to type. */
     servingsOnly?: boolean;
     children?: React.ReactNode;
+    /** Under the main button, inside the form (e.g. a second submit with its own formAction). */
+    after?: React.ReactNode;
   },
 ) {
   const servings = food.servings;
@@ -208,6 +210,7 @@ export function PortionForm(
         <span>{asking ? "Yes, add it" : submitLabel}</span>
         <span className="tnum text-white/80">{kcal(m.kcal)} kcal</span>
       </button>
+      {after}
     </form>
   );
 }

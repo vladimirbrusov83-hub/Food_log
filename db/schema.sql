@@ -102,3 +102,32 @@ CREATE INDEX IF NOT EXISTS foods_store_idx ON foods (store) WHERE store IS NOT N
 -- food's log time (the old rule) — never re-run that here, or every planned
 -- meal would turn into an eaten one on the next db:push.
 ALTER TABLE day_meals ADD COLUMN IF NOT EXISTS eaten_at timestamptz;
+
+-- Favorites (2026-12-14): a saved food at a portion, or a whole meal, that one
+-- tap copies into a day. A single food is just a favorite with one item.
+-- Items keep a snapshot like entries do, so a quick-add (no food behind it)
+-- can be a favorite too; when the food still exists, adding uses its CURRENT
+-- numbers (a food fixed later is fixed in its favorites). Logged entries are
+-- still never rewritten.
+CREATE TABLE IF NOT EXISTS favorites (
+  id         bigserial PRIMARY KEY,
+  name       text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS favorite_items (
+  id            bigserial PRIMARY KEY,
+  favorite_id   bigint NOT NULL REFERENCES favorites(id) ON DELETE CASCADE,
+  food_id       bigint REFERENCES foods(id) ON DELETE SET NULL,
+  name          text NOT NULL,
+  brand         text,
+  grams         real NOT NULL,
+  serving_label text,
+  serving_qty   real,
+  kcal_100g     real NOT NULL,
+  protein_100g  real NOT NULL,
+  carb_100g     real NOT NULL,
+  fat_100g      real NOT NULL,
+  fiber_100g    real,
+  position      int NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS favorite_items_fav_idx ON favorite_items (favorite_id);

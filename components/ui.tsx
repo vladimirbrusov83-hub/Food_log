@@ -103,6 +103,7 @@ const ICONS: Record<string, string> = {
   check: "M5 12.5l4.5 4.5L19 7.5",
   trash: "M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13",
   bolt: "M13 3L5 13.5h6L10 21l8-10.5h-6z",
+  star: "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z",
 };
 
 export function Icon({ name, className = "h-5 w-5", strokeWidth = 2 }:
