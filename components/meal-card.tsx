@@ -157,7 +157,7 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
           {entries.map((e) => {
             const m = forGrams(e, e.grams);
             const speed = speedOf(e.name, e);
-            const protein = proteinTag(e.name, e, e.grams);
+            const protein = proteinTag(e.name, e, e.grams, e.brand);
             return (
               <li key={e.id} className={lifted?.entry.id === e.id ? "opacity-30" : ""}>
                 <SwipeDelete label={e.name} open={swiped === e.id} hold={holdFor(e)}

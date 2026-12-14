@@ -100,9 +100,22 @@ const RULES: Rule[] = [
     not: w("rice cakes?|rice krispies|puffed|crispy|cauliflower|riced|rice milk|ricotta|licorice|brown rice syrup|rice vinegar|corn ?bread|banana bread|garlic bread|bread ?crumbs|breaded|soy|pea protein|quinoa|buckwheat") },
 ];
 
+/**
+ * Named products whose protein is known from the label's ingredient list, so
+ * the name rules (which skip "cereal" as a mixed food) don't have to guess.
+ * Matched on "brand name". Add one only after reading its ingredients.
+ * - GHOST protein cereals (General Mills): milk protein concentrate, sodium
+ *   caseinate, soy protein isolate, whey — all complete (label, Dec 2026).
+ */
+const KNOWN: { group: ProteinGroup; any: RegExp }[] = [
+  { group: "complete", any: /\bghost\b.*\bprotein cereal\b/i },
+];
+
 /** The group, before any amount check. Used for the meal math too. Two
  *  different groups in one name ("chicken and rice") is a mixed food: null. */
-export function proteinGroup(name: string): ProteinGroup | null {
+export function proteinGroup(name: string, brand?: string | null): ProteinGroup | null {
+  const known = KNOWN.find((k) => k.any.test(`${brand ?? ""} ${name}`));
+  if (known) return known.group;
   const n = name.replace(/[,_/()]+/g, " ");
   if (MIXED.test(n) && !w("milk|whey|casein|tofu|seitan|cottage cheese|greek yogh?urt|skyr|protein powder").test(n.replace(new RegExp(MIXED.source, "gi"), " "))) return null;
   const hits = new Set(RULES.filter((r) => r.any.test(n) && !(r.not && r.not.test(n))).map((r) => r.group));
@@ -115,14 +128,14 @@ export function proteinGroup(name: string): ProteinGroup | null {
 const realProtein = (m: Macros) => m.protein >= 2.5 && (m.protein >= 10 || (m.protein * 4) / Math.max(m.kcal, 1) >= 0.2);
 
 /** The pill on a food row, or null. Only where the portion brings ≥5 g protein. */
-export function proteinTag(name: string, per100g: Macros, grams: number): ProteinGroup | null {
+export function proteinTag(name: string, per100g: Macros, grams: number, brand?: string | null): ProteinGroup | null {
   if (!realProtein(per100g) || (per100g.protein * grams) / 100 < 5) return null;
-  return proteinGroup(name);
+  return proteinGroup(name, brand);
 }
 
 const SHORT: Record<"lys" | "saa" | "trp", string> = { lys: "lysine", saa: "methionine", trp: "tryptophan" };
 
-type Logged = Macros & { name: string; grams: number };
+type Logged = Macros & { name: string; brand?: string | null; grams: number };
 
 /**
  * Grams of protein from complete sources, from incomplete ones (low lysine,
@@ -133,7 +146,7 @@ export function proteinSplit(entries: Logged[]): { complete: number; incomplete:
   let complete = 0, incomplete = 0, other = 0;
   for (const e of entries) {
     const p = forGrams(e, e.grams).protein;
-    const g = proteinGroup(e.name);
+    const g = proteinGroup(e.name, e.brand);
     if (!g) other += p;
     else if (g === "complete") complete += p;
     else incomplete += p;
@@ -165,7 +178,7 @@ function proteinNote(entries: Logged[]): string | null {
   for (const e of entries) {
     const p = forGrams(e, e.grams).protein;
     total += p;
-    const g = proteinGroup(e.name);
+    const g = proteinGroup(e.name, e.brand);
     if (!g || p <= 0) continue;
     groups.add(g);
     for (const k of ["lys", "saa", "trp"] as const) sum[k] += PROFILE[g][k] * p;
