@@ -7,6 +7,7 @@ import { MealCard } from "@/components/meal-card";
 import { TodayRedirect } from "@/components/today-redirect";
 import { DayHeader } from "@/components/day-header";
 import { AddMeal } from "@/components/day-controls";
+import { LastDigest } from "@/components/last-digest";
 import { Card } from "@/components/ui";
 import { STANDARD_MEALS } from "@/lib/types";
 
@@ -40,6 +41,7 @@ export default async function DayPage(
             <MacroTargets total={dayTotal} targets={targets} day={d} protein={proteinSplit(meals.flatMap((m) => m.entries))} />
           </div>
         </div>
+        <LastDigest meals={meals} day={d} />
       </Card>
 
       <div className="mt-4 space-y-3 pb-6">

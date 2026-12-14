@@ -100,6 +100,10 @@ of things already decided and traps that look like bugs.
   typed. The portion and quick-add forms ask once ("Tap again if that's right")
   at ≥1500 kcal or ≥20 servings, never for the amount he had last time; it is a
   typo check, not a judgement.
+- **Last meal digested line** (`components/last-digest.tsx`, 2026-12-14): under
+  the day's ring, "Lunch digested by about 3:30pm" (or "since about" once past)
+  for the meal holding the newest logged food. Same estimate and rule as the
+  meal card: only when that food was logged on the day shown; phone's clock.
 - Running `next build` while `npm run dev` is up deletes `.next` underneath it
   and the dev server then 500s on every request. Stop it, `rm -rf .next`,
   restart.
