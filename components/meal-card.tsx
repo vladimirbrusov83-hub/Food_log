@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { deleteEntryInPlace, moveEntryToMeal, removeMeal } from "@/app/actions";
+import { deleteEntryInPlace, moveEntryToMeal, removeMeal, setMealEaten } from "@/app/actions";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
 import { clockText, digestHours, hoursText } from "@/lib/digest";
 import { useStomach } from "./use-stomach";
+import { EatenControl } from "./eaten-control";
 import { mealNotes, SPEED_LABEL, speedOf } from "@/lib/absorb";
 import { PROTEIN_LABEL, proteinNotes, proteinTag } from "@/lib/protein";
 import { portionText } from "@/lib/servings";
@@ -36,7 +37,18 @@ export function MealCard({ meal, meals, day, custom }: { meal: Meal; meals: Meal
   const digest = empty ? 0 : digestHours(total.kcal);
   // The whole day goes through the stomach queue, so a meal eaten before the
   // last one had gone is timed after it (lib/digest.ts).
-  const queue = useStomach(meals.map((m) => (m.name === meal.name ? { ...m, entries } : m)), day);
+  // Shown at once when tapped; the server's copy replaces it when it lands.
+  const [eatenAt, setEatenAt] = useState(meal.eatenAt);
+  useEffect(() => setEatenAt(meal.eatenAt), [meal.eatenAt]);
+  function eat(at: string | null) {
+    if (meal.id === null) return;
+    const id = meal.id, before = eatenAt;
+    setEatenAt(at);
+    start(async () => {
+      try { await setMealEaten(id, at); } catch { setEatenAt(before); }
+    });
+  }
+  const queue = useStomach(meals.map((m) => (m.name === meal.name ? { ...m, entries, eatenAt } : m)), day);
   const mine = queue?.find((q) => q.name === meal.name);
   const notes = empty ? [] : [...mealNotes(entries), ...proteinNotes(entries)];
 
@@ -130,7 +142,9 @@ export function MealCard({ meal, meals, day, custom }: { meal: Meal; meals: Meal
             )}
             {!empty && (
               <span className="block text-[0.8125rem] text-ink-faint">
-                {mine?.after
+                {!eatenAt
+                  ? `Not eaten yet · digests in ~${hoursText(digest)}`
+                  : mine?.after
                   ? <>Approx. digested {clockText(mine.done)} <span className="whitespace-nowrap">· with {mine.after}</span></>
                   : `Approx. digested in ${hoursText(digest)}${mine ? ` · at ${clockText(mine.done)}` : ""}`}
               </span>
@@ -157,6 +171,8 @@ export function MealCard({ meal, meals, day, custom }: { meal: Meal; meals: Meal
           <Icon name="plus" className="h-5 w-5" strokeWidth={2.4} />
         </Link>
       </div>
+
+      {!empty && meal.id !== null && <EatenControl day={day} eatenAt={eatenAt} onChange={eat} />}
 
       {!empty && open && (
         <ul className="divide-y divide-line border-t border-line">

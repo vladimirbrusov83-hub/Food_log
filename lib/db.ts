@@ -63,7 +63,7 @@ async function withServings(rows: FoodRow[]): Promise<Food[]> {
  */
 export async function getDay(day: string): Promise<Meal[]> {
   const rows = (await sql`
-    SELECT m.id, m.name, m.sort_index,
+    SELECT m.id, m.name, m.sort_index, m.eaten_at,
            e.id AS entry_id, e.food_id, e.name AS entry_name, e.brand, e.grams,
            e.serving_label, e.serving_qty,
            e.kcal_100g, e.protein_100g, e.carb_100g, e.fat_100g, e.fiber_100g,
@@ -75,18 +75,19 @@ export async function getDay(day: string): Promise<Meal[]> {
 
   const meals = new Map<string, Meal>();
   for (const name of STANDARD_MEALS) {
-    meals.set(name, { id: null, name, sortIndex: STANDARD_MEALS.indexOf(name), entries: [] });
+    meals.set(name, { id: null, name, sortIndex: STANDARD_MEALS.indexOf(name), eatenAt: null, entries: [] });
   }
   for (const r of rows as unknown as {
-    id: number; name: string; sort_index: number; entry_id: number | null;
+    id: number; name: string; sort_index: number; eaten_at: Date | string | null; entry_id: number | null;
     food_id: number | null; entry_name: string; brand: string | null; grams: number;
     serving_label: string | null; serving_qty: number | null;
     kcal_100g: number; protein_100g: number; carb_100g: number;
     fat_100g: number; fiber_100g: number | null; created_at: Date | string | null;
   }[]) {
-    const meal = meals.get(r.name) ?? { id: null, name: r.name, sortIndex: r.sort_index, entries: [] };
+    const meal: Meal = meals.get(r.name) ?? { id: null, name: r.name, sortIndex: r.sort_index, eatenAt: null, entries: [] };
     meal.id = Number(r.id);
     meal.sortIndex = r.sort_index;
+    meal.eatenAt = r.eaten_at ? new Date(r.eaten_at).toISOString() : null;
     if (r.entry_id !== null) {
       meal.entries.push({
         id: Number(r.entry_id), foodId: r.food_id === null ? null : Number(r.food_id),
@@ -100,6 +101,11 @@ export async function getDay(day: string): Promise<Meal[]> {
     meals.set(r.name, meal);
   }
   return [...meals.values()].sort((a, b) => a.sortIndex - b.sortIndex || a.name.localeCompare(b.name));
+}
+
+/** When a meal was eaten (an ISO time the phone worked out), or null: not yet. */
+export async function setMealEaten(mealId: number, at: string | null) {
+  await sql`UPDATE day_meals SET eaten_at = ${at} WHERE id = ${mealId}`;
 }
 
 /** The meal row for (day, name), created only now that something goes in it. */
@@ -214,7 +220,7 @@ export async function getPastMeals(day: string, meal: string, limit = 24): Promi
     const id = Number(r.id);
     if (!out.has(id)) {
       if (out.size >= limit) break;
-      out.set(id, { id, name: r.name, sortIndex: r.sort_index, day: r.day, entries: [] });
+      out.set(id, { id, name: r.name, sortIndex: r.sort_index, day: r.day, eatenAt: null, entries: [] });
     }
     out.get(id)!.entries.push({
       id: Number(r.entry_id), foodId: r.food_id === null ? null : Number(r.food_id),

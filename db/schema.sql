@@ -95,3 +95,10 @@ ALTER TABLE entries ADD COLUMN IF NOT EXISTS serving_qty   real;
 -- Added 2026-09-29.
 ALTER TABLE foods ADD COLUMN IF NOT EXISTS store text;
 CREATE INDEX IF NOT EXISTS foods_store_idx ON foods (store) WHERE store IS NOT NULL
+
+-- When the meal was eaten — the digestion clock starts here. Null = logged but
+-- not eaten yet (planned); he taps "Ate it" on the card, or picks a time.
+-- Added 2026-12-14. Meals that existed then were backfilled ONCE with their last
+-- food's log time (the old rule) — never re-run that here, or every planned
+-- meal would turn into an eaten one on the next db:push.
+ALTER TABLE day_meals ADD COLUMN IF NOT EXISTS eaten_at timestamptz;

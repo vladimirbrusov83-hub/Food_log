@@ -7,15 +7,15 @@ import { forGrams, sumMacros } from "@/lib/macros";
 import type { Meal } from "@/lib/types";
 
 /**
- * The day's meals run through the stomach queue (lib/digest.ts). A meal's
- * time is its last food's log time, and it only counts when that was on the
- * day being shown — a breakfast typed in that evening has no real eating
- * time. Worked out after mount, in the phone's own timezone (the server is UTC).
+ * The day's eaten meals run through the stomach queue (lib/digest.ts). A
+ * meal's time is when he said he ate it ("Ate it" or a picked time); one not
+ * eaten yet is left out. It only counts when that time falls on the day being
+ * shown. Worked out after mount, in the phone's own timezone (the server is UTC).
  */
 export function useStomach(meals: Meal[], day: string): Digested[] | null {
   const input = meals.map((m) => ({
     name: m.name,
-    at: m.entries.reduce<string>((a, e) => (e.loggedAt && e.loggedAt > a ? e.loggedAt : a), ""),
+    at: m.eatenAt ?? "",
     kcal: sumMacros(m.entries.map((e) => forGrams(e, e.grams))).kcal,
   }));
   const key = JSON.stringify(input);

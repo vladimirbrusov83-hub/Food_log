@@ -83,6 +83,13 @@ export async function deleteEntryInPlace(entryId: number) {
   revalidatePath("/");
 }
 
+/** "Ate it" on a meal card, or a time picked for it; null puts it back to not eaten. */
+export async function setMealEaten(mealId: number, at: string | null) {
+  if (at !== null && Number.isNaN(Date.parse(at))) return;
+  await db.setMealEaten(mealId, at);
+  revalidatePath("/");
+}
+
 /** A food dragged onto another meal on the day screen. */
 export async function moveEntryToMeal(entryId: number, day: string, meal: string) {
   await db.moveEntry(entryId, day, meal);

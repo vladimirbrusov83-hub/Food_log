@@ -45,6 +45,9 @@ export type Meal = {
   id: number | null;
   name: string;
   sortIndex: number;
+  /** When it was eaten (ISO), or null: logged but not eaten yet. The
+   *  digestion clock starts here, not at the log time. */
+  eatenAt: string | null;
   entries: Entry[];
 };
 
