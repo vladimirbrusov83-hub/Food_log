@@ -6,8 +6,8 @@ import { toDayString } from "@/lib/day";
 /**
  * Under a meal's header: has he eaten it yet? Food logged into a meal is only
  * planned until he taps "Ate it" (now) or picks a time; the digestion clock
- * (lib/digest.ts) starts there. Once eaten, the time stays editable; clearing
- * it in the picker puts the meal back to not eaten.
+ * (lib/digest.ts) starts there. Once eaten, the time stays editable, and
+ * "Not eaten" puts the meal back (clearing the picker does too, where it fires).
  *
  * "Ate it" only shows on today: on another day "now" would be the wrong date,
  * so there he picks a time, which lands on the day being shown. Times are the
@@ -27,10 +27,18 @@ export function EatenControl({ day, eatenAt, onChange }: {
 
   if (eatenAt) {
     return (
-      <label className="flex items-center gap-2 px-5 pb-3 text-[0.8125rem] text-ink-dim">
-        Eaten at
-        <input type="time" className={input} value={hhmm(eatenAt)} onChange={(e) => pick(e.target.value)} />
-      </label>
+      <div className="flex items-center gap-2 px-5 pb-3 text-[0.8125rem] text-ink-dim">
+        <label className="flex items-center gap-2">
+          Eaten at
+          <input type="time" className={input} value={hhmm(eatenAt)} onChange={(e) => pick(e.target.value)} />
+        </label>
+        {/* iOS's picker "Clear" doesn't reliably fire a change, so un-eating
+            (an accidental "Ate it") gets its own button. */}
+        <button type="button" onClick={() => onChange(null)}
+                className="press ml-auto min-h-9 rounded-full px-3 text-sm font-medium text-ink-dim">
+          Not eaten
+        </button>
+      </div>
     );
   }
   return (
