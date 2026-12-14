@@ -6,6 +6,7 @@ import { deleteEntryInPlace, moveEntryToMeal, removeMeal } from "@/app/actions";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
 import { digestHours, hoursText } from "@/lib/digest";
 import { mealNotes, SPEED_LABEL, speedOf } from "@/lib/absorb";
+import { PROTEIN_LABEL, proteinNote, proteinTag } from "@/lib/protein";
 import { portionText } from "@/lib/servings";
 import type { Entry, Meal } from "@/lib/types";
 import { MacroInline } from "./macro-bar";
@@ -33,7 +34,7 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
   const total = sumMacros(entries.map((e) => forGrams(e, e.grams)));
   const digest = empty ? 0 : digestHours(total.kcal);
   const doneAt = useDoneAt(entries, day, digest);
-  const notes = empty ? [] : mealNotes(entries);
+  const notes = empty ? [] : [...mealNotes(entries), proteinNote(entries)].filter((n): n is string => !!n);
 
   // Fresh data from the server replaces the optimistic hiding — otherwise a
   // food moved out and back again would stay hidden. A meal that just got
@@ -156,6 +157,7 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
           {entries.map((e) => {
             const m = forGrams(e, e.grams);
             const speed = speedOf(e.name, e);
+            const protein = proteinTag(e.name, e, e.grams);
             return (
               <li key={e.id} className={lifted?.entry.id === e.id ? "opacity-30" : ""}>
                 <SwipeDelete label={e.name} open={swiped === e.id} hold={holdFor(e)}
@@ -170,6 +172,11 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
                         {speed && (
                           <span className="shrink-0 rounded-full bg-sunken px-1.5 py-px text-[0.6875rem] font-medium leading-4 text-ink-dim">
                             {SPEED_LABEL[speed]}
+                          </span>
+                        )}
+                        {protein && (
+                          <span className="shrink-0 rounded-full bg-sunken px-1.5 py-px text-[0.6875rem] font-medium leading-4 text-ink-dim">
+                            {PROTEIN_LABEL[protein]}
                           </span>
                         )}
                       </span>

@@ -67,6 +67,15 @@ of things already decided and traps that look like bugs.
   slow carbs; the "~6–7 h" casein line needs 25 g, below that "for hours"). Separate from
   `lib/digest.ts` (stomach emptying, calories only). Check a rule change by
   sorting the whole library with a script — never by reading the JSONs.
+- **Complete / incomplete protein** (`lib/protein.ts`, 2026-12-14): same
+  read-time, name + macro-check pattern as the speed tags, separate file. Groups:
+  complete (animal, dairy, soy), low lysine (grains, nuts, seeds, seitan), low
+  methionine (beans, lentils, pea protein), no tryptophan (gelatin, collagen) —
+  from Herreman 2020 DIAAS + USDA SR Legacy medians. Pill only when protein is
+  real (≥10 g/100 g or ≥20% of kcal) and the portion brings ≥5 g. The meal note
+  mixes groups by protein grams (grains + beans can read "complete together");
+  it states facts, never what to add — plant proteins combine over the day.
+  Quinoa, chia, buckwheat, blends, bars and mixed dishes stay untagged on purpose.
 - **Search** (2026-12-14, after the Llama sim): the rules live in `lib/search.ts`
   (pure; `~/Documents/FoodLogSim` compiles it and replays every sim query —
   `node replay-search.mjs`). Words match at the start of a word ("apple" is not
