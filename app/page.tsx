@@ -2,6 +2,7 @@ import { getDay, getLoggedDaysBetween, getTargets } from "@/lib/db";
 import { isDayString, shiftDay } from "@/lib/day";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
 import { MacroDonut, MacroTargets } from "@/components/macro-bar";
+import { proteinSplit } from "@/lib/protein";
 import { MealCard } from "@/components/meal-card";
 import { TodayRedirect } from "@/components/today-redirect";
 import { DayHeader } from "@/components/day-header";
@@ -36,7 +37,7 @@ export default async function DayPage(
             <span className="mt-1 text-xs font-medium text-ink-dim">kcal</span>
           </MacroDonut>
           <div className="min-w-0 flex-1">
-            <MacroTargets total={dayTotal} targets={targets} day={d} />
+            <MacroTargets total={dayTotal} targets={targets} day={d} protein={proteinSplit(meals.flatMap((m) => m.entries))} />
           </div>
         </div>
       </Card>

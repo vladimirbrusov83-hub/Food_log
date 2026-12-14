@@ -122,15 +122,36 @@ export function proteinTag(name: string, per100g: Macros, grams: number): Protei
 
 const SHORT: Record<"lys" | "saa" | "trp", string> = { lys: "lysine", saa: "methionine", trp: "tryptophan" };
 
+type Logged = Macros & { name: string; grams: number };
+
 /**
- * One line for the meal card, or null. Needs ≥10 g protein from foods it can
- * sort, and those must be most (≥70%) of the meal's protein — otherwise it
- * would be guessing. Mixes the groups by protein grams: grains (short of
- * lysine) and beans (short of methionine) cover each other when beans bring
- * roughly 60–85% of that plant protein.
+ * Grams of protein from complete sources and from incomplete ones (low lysine,
+ * low methionine, no tryptophan). Foods it can't sort count in neither, so the
+ * two can add up to less than the protein total.
  */
-export function proteinNote(entries: (Macros & { name: string; grams: number })[]): string | null {
-  let total = 0, known = 0, completeP = 0;
+export function proteinSplit(entries: Logged[]): { complete: number; incomplete: number } {
+  let complete = 0, incomplete = 0;
+  for (const e of entries) {
+    const g = proteinGroup(e.name);
+    if (!g) continue;
+    const p = forGrams(e, e.grams).protein;
+    if (g === "complete") complete += p; else incomplete += p;
+  }
+  return { complete, incomplete };
+}
+
+const gr = (n: number) => `${Math.round(n)} g`;
+
+/**
+ * One line for the meal card, or null. Grams from complete and incomplete
+ * sources; when it is all incomplete, also what it runs short of — or that
+ * grains and beans cover each other (mixed by protein grams: beans bringing
+ * roughly 60–85% of that protein). The verdict needs ≥10 g from foods it can
+ * sort, and those must be most (≥70%) of the meal's protein.
+ * Kept under ~35 characters to fit one line on a 375 px phone.
+ */
+export function proteinNote(entries: Logged[]): string | null {
+  let total = 0;
   const sum = { lys: 0, saa: 0, trp: 0 };
   const groups = new Set<ProteinGroup>();
   for (const e of entries) {
@@ -138,14 +159,17 @@ export function proteinNote(entries: (Macros & { name: string; grams: number })[
     total += p;
     const g = proteinGroup(e.name);
     if (!g || p <= 0) continue;
-    known += p;
     groups.add(g);
-    if (g === "complete") completeP += p;
     for (const k of ["lys", "saa", "trp"] as const) sum[k] += PROFILE[g][k] * p;
   }
-  if (known < 10 || known < total * 0.7) return null;
-  const score = (Object.keys(sum) as (keyof typeof sum)[]).map((k) => [k, sum[k] / known] as const).sort((a, b) => a[1] - b[1]);
-  const [low, value] = score[0];
-  if (value >= 0.9) return completeP * 2 >= known || groups.size < 2 ? "Protein: complete" : "Protein: complete together";
-  return low === "trp" ? "Protein: short on tryptophan" : `Protein: low in ${SHORT[low]}`;
+  const { complete, incomplete } = proteinSplit(entries);
+  const known = complete + incomplete;
+  if (known < 5) return null;
+  if (Math.round(incomplete) === 0) return `Complete protein: all ${gr(complete)}`;
+  if (Math.round(complete) > 0) return `Complete ${gr(complete)} · incomplete ${gr(incomplete)}`;
+  // All of it incomplete: say what it runs short of, when there's enough to say.
+  if (known < 10 || known < total * 0.7) return `Incomplete protein ${gr(incomplete)}`;
+  const [low, value] = (Object.keys(sum) as (keyof typeof sum)[]).map((k) => [k, sum[k] / known] as const).sort((a, b) => a[1] - b[1])[0];
+  if (value >= 0.9) return `Protein ${gr(incomplete)}: complete together`;
+  return `Incomplete ${gr(incomplete)}: ${low === "trp" ? "no tryptophan" : `low ${SHORT[low]}`}`;
 }

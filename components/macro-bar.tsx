@@ -62,7 +62,8 @@ export function MacroDonut(
  * stays full and the number says by how much.
  */
 export function MacroTargets(
-  { total, targets, day }: { total: MacroTotal; targets: Targets; day: string },
+  { total, targets, day, protein }:
+  { total: MacroTotal; targets: Targets; day: string; protein?: { complete: number; incomplete: number } },
 ) {
   return (
     <div className="space-y-3">
@@ -87,6 +88,13 @@ export function MacroTargets(
                 <div className="fill-in h-full rounded-full" style={{ width: `${pct * 100}%`, background: m.color }} />
               )}
             </div>
+            {m.key === "protein" && protein && protein.complete + protein.incomplete >= 1 && (
+              // Each half stays whole: one line where it fits, two on a narrow phone.
+              <div className="tnum mt-1 flex flex-wrap gap-x-3 text-xs text-ink-faint">
+                <span className="whitespace-nowrap">Complete <span className="font-medium text-ink-dim">{Math.round(protein.complete)} g</span></span>
+                <span className="whitespace-nowrap">Incomplete <span className="font-medium text-ink-dim">{Math.round(protein.incomplete)} g</span></span>
+              </div>
+            )}
           </div>
         );
       })}

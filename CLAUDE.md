@@ -76,6 +76,9 @@ of things already decided and traps that look like bugs.
   mixes groups by protein grams (grains + beans can read "complete together");
   it states facts, never what to add — plant proteins combine over the day.
   Quinoa, chia, buckwheat, blends, bars and mixed dishes stay untagged on purpose.
+  Grams: `proteinSplit` counts protein from complete vs incomplete sources (foods
+  it can't sort count in neither) — shown in the meal note and under the day's
+  protein bar.
 - **Search** (2026-12-14, after the Llama sim): the rules live in `lib/search.ts`
   (pure; `~/Documents/FoodLogSim` compiles it and replays every sim query —
   `node replay-search.mjs`). Words match at the start of a word ("apple" is not
