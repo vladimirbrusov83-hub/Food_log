@@ -106,7 +106,7 @@ const RULES: Rule[] = [
       /\bwhite\b.*\bbread\b|\bbread\b.*\bwhite\b/i,
       /\bwhite\b.*\brice\b|\brice\b.*\bwhite\b/i,
       w("jasmine rice|sticky rice|glutinous rice|instant rice|minute rice|rice cakes?|puffed rice|rice krispies|" +
-        "corn ?flakes|bagels?|baguettes?|english muffins?|pretzels?|saltines?|waffles?|" +
+        "corn ?flakes|bagels?|baguettes?|french bread|italian bread|english muffins?|pretzels?|saltines?|waffles?|" +
         "instant oat(?:meal|s)?|cream of wheat|grits"),
       /\bpotato(?:es)?\b.*\b(?:baked|boiled|mashed|russet|flesh)\b|\b(?:baked|boiled|mashed|russet)\b.*\bpotato(?:es)?\b/i,
     ],
