@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { deleteEntryInPlace, moveEntryToMeal, removeMeal } from "@/app/actions";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
 import { digestHours, hoursText } from "@/lib/digest";
+import { mealNotes, SPEED_LABEL, speedOf } from "@/lib/absorb";
 import { portionText } from "@/lib/servings";
 import type { Entry, Meal } from "@/lib/types";
 import { MacroInline } from "./macro-bar";
@@ -32,6 +33,7 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
   const total = sumMacros(entries.map((e) => forGrams(e, e.grams)));
   const digest = empty ? 0 : digestHours(total.kcal);
   const doneAt = useDoneAt(entries, day, digest);
+  const notes = empty ? [] : mealNotes(entries);
 
   // Fresh data from the server replaces the optimistic hiding — otherwise a
   // food moved out and back again would stay hidden. A meal that just got
@@ -126,6 +128,9 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
                 Approx. digested in {hoursText(digest)}{doneAt ? ` · at ${doneAt}` : ""}
               </span>
             )}
+            {notes.map((n) => (
+              <span key={n} className="block text-[0.8125rem] text-ink-faint">{n}</span>
+            ))}
           </span>
           {!empty && (
             <Icon name="chevron"
@@ -150,6 +155,7 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
         <ul className="divide-y divide-line border-t border-line">
           {entries.map((e) => {
             const m = forGrams(e, e.grams);
+            const speed = speedOf(e.name, e);
             return (
               <li key={e.id} className={lifted?.entry.id === e.id ? "opacity-30" : ""}>
                 <SwipeDelete label={e.name} open={swiped === e.id} hold={holdFor(e)}
@@ -157,8 +163,15 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
                   <Link href={`/entry/${e.id}`} className="flex min-h-16 items-center gap-3 px-5 py-2.5 active:bg-sunken">
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[0.9375rem] font-medium">{e.name}</span>
-                      <span className="tnum block truncate text-[0.8125rem] text-ink-dim">
-                        {portionText(e)}{e.brand ? ` · ${e.brand}` : ""}
+                      <span className="flex min-w-0 items-center gap-1.5 text-[0.8125rem] text-ink-dim">
+                        <span className="tnum min-w-0 truncate">
+                          {portionText(e)}{e.brand ? ` · ${e.brand}` : ""}
+                        </span>
+                        {speed && (
+                          <span className="shrink-0 rounded-full bg-sunken px-1.5 py-px text-[0.6875rem] font-medium leading-4 text-ink-dim">
+                            {SPEED_LABEL[speed]}
+                          </span>
+                        )}
                       </span>
                       <MacroInline m={m} className="mt-0.5" />
                     </span>

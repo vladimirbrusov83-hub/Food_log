@@ -59,6 +59,14 @@ of things already decided and traps that look like bugs.
   (`moveEntryToMeal`); the drop target is found by `elementFromPoint` on
   `[data-meal]`, so the cards share no state. Delete and move hide the row at
   once and put it back if the action throws.
+- **Food speed tags** (`lib/absorb.ts`, 2026-12-13): fast sugar / fast carbs /
+  slow carbs / fast protein / slow protein, worked out at read time from the
+  entry's own name + per-100g macros. A name match must also pass a macro check
+  (Diet Coke matches "cola" but has no carbs). No tag when unsure, never a guess.
+  Meal notes only fire past a real amount (15 g fast carbs or protein, 20 g
+  slow carbs; the "~6–7 h" casein line needs 25 g, below that "for hours"). Separate from
+  `lib/digest.ts` (stomach emptying, calories only). Check a rule change by
+  sorting the whole library with a script — never by reading the JSONs.
 - Running `next build` while `npm run dev` is up deletes `.next` underneath it
   and the dev server then 500s on every request. Stop it, `rm -rf .next`,
   restart.
