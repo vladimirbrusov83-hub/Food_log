@@ -6,7 +6,7 @@ import { deleteEntryInPlace, moveEntryToMeal, removeMeal } from "@/app/actions";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
 import { digestHours, hoursText } from "@/lib/digest";
 import { mealNotes, SPEED_LABEL, speedOf } from "@/lib/absorb";
-import { PROTEIN_LABEL, proteinNote, proteinTag } from "@/lib/protein";
+import { PROTEIN_LABEL, proteinNotes, proteinTag } from "@/lib/protein";
 import { portionText } from "@/lib/servings";
 import type { Entry, Meal } from "@/lib/types";
 import { MacroInline } from "./macro-bar";
@@ -34,7 +34,7 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
   const total = sumMacros(entries.map((e) => forGrams(e, e.grams)));
   const digest = empty ? 0 : digestHours(total.kcal);
   const doneAt = useDoneAt(entries, day, digest);
-  const notes = empty ? [] : [...mealNotes(entries), proteinNote(entries)].filter((n): n is string => !!n);
+  const notes = empty ? [] : [...mealNotes(entries), ...proteinNotes(entries)];
 
   // Fresh data from the server replaces the optimistic hiding — otherwise a
   // food moved out and back again would stay hidden. A meal that just got

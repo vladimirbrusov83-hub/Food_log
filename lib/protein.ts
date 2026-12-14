@@ -125,19 +125,20 @@ const SHORT: Record<"lys" | "saa" | "trp", string> = { lys: "lysine", saa: "meth
 type Logged = Macros & { name: string; grams: number };
 
 /**
- * Grams of protein from complete sources and from incomplete ones (low lysine,
- * low methionine, no tryptophan). Foods it can't sort count in neither, so the
- * two can add up to less than the protein total.
+ * Grams of protein from complete sources, from incomplete ones (low lysine,
+ * low methionine, no tryptophan), and "other": foods it can't sort (protein
+ * bars, mixed dishes, vegetables). The three always add up to the total.
  */
-export function proteinSplit(entries: Logged[]): { complete: number; incomplete: number } {
-  let complete = 0, incomplete = 0;
+export function proteinSplit(entries: Logged[]): { complete: number; incomplete: number; other: number } {
+  let complete = 0, incomplete = 0, other = 0;
   for (const e of entries) {
-    const g = proteinGroup(e.name);
-    if (!g) continue;
     const p = forGrams(e, e.grams).protein;
-    if (g === "complete") complete += p; else incomplete += p;
+    const g = proteinGroup(e.name);
+    if (!g) other += p;
+    else if (g === "complete") complete += p;
+    else incomplete += p;
   }
-  return { complete, incomplete };
+  return { complete, incomplete, other };
 }
 
 const gr = (n: number) => `${Math.round(n)} g`;
@@ -150,7 +151,14 @@ const gr = (n: number) => `${Math.round(n)} g`;
  * sort, and those must be most (≥70%) of the meal's protein.
  * Kept under ~35 characters to fit one line on a 375 px phone.
  */
-export function proteinNote(entries: Logged[]): string | null {
+export function proteinNotes(entries: Logged[]): string[] {
+  const { other } = proteinSplit(entries);
+  const main = proteinNote(entries);
+  // Protein it can't sort still counts: its own line, so the grams add up.
+  return [main, Math.round(other) >= 1 ? `Other protein ${gr(other)} (type unknown)` : null].filter((n): n is string => !!n);
+}
+
+function proteinNote(entries: Logged[]): string | null {
   let total = 0;
   const sum = { lys: 0, saa: 0, trp: 0 };
   const groups = new Set<ProteinGroup>();
@@ -165,7 +173,7 @@ export function proteinNote(entries: Logged[]): string | null {
   const { complete, incomplete } = proteinSplit(entries);
   const known = complete + incomplete;
   if (known < 5) return null;
-  if (Math.round(incomplete) === 0) return `Complete protein: all ${gr(complete)}`;
+  if (Math.round(incomplete) === 0) return `Complete protein ${gr(complete)}`;
   if (Math.round(complete) > 0) return `Complete ${gr(complete)} · incomplete ${gr(incomplete)}`;
   // All of it incomplete: say what it runs short of, when there's enough to say.
   if (known < 10 || known < total * 0.7) return `Incomplete protein ${gr(incomplete)}`;
