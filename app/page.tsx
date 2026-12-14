@@ -46,7 +46,7 @@ export default async function DayPage(
 
       <div className="mt-4 space-y-3 pb-6">
         {meals.map((meal) => (
-          <MealCard key={meal.name} meal={meal} day={d}
+          <MealCard key={meal.name} meal={meal} meals={meals} day={d}
                     custom={!(STANDARD_MEALS as readonly string[]).includes(meal.name)} />
         ))}
         <AddMeal day={d} existing={meals.map((m) => m.name)} />

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { deleteEntryInPlace, moveEntryToMeal, removeMeal } from "@/app/actions";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
-import { digestHours, hoursText } from "@/lib/digest";
+import { clockText, digestHours, hoursText } from "@/lib/digest";
+import { useStomach } from "./use-stomach";
 import { mealNotes, SPEED_LABEL, speedOf } from "@/lib/absorb";
 import { PROTEIN_LABEL, proteinNotes, proteinTag } from "@/lib/protein";
 import { portionText } from "@/lib/servings";
@@ -23,7 +24,7 @@ import { Card, Icon } from "./ui";
  * `data-drop` attribute straight on the DOM, so the cards need no shared
  * state: whichever card the finger is over lights up.
  */
-export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custom: boolean }) {
+export function MealCard({ meal, meals, day, custom }: { meal: Meal; meals: Meal[]; day: string; custom: boolean }) {
   const [open, setOpen] = useState(meal.entries.length > 0);
   const [swiped, setSwiped] = useState<number | null>(null);
   // Hidden the moment Delete is tapped; the server catches up behind it.
@@ -33,7 +34,10 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
   const empty = entries.length === 0;
   const total = sumMacros(entries.map((e) => forGrams(e, e.grams)));
   const digest = empty ? 0 : digestHours(total.kcal);
-  const doneAt = useDoneAt(entries, day, digest);
+  // The whole day goes through the stomach queue, so a meal eaten before the
+  // last one had gone is timed after it (lib/digest.ts).
+  const queue = useStomach(meals.map((m) => (m.name === meal.name ? { ...m, entries } : m)), day);
+  const mine = queue?.find((q) => q.name === meal.name);
   const notes = empty ? [] : [...mealNotes(entries), ...proteinNotes(entries)];
 
   // Fresh data from the server replaces the optimistic hiding — otherwise a
@@ -126,7 +130,9 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
             )}
             {!empty && (
               <span className="block text-[0.8125rem] text-ink-faint">
-                Approx. digested in {hoursText(digest)}{doneAt ? ` · at ${doneAt}` : ""}
+                {mine?.after
+                  ? <>Approx. digested {clockText(mine.done)} <span className="whitespace-nowrap">· with {mine.after}</span></>
+                  : `Approx. digested in ${hoursText(digest)}${mine ? ` · at ${clockText(mine.done)}` : ""}`}
               </span>
             )}
             {notes.map((n) => (
@@ -207,25 +213,4 @@ export function MealCard({ meal, day, custom }: { meal: Meal; day: string; custo
       )}
     </Card>
   );
-}
-
-/**
- * Clock time the meal should be digested by: the last food's log time plus
- * the estimate. Only when that food was logged on the day being shown — a
- * breakfast typed in that evening has no real eating time. Worked out after
- * mount, in the phone's own timezone (the server is UTC).
- */
-function useDoneAt(entries: Entry[], day: string, hours: number): string | null {
-  const [text, setText] = useState<string | null>(null);
-  const last = entries.reduce<string | undefined>(
-    (a, e) => (e.loggedAt && (!a || e.loggedAt > a) ? e.loggedAt : a), undefined);
-  useEffect(() => {
-    if (!last || !hours) return setText(null);
-    const t = new Date(last);
-    const local = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
-    if (local !== day) return setText(null);
-    const done = new Date(t.getTime() + hours * 3600_000);
-    setText(done.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s/g, "").toLowerCase());
-  }, [last, day, hours]);
-  return text;
 }

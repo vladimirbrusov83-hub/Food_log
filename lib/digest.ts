@@ -24,3 +24,39 @@ export function digestHours(kcal: number): number {
 export function hoursText(h: number): string {
   return Number.isInteger(h) ? `${h} h` : `${Math.floor(h)}½ h`;
 }
+
+/** kcal the stomach passes on per hour once it has started (the model above). */
+const RATE = 250;
+
+export type Eaten = { name: string; at: number; kcal: number };
+/** done: when this meal's food has left. after: the earlier meals still in the
+ *  stomach when this one was eaten ("Lunch + Snack"), or null if it was empty. */
+export type Digested = { name: string; at: number; done: number; after: string | null };
+
+/**
+ * Meals that overlap. The stomach empties at a steady rate whatever is in it,
+ * so a meal eaten before the last one has gone joins the queue: it gets no new
+ * 1 h start, its calories leave after what is already there, at the same
+ * 250 kcal/h. Food leaves in the order it was eaten, so an earlier meal keeps
+ * its own time. No study measures stacked meals directly; this is the
+ * steady-rate finding carried over. Times in ms.
+ */
+export function stomachQueue(meals: Eaten[]): Digested[] {
+  const out: Digested[] = [];
+  let free = -Infinity;
+  for (const m of [...meals].sort((a, b) => a.at - b.at)) {
+    if (m.kcal <= 0) continue;
+    const stacked = m.at < free;
+    const done = stacked ? free + (m.kcal / RATE) * 3600_000 : m.at + digestHours(m.kcal) * 3600_000;
+    // Every earlier meal not yet gone when this one was eaten.
+    const still = out.filter((o) => o.done > m.at).map((o) => o.name);
+    out.push({ name: m.name, at: m.at, done, after: stacked ? still.join(" + ") : null });
+    free = done;
+  }
+  return out;
+}
+
+/** "1:05pm" in the phone's own clock. */
+export function clockText(ms: number): string {
+  return new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s/g, "").toLowerCase();
+}
