@@ -49,8 +49,9 @@ export function stomachQueue(meals: Eaten[]): Digested[] {
     const stacked = m.at < free;
     const done = stacked ? free + (m.kcal / RATE) * 3600_000 : m.at + digestHours(m.kcal) * 3600_000;
     // Every earlier meal not yet gone when this one was eaten.
-    const still = out.filter((o) => o.done > m.at).map((o) => o.name);
-    out.push({ name: m.name, at: m.at, done, after: stacked ? still.join(" + ") : null });
+    // A later bite of the same meal (milk added to a snack) is not "with Snack".
+    const still = [...new Set(out.filter((o) => o.done > m.at && o.name !== m.name).map((o) => o.name))];
+    out.push({ name: m.name, at: m.at, done, after: stacked && still.length ? still.join(" + ") : null });
     free = done;
   }
   return out;

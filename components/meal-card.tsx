@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { deleteEntryInPlace, moveEntryToMeal, removeMeal, setMealEaten } from "@/app/actions";
+import { deleteEntryInPlace, moveEntryToMeal, removeMeal, setEntriesEaten } from "@/app/actions";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
 import { clockText, digestHours, hoursText } from "@/lib/digest";
-import { useStomach } from "./use-stomach";
+import { eatenBatches, useStomach } from "./use-stomach";
 import { EatenControl } from "./eaten-control";
 import { mealNotes, SPEED_LABEL, speedOf } from "@/lib/absorb";
 import { PROTEIN_LABEL, proteinNotes, proteinTag } from "@/lib/protein";
@@ -31,25 +31,34 @@ export function MealCard({ meal, meals, day, custom }: { meal: Meal; meals: Meal
   // Hidden the moment Delete is tapped; the server catches up behind it.
   const [gone, setGone] = useState<number[]>([]);
   const [, start] = useTransition();
-  const entries = meal.entries.filter((e) => !gone.includes(e.id));
+  // When each food was eaten, as tapped: shown at once, and the server's copy
+  // replaces it when it lands. Food added to a meal he already ate starts
+  // "not eaten yet", with its own Ate it.
+  const [ateOver, setAteOver] = useState<Record<number, string | null>>({});
+  useEffect(() => setAteOver({}), [meal.entries]);
+  const entries = meal.entries
+    .filter((e) => !gone.includes(e.id))
+    .map((e) => (e.id in ateOver ? { ...e, eatenAt: ateOver[e.id] } : e));
   const empty = entries.length === 0;
   const total = sumMacros(entries.map((e) => forGrams(e, e.grams)));
   const digest = empty ? 0 : digestHours(total.kcal);
-  // The whole day goes through the stomach queue, so a meal eaten before the
-  // last one had gone is timed after it (lib/digest.ts).
-  // Shown at once when tapped; the server's copy replaces it when it lands.
-  const [eatenAt, setEatenAt] = useState(meal.eatenAt);
-  useEffect(() => setEatenAt(meal.eatenAt), [meal.eatenAt]);
-  function eat(at: string | null) {
-    if (meal.id === null) return;
-    const id = meal.id, before = eatenAt;
-    setEatenAt(at);
+  const batches = eatenBatches(entries);
+  const uneaten = entries.filter((e) => !e.eatenAt);
+  const uneatenDigest = uneaten.length ? digestHours(sumMacros(uneaten.map((e) => forGrams(e, e.grams))).kcal) : 0;
+  /** Set when the foods eaten at `from` (null: not eaten yet) were eaten. */
+  function eat(from: string | null, at: string | null) {
+    const ids = entries.filter((e) => (e.eatenAt ?? null) === from).map((e) => e.id);
+    if (!ids.length) return;
+    setAteOver((o) => ({ ...o, ...Object.fromEntries(ids.map((id) => [id, at])) }));
     start(async () => {
-      try { await setMealEaten(id, at); } catch { setEatenAt(before); }
+      try { await setEntriesEaten(ids, at); }
+      catch { setAteOver((o) => Object.fromEntries(Object.entries(o).filter(([k]) => !ids.includes(Number(k))))); }
     });
   }
-  const queue = useStomach(meals.map((m) => (m.name === meal.name ? { ...m, entries, eatenAt } : m)), day);
-  const mine = queue?.find((q) => q.name === meal.name);
+  // The whole day goes through the stomach queue, so food eaten before the
+  // last lot had gone is timed after it (lib/digest.ts).
+  const queue = useStomach(meals.map((m) => (m.name === meal.name ? { ...m, entries } : m)), day);
+  const mine = queue?.filter((q) => q.name === meal.name).at(-1);
   const notes = empty ? [] : [...mealNotes(entries), ...proteinNotes(entries)];
 
   // Fresh data from the server replaces the optimistic hiding — otherwise a
@@ -140,13 +149,19 @@ export function MealCard({ meal, meals, day, custom }: { meal: Meal; meals: Meal
                 <MacroInline m={total} />
               </span>
             )}
-            {!empty && (
+            {batches.length > 0 && (
               <span className="block text-[0.8125rem] text-ink-faint">
-                {!eatenAt
-                  ? `Not eaten yet · digests in ~${hoursText(digest)}`
-                  : mine?.after
+                {mine?.after
                   ? <>Approx. digested {clockText(mine.done)} <span className="whitespace-nowrap">· with {mine.after}</span></>
-                  : `Approx. digested in ${hoursText(digest)}${mine ? ` · at ${clockText(mine.done)}` : ""}`}
+                  : batches.length === 1 && !uneaten.length
+                  ? `Approx. digested in ${hoursText(digest)}${mine ? ` · at ${clockText(mine.done)}` : ""}`
+                  : mine ? `Approx. digested ${clockText(mine.done)}` : null}
+              </span>
+            )}
+            {uneaten.length > 0 && (
+              <span className="block text-[0.8125rem] text-ink-faint">
+                {batches.length ? `${uneaten.length === 1 ? "1 food" : `${uneaten.length} foods`} not eaten yet` : "Not eaten yet"}
+                {` · digests in ~${hoursText(uneatenDigest)}`}
               </span>
             )}
             {notes.map((n) => (
@@ -172,7 +187,18 @@ export function MealCard({ meal, meals, day, custom }: { meal: Meal; meals: Meal
         </Link>
       </div>
 
-      {!empty && meal.id !== null && <EatenControl day={day} eatenAt={eatenAt} onChange={eat} />}
+      {!empty && meal.id !== null && (
+        <>
+          {batches.map((b) => (
+            <EatenControl key={b.at} day={day} eatenAt={b.at} onChange={(at) => eat(b.at, at)}
+                          note={batches.length > 1 || uneaten.length ? b.entries.map((e) => e.name).join(", ") : undefined} />
+          ))}
+          {uneaten.length > 0 && (
+            <EatenControl day={day} eatenAt={null} onChange={(at) => eat(null, at)}
+                          note={batches.length ? uneaten.map((e) => e.name).join(", ") : undefined} />
+          )}
+        </>
+      )}
 
       {!empty && open && (
         <ul className="divide-y divide-line border-t border-line">

@@ -94,7 +94,7 @@ ALTER TABLE entries ADD COLUMN IF NOT EXISTS serving_qty   real;
 -- source = 'store'. `store` names the shop; null for everything else.
 -- Added 2026-09-29.
 ALTER TABLE foods ADD COLUMN IF NOT EXISTS store text;
-CREATE INDEX IF NOT EXISTS foods_store_idx ON foods (store) WHERE store IS NOT NULL
+CREATE INDEX IF NOT EXISTS foods_store_idx ON foods (store) WHERE store IS NOT NULL;
 
 -- When the meal was eaten — the digestion clock starts here. Null = logged but
 -- not eaten yet (planned); he taps "Ate it" on the card, or picks a time.
@@ -131,3 +131,11 @@ CREATE TABLE IF NOT EXISTS favorite_items (
   position      int NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS favorite_items_fav_idx ON favorite_items (favorite_id);
+
+-- When each FOOD was eaten (2026-12-15). Replaces day_meals.eaten_at as the
+-- digestion clock: food added to a meal he already ate starts "not eaten yet"
+-- and gets its own Ate it (his Snack: latte at 9:19, milk + whey added later).
+-- Null = logged but not eaten. day_meals.eaten_at is no longer read; existing
+-- entries were copied from it ONCE by scripts/backfill-entry-eaten.mjs — never
+-- do that here, or every planned food would turn eaten on the next db:push.
+ALTER TABLE entries ADD COLUMN IF NOT EXISTS eaten_at timestamptz;

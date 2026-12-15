@@ -104,6 +104,10 @@ of things already decided and traps that look like bugs.
   the day's ring, "Lunch digested by about 3:30pm" (or "since about" once past)
   for the meal holding the newest logged food. Same estimate and rule as the
   meal card: only when that food was logged on the day shown; phone's clock.
+- **Eaten time is per food** (`entries.eaten_at`, 2026-12-15), not per meal:
+  food added to a meal he already ate starts "not eaten yet" with its own Ate
+  it, and the stomach queue gets one item per (meal, eaten time).
+  `day_meals.eaten_at` is no longer read. New entries always start null.
 - Running `next build` while `npm run dev` is up deletes `.next` underneath it
   and the dev server then 500s on every request. Stop it, `rm -rf .next`,
   restart.

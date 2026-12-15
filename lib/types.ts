@@ -32,6 +32,9 @@ export type Entry = Macros & {
   servingQty: number | null;
   /** When it was logged (ISO). Only the day screen loads it. */
   loggedAt?: string;
+  /** When it was eaten (ISO), or null: logged but not eaten yet. The
+   *  digestion clock starts here. Only the day screen loads it. */
+  eatenAt?: string | null;
 };
 
 /** How much of a food: grams always, plus the serving it was picked as, if any. */
@@ -45,9 +48,6 @@ export type Meal = {
   id: number | null;
   name: string;
   sortIndex: number;
-  /** When it was eaten (ISO), or null: logged but not eaten yet. The
-   *  digestion clock starts here, not at the log time. */
-  eatenAt: string | null;
   entries: Entry[];
 };
 

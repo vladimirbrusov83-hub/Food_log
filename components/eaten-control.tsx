@@ -5,7 +5,8 @@ import { toDayString } from "@/lib/day";
 
 /**
  * Under a meal's header: has he eaten it yet? Food logged into a meal is only
- * planned until he taps "Ate it" (now) or picks a time; the digestion clock
+ * planned until he taps "Ate it" (now) or picks a time — per lot of food, so
+ * something added after the meal was eaten gets its own control; the digestion clock
  * (lib/digest.ts) starts there. Once eaten, the time stays editable, and
  * "Not eaten" puts the meal back (clearing the picker does too, where it fires).
  *
@@ -13,10 +14,12 @@ import { toDayString } from "@/lib/day";
  * so there he picks a time, which lands on the day being shown. Times are the
  * phone's own clock — the server is UTC.
  */
-export function EatenControl({ day, eatenAt, onChange }: {
+export function EatenControl({ day, eatenAt, onChange, note }: {
   day: string;
   eatenAt: string | null;
   onChange: (at: string | null) => void;
+  /** Which foods this covers, when a meal was eaten in more than one go. */
+  note?: string;
 }) {
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => setToday(toDayString(new Date())), []);
@@ -25,8 +28,10 @@ export function EatenControl({ day, eatenAt, onChange }: {
   // 16px on the input so iOS doesn't zoom the page when it opens.
   const input = "tnum min-h-9 min-w-[6.5rem] rounded-lg bg-sunken px-2 text-base font-semibold text-ink";
 
+  const what = note && <p className="truncate px-5 pb-1 text-[0.75rem] text-ink-faint">{note}</p>;
   if (eatenAt) {
     return (
+      <>{what}
       <div className="flex items-center gap-2 px-5 pb-3 text-[0.8125rem] text-ink-dim">
         <label className="flex items-center gap-2">
           Eaten at
@@ -39,9 +44,11 @@ export function EatenControl({ day, eatenAt, onChange }: {
           Not eaten
         </button>
       </div>
+      </>
     );
   }
   return (
+    <>{what}
     <div className="flex items-center gap-3 px-5 pb-3 text-[0.8125rem] text-ink-dim">
       {today === day && (
         <button type="button" onClick={() => onChange(new Date().toISOString())}
@@ -54,6 +61,7 @@ export function EatenControl({ day, eatenAt, onChange }: {
         <input type="time" className={input} value="" onChange={(e) => pick(e.target.value)} />
       </label>
     </div>
+    </>
   );
 }
 

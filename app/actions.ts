@@ -83,10 +83,11 @@ export async function deleteEntryInPlace(entryId: number) {
   revalidatePath("/");
 }
 
-/** "Ate it" on a meal card, or a time picked for it; null puts it back to not eaten. */
-export async function setMealEaten(mealId: number, at: string | null) {
+/** "Ate it" on a meal card, or a time picked, for the foods it covers; null puts them back to not eaten. */
+export async function setEntriesEaten(entryIds: number[], at: string | null) {
   if (at !== null && Number.isNaN(Date.parse(at))) return;
-  await db.setMealEaten(mealId, at);
+  const ids = entryIds.map(Number).filter((n) => n > 0);
+  await db.setEntriesEaten(ids, at);
   revalidatePath("/");
 }
 
