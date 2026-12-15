@@ -99,9 +99,16 @@ added by mistake has a **Remove**.
 Tap the food inside a meal. It opens the same servings/grams screen. Change it
 and **Save**, or **Remove from …**.
 
+### Favorites (bottom bar)
+
+The **Favorites** tab in the bottom bar lists every saved favorite. **Add**
+opens a row of meals (the likely one for the hour is highlighted); one tap adds
+it to that meal today and opens the day. **Edit** swaps Add for Remove.
+
 ### My foods
 
-The **My foods** tab lists everything you created or scanned, not the 434
+Reached from the **My foods** button on the Favorites screen (it used to be its
+own bottom tab). It lists everything you created or scanned, not the 434
 bundled ones. Tap one to change its numbers or serving sizes, or delete it.
 
 **Editing a food never changes anything you already logged.** Every entry keeps

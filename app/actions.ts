@@ -111,6 +111,7 @@ export async function saveFoodFavorite(formData: FormData) {
   if (!food || !portion) return;
   await db.saveFoodsFavorite(food.name, [{ foodId, ...portion }]);
   revalidatePath("/add");
+  revalidatePath("/favorites");
   redirect(`/add?d=${day}&meal=${encodeURIComponent(meal)}&tab=fav`);
 }
 
@@ -122,6 +123,7 @@ export async function saveFavorite(
   if ("mealId" in from) await db.saveMealFavorite(favName(name, "Favorite meal"), Number(from.mealId));
   else await db.saveFoodsFavorite(favName(name, "Favorite"), from.foods.filter((f) => f.grams > 0));
   revalidatePath("/add");
+  revalidatePath("/favorites");
 }
 
 export async function addFavorite(formData: FormData) {
@@ -137,6 +139,7 @@ export async function addFavorite(formData: FormData) {
 export async function removeFavorite(id: number) {
   await db.deleteFavorite(id);
   revalidatePath("/add");
+  revalidatePath("/favorites");
 }
 
 /** "Past meals" on the add screen: everything in that meal, again, into this one. */

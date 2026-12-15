@@ -7,7 +7,7 @@ import { Icon } from "./ui";
 const TABS = [
   { href: "/history", label: "History", icon: "history" },
   { href: "/", label: "Diary", icon: "today" },
-  { href: "/foods", label: "My foods", icon: "foods" },
+  { href: "/favorites", label: "Favorites", icon: "star" },
 ];
 
 export function Nav() {
@@ -23,7 +23,9 @@ export function Nav() {
     >
       <div className="mx-auto flex max-w-md">
         {TABS.map((t) => {
-          const active = t.href === "/" ? path === "/" : path.startsWith(t.href);
+          // My foods is reached from Favorites, so that tab stays lit there.
+          const active = t.href === "/" ? path === "/"
+            : path.startsWith(t.href) || (t.href === "/favorites" && path.startsWith("/foods"));
           return (
             <Link
               key={t.href}
