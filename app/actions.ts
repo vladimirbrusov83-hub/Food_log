@@ -115,6 +115,17 @@ export async function saveFoodFavorite(formData: FormData) {
   redirect(`/add?d=${day}&meal=${encodeURIComponent(meal)}&tab=fav`);
 }
 
+/** From a logged entry's screen: the amount shown, saved as a favorite. Stays on the screen. */
+export async function saveEntryFavorite(formData: FormData) {
+  const entryId = Number(formData.get("entryId"));
+  const portion = readPortion(formData);
+  if (!(entryId > 0) || !portion) return;
+  await db.saveEntryFavorite(entryId, portion);
+  revalidatePath("/add");
+  revalidatePath("/favorites");
+  redirect(`/entry/${entryId}?fav=1`);
+}
+
 /** Ticked foods saved together, or a logged meal, under a name he typed. */
 export async function saveFavorite(
   name: string,

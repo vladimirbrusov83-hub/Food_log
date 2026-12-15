@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { removeEntry, updateEntry } from "@/app/actions";
+import { removeEntry, saveEntryFavorite, updateEntry } from "@/app/actions";
 import { getEntry, getFood } from "@/lib/db";
 import { PortionForm } from "@/components/portion-form";
 import { QUICK_LABEL } from "@/lib/servings";
 import type { Entry, Serving } from "@/lib/types";
-import { Button, TopBar } from "@/components/ui";
+import { Button, Icon, TopBar } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -13,8 +13,14 @@ export const dynamic = "force-dynamic";
  * One logged food: change how much, or take it out. The numbers come from the
  * entry's own snapshot; the food is only asked for its servings, and may be gone.
  */
-export default async function EntryPage({ params }: { params: Promise<{ entryId: string }> }) {
+export default async function EntryPage({
+  params, searchParams,
+}: {
+  params: Promise<{ entryId: string }>;
+  searchParams: Promise<{ fav?: string }>;
+}) {
   const { entryId } = await params;
+  const { fav } = await searchParams;
   const entry = await getEntry(Number(entryId));
   if (!entry) notFound();
   const food = entry.foodId === null ? null : await getFood(entry.foodId);
@@ -40,6 +46,17 @@ export default async function EntryPage({ params }: { params: Promise<{ entryId:
           action={updateEntry}
           hidden={{ entryId: entry.id, day: entry.day }}
           submitLabel="Save"
+          after={fav ? (
+            <Link href="/favorites"
+                  className="press flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl text-[0.9375rem] font-semibold text-accent-ink">
+              <Icon name="star" className="h-4 w-4" /> Saved to Favorites
+            </Link>
+          ) : (
+            <button type="submit" formAction={saveEntryFavorite}
+                    className="press flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl text-[0.9375rem] font-semibold text-accent-ink">
+              <Icon name="star" className="h-4 w-4" /> Add to favorites
+            </button>
+          )}
         />
       </div>
       {/* Outside the portion form: a form cannot sit inside another. */}

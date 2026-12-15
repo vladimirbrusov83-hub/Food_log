@@ -513,6 +513,20 @@ export async function saveFoodsFavorite(name: string, items: ({ foodId: number }
   return favId;
 }
 
+/** One logged entry at the amount on screen, from its own snapshot (works with no food behind it). */
+export async function saveEntryFavorite(entryId: number, p: Portion): Promise<number | null> {
+  const [e] = (await sql`SELECT name FROM entries WHERE id = ${entryId}`) as { name: string }[];
+  if (!e) return null;
+  const favId = await newFavorite(e.name);
+  await sql`
+    INSERT INTO favorite_items (favorite_id, food_id, name, brand, grams, serving_label, serving_qty,
+                                kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, position)
+    SELECT ${favId}, food_id, name, brand, ${p.grams}, ${p.servingLabel}, ${p.servingQty},
+           kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, 0
+      FROM entries WHERE id = ${entryId}`;
+  return favId;
+}
+
 /** Everything in a logged meal, as it was logged. */
 export async function saveMealFavorite(name: string, mealId: number): Promise<number> {
   const favId = await newFavorite(name);
