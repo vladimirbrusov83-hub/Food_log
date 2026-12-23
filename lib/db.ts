@@ -279,6 +279,20 @@ export async function getLoggedDays(limit = 60): Promise<DaySummary[]> {
   }));
 }
 
+/** One day's four totals and nothing else, for the open widget route. */
+export async function getDayTotals(day: string): Promise<Omit<DaySummary, "day">> {
+  const [r] = (await sql`
+    SELECT sum(e.grams * e.kcal_100g / 100)    AS kcal,
+           sum(e.grams * e.fat_100g / 100)     AS fat,
+           sum(e.grams * e.carb_100g / 100)    AS carb,
+           sum(e.grams * e.protein_100g / 100) AS protein
+      FROM day_meals m JOIN entries e ON e.day_meal_id = m.id
+     WHERE m.day = ${day}`) as Record<string, string | null>[];
+  // sum() over no rows is null: nothing logged that day, so a true zero.
+  const n = (v: string | null) => Math.round(Number(v ?? 0) * 10) / 10;
+  return { kcal: Math.round(Number(r.kcal ?? 0)), fat: n(r.fat), carb: n(r.carb), protein: n(r.protein) };
+}
+
 /* ----------------------------------------------------------------- foods */
 
 /** Most-logged first, then most recent — what the add screen opens on. */

@@ -35,6 +35,10 @@ of things already decided and traps that look like bugs.
   a `store` column, seeded by `db:push` from `db/store-foods.json`, which
   `npm run build:store-foods` builds from Open Food Facts (~45 min, resumable).
   **Never read that JSON into context.** They are not "My foods".
+- **`/api/widget` is open on purpose** (2026-12-22, for his iPhone widget): four
+  day totals, no passcode, dates within a day of now only. Do not add fields or
+  widen the dates without asking. Its server clock is only that limit; the day
+  still comes from the phone.
 - **Light theme** (since 2026-09-29, his choice over a new dark one). Tokens are
   OKLCH in `app/globals.css`; one font, Geist. Macro colours are fixed:
   protein blue, carbs amber, fat coral, fiber violet.

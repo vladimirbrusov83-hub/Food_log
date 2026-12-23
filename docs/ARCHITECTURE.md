@@ -136,6 +136,7 @@ Three indexes carry weight:
 | `app/foods/**` | My foods: list, new, edit. |
 | `app/history/page.tsx` | Days logged, newest first. |
 | `app/login/page.tsx` | The passcode form. |
+| `app/api/widget/route.ts` | One day's four totals for the iPhone widget. Open, no passcode. |
 | `lib/db.ts` | Every query. Raw SQL, no ORM. |
 | `lib/macros.ts` | Portion arithmetic and the fiber-total rule. |
 | `lib/servings.ts` | Which serving sizes are shown, and how a portion reads. |
@@ -162,8 +163,13 @@ every browser that was open. Web Crypto only, because middleware runs on the
 edge. Comparisons are constant-time, and both sides are hashed first so the real
 passcode's length never shows through.
 
-`middleware.ts` covers every route but `/login` and Next's own assets. Nothing
-here is public.
+`middleware.ts` covers every route but `/login`, `/api/widget` and Next's own
+assets.
+
+`/api/widget?d=YYYY-MM-DD` is the one public route, since 2026-12-22, for his
+iPhone widget, which cannot keep the passcode. It returns the day's calories,
+fat, carbs and protein, no foods, and only for dates within a day of now, so the
+history stays behind the gate. Do not add fields or widen the dates without asking.
 
 ---
 
