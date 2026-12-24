@@ -56,7 +56,7 @@ export function MacroDonut(
   );
 }
 
-type Part = { label: string; grams: number; color: string; plus?: boolean };
+type Part = { label: string; grams: number; color: string; plus?: boolean; about?: boolean };
 
 /**
  * One macro cut into its parts (2026-12-23, his pick over lines that fill
@@ -84,7 +84,7 @@ function SplitBar({ name, total, target, parts, children }:
           {parts.filter((p) => p.grams >= 0.05 || p.plus).map((p) => (
             <span key={p.label} className="flex items-center gap-1.5 whitespace-nowrap">
               <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
-              {p.label} <span className="font-semibold text-ink">{part(p.grams)}{p.plus ? "+" : ""} g</span>
+              {p.label} <span className="font-semibold text-ink">{p.about ? "~" : ""}{part(p.grams)}{p.plus ? "+" : ""} g</span>
             </span>
           ))}
         </div>
@@ -108,7 +108,7 @@ export function MacroSplits({ total, targets, carbs, protein }: {
     <div className="mt-4 space-y-4">
       <SplitBar name="Fat" total={total.fat} target={targets.fat} parts={[
         { label: "Saturated", grams: total.satFat, color: "var(--color-fat-deep)", plus: !total.satFatComplete },
-        { label: "Omega-3", grams: omega, color: "var(--color-omega)", plus: !total.omega3Complete },
+        { label: "Omega-3", grams: omega, color: "var(--color-omega)", plus: !total.omega3Complete, about: total.omega3Estimated },
         { label: "Other", grams: Math.max(0, total.fat - total.satFat - omega), color: "var(--color-fat-soft)" },
       ]} />
       <SplitBar name="Carbs" total={total.carb} target={targets.carb} parts={[

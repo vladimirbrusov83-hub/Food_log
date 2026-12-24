@@ -16,7 +16,9 @@
  * - fast carbs  — high-GI starch (GI ≥ 70 in the 2021 tables): white bread,
  *   bagels, white/jasmine rice, rice cakes, cornflakes, potato, pretzels.
  * - slow carbs  — low-GI starch (GI ≤ 55): beans, lentils, chickpeas, pasta,
- *   barley. Blood sugar rises less and more gently.
+ *   barley. Blood sugar rises less and more gently. Since 2026-12-23 also milk
+ *   (GI 27–37), yogurt (33, mean of 72 studies) and whole fruit with a GI of 55
+ *   or less (same 2021 tables). Lavash is fast: GI 72 (Kazemi et al. 2020).
  * - fast protein — whey. Blood amino acids peak ~1 h, back to baseline by
  *   ~3–4 h (Boirie et al. 1997, PNAS 94:14930).
  * - slow protein — casein, and the casein-rich dairy: cottage cheese, Greek
@@ -106,7 +108,7 @@ const RULES: Rule[] = [
       /\bwhite\b.*\bbread\b|\bbread\b.*\bwhite\b/i,
       /\bwhite\b.*\brice\b|\brice\b.*\bwhite\b/i,
       w("jasmine rice|sticky rice|glutinous rice|instant rice|minute rice|rice cakes?|puffed rice|rice krispies|" +
-        "corn ?flakes|bagels?|baguettes?|french bread|italian bread|english muffins?|pretzels?|saltines?|waffles?|" +
+        "lavash|corn ?flakes|bagels?|baguettes?|french bread|italian bread|english muffins?|pretzels?|saltines?|waffles?|" +
         "instant oat(?:meal|s)?|cream of wheat|grits"),
       /\bpotato(?:es)?\b.*\b(?:baked|boiled|mashed|russet|flesh)\b|\b(?:baked|boiled|mashed|russet)\b.*\bpotato(?:es)?\b/i,
     ],
@@ -129,6 +131,35 @@ const RULES: Rule[] = [
   },
 ];
 
+/** Milk and yogurt: lactose is a slow sugar. Not lactose-free (it's already split
+ *  into glucose), not kefir (GI ~60), not oat, rice or nut milks. */
+function slowDairy(n: string, m: Macros): boolean {
+  if (w("almond|oat|oats|rice|coconut|cashew|hemp|pea|flax|macadamia|lactose[- ]?free|lactaid|fairlife|condensed|evaporated|" +
+        "powder|powdered|dry|dried|milk chocolate|bars?|shakes?|cereal|granola|cookies?|crackers?|pretzels?|raisins?|covered|coated|" +
+        "frozen|ice cream|dips?|dressing|sauce|creamer|crunch|parfait|pudding|bread|rolls?|butter|cheese|kefir|melts|bites|flips?").test(n)) return false;
+  if (w("yogh?urts?|skyr").test(n)) return m.carb >= 2.5 && m.carb <= 20 && m.kcal <= 150 && m.protein >= 3;
+  return w("milk").test(n) && m.carb >= 3 && m.carb <= 13 && m.protein >= 2.5 && m.fat <= 5 && m.kcal <= 110;
+}
+
+const FRUIT = w("apples?|bananas?|oranges?|mandarins?|clementines?|grapefruits?|peach(?:es)?|nectarines?|pears?|plums?|apricots?|cherries|mangos?|mangoes|" +
+  "strawberr(?:y|ies)|blueberr(?:y|ies)|raspberr(?:y|ies)|blackberr(?:y|ies)|berries");
+/** Words that can sit beside a fruit's name without making it another food. */
+const FRUIT_WORDS = w("raw|fresh|frozen|organic|whole|sliced|mixed|unsweetened|red|green|sweet|dark|navel|gala|fuji|honeycrisp|granny smith|" +
+  "pink lady|cosmic crisp|bartlett|bosc|anjou|triple berry|blend|and|chunks");
+/** Whole fruit and nothing else. Grapes, pineapple, kiwi and melon stay out: their GIs straddle the line. */
+function slowFruit(n: string, m: Macros): boolean {
+  if (!FRUIT.test(n) || m.carb < 5 || m.carb > 25 || m.fat > 1 || m.protein > 2.5) return false;
+  const rest = n.replace(new RegExp(FRUIT.source, "gi"), " ").replace(new RegExp(FRUIT_WORDS.source, "gi"), " ");
+  return !/[a-z]/i.test(rest);
+}
+
+/** What the food's carbs do, whatever its protein does: Greek yogurt is slow protein AND slow carbs. */
+export function carbSpeedOf(name: string, per100g: Macros): "fast-sugar" | "fast-carbs" | "slow-carbs" | null {
+  const s = speedOf(name, per100g);
+  if (s === "fast-sugar" || s === "fast-carbs" || s === "slow-carbs") return s;
+  return slowDairy(name.replace(/[,_/()]+/g, " "), per100g) ? "slow-carbs" : null;
+}
+
 /** The speed group a food belongs to, or null when nothing fits for sure. */
 export function speedOf(name: string, per100g: Macros): Speed | null {
   // "No sugar added" names the sugar it lacks; it must not trigger the sugar rule.
@@ -136,7 +167,7 @@ export function speedOf(name: string, per100g: Macros): Speed | null {
   for (const r of RULES) {
     if (r.any.some((re) => re.test(n)) && !r.not.some((re) => re.test(n)) && r.ok(per100g)) return r.speed;
   }
-  return null;
+  return slowDairy(n, per100g) || slowFruit(n, per100g) ? "slow-carbs" : null;
 }
 
 /** Grams of carbs from fast foods, slow foods, and "other": foods with no speed tag. They add up to the total. */
@@ -144,7 +175,7 @@ export function carbSplit(entries: (Macros & { name: string; grams: number })[])
   let fast = 0, slow = 0, other = 0;
   for (const e of entries) {
     const c = forGrams(e, e.grams).carb;
-    const s = speedOf(e.name, e);
+    const s = carbSpeedOf(e.name, e);
     if (s === "fast-sugar" || s === "fast-carbs") fast += c;
     else if (s === "slow-carbs") slow += c;
     else other += c;
@@ -166,8 +197,8 @@ export function mealNotes(entries: (Macros & { name: string; grams: number })[])
     const s = speedOf(e.name, e);
     if (s === "fast-sugar") { fastCarb += m.carb; fastSugar += m.carb; }
     else if (s === "fast-carbs") fastCarb += m.carb;
-    else if (s === "slow-carbs") slowCarb += m.carb;
-    else if (s === "fast-protein") wheyP += m.protein;
+    else if (carbSpeedOf(e.name, e) === "slow-carbs") slowCarb += m.carb;
+    if (s === "fast-protein") wheyP += m.protein;
     else if (s === "slow-protein") caseinP += m.protein;
   }
 

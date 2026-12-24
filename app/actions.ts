@@ -57,7 +57,12 @@ export async function addMany(formData: FormData) {
   for (const it of items) {
     if (!(it.grams > 0)) continue;
     // Ticked on a past day: the same snapshot again, quick adds included.
-    if (it.entryId) { await db.copyEntry(Number(it.entryId), day, meal); continue; }
+    if (it.entryId) { 
+      await db.copyEntry(Number(it.entryId), day, meal, {
+        grams: it.grams, servingLabel: it.servingLabel ?? null, servingQty: it.servingQty ?? null,
+      });
+      continue;
+    }
     await logPortion(day, meal, Number(it.foodId), {
       grams: it.grams, servingLabel: it.servingLabel ?? null, servingQty: it.servingQty ?? null,
     });

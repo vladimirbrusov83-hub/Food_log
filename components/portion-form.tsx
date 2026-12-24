@@ -4,8 +4,9 @@ import { useState } from "react";
 import { forGrams, g, kcal } from "@/lib/macros";
 import { qtyText } from "@/lib/servings";
 import type { Food, Macros, Portion } from "@/lib/types";
-import { SPEED_LABEL, speedOf } from "@/lib/absorb";
+import { carbSpeedOf, SPEED_LABEL, speedOf } from "@/lib/absorb";
 import { PROTEIN_LABEL, proteinTag } from "@/lib/protein";
+import { withOmega } from "@/lib/omega";
 import { MACROS } from "./macro-bar";
 import { Card, Icon } from "./ui";
 
@@ -225,8 +226,13 @@ const fine = (n: number) => (n > 0 && n < 1 ? (n < 0.01 ? "<0.01" : String(Math.
 function MadeOf({ food, m, grams }: { food: Macros & { name: string; brand: string | null }; m: Macros; grams: number }) {
   // No fat means no saturated fat or omega-3, whether or not the label says so.
   const val = (v: number | null, whole: number) => (v !== null ? `${fine(v)} g` : whole < 0.05 ? "0 g" : "not known");
-  const omega = m.omega3Fish !== null && m.omega3Plant !== null ? m.omega3Fish + m.omega3Plant : null;
+  const f = withOmega(food);
+  const o = forGrams(f, grams);
+  const omega = o.omega3Fish !== null && o.omega3Plant !== null ? o.omega3Fish + o.omega3Plant : null;
+  const about = f.omega3From ? "~" : "";
+  const carbs = m.carb >= 1 ? carbSpeedOf(food.name, food) : null;
   const speed = speedOf(food.name, food);
+  const proteinSpeed = speed === "fast-protein" || speed === "slow-protein" ? speed : null;
   const protein = proteinTag(food.name, food, grams, food.brand);
   const row = (label: string, value: string, sub = false) => (
     <div className={`flex justify-between gap-3 ${sub ? "pb-2 pl-4 text-[0.8125rem] text-ink-dim" : "border-t border-line py-2.5 text-[0.9375rem] first:border-0"}`}>
@@ -238,15 +244,21 @@ function MadeOf({ food, m, grams }: { food: Macros & { name: string; brand: stri
     <Card className="px-5 py-2.5">
       <dl>
         {row("Saturated fat", val(m.satFat, m.fat))}
-        {row("Omega-3", val(omega, m.fat))}
+        {row("Omega-3", omega !== null ? about + val(omega, m.fat) : val(omega, m.fat))}
         {omega !== null && omega >= 0.01 && <>
-          {row("from fish (EPA + DHA)", `${fine(m.omega3Fish!)} g`, true)}
-          {row("from plants (ALA)", `${fine(m.omega3Plant!)} g`, true)}
+          {row("from fish (EPA + DHA)", `${about}${fine(o.omega3Fish!)} g`, true)}
+          {row("from plants (ALA)", `${about}${fine(o.omega3Plant!)} g`, true)}
         </>}
         {row("Sugar", val(m.sugar, m.carb))}
-        {speed && row("Speed", SPEED_LABEL[speed])}
+        {carbs && row("Carb type", SPEED_LABEL[carbs])}
+        {proteinSpeed && row("Protein speed", SPEED_LABEL[proteinSpeed].replace(" protein", ""))}
         {protein && row("Protein type", protein === "complete" ? "complete" : `incomplete, ${PROTEIN_LABEL[protein]}`)}
       </dl>
+      {f.omega3From && (
+        <p className="border-t border-line py-2.5 text-[0.8125rem] text-ink-dim">
+          ~ The label doesn’t list omega-3. Estimated from USDA {f.omega3From}.
+        </p>
+      )}
     </Card>
   );
 }

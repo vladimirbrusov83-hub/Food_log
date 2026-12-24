@@ -119,11 +119,19 @@ of things already decided and traps that look like bugs.
   protein = complete / incomplete / other. Facts only: no score, no red/green.
 - **`satfat_100g`, `sugar_100g`, `omega3_fish_100g` (EPA+DHA), `omega3_plant_100g`
   (ALA)** are nullable like fiber, on foods, entries and favorite_items. "+" shows
-  only when foods with an unknown bring ≥1 g of fat (or carbs). Omega-3 is known
-  for USDA foods only; labels never list it, so an Aldi salmon says "not known".
+  only when foods with an unknown bring ≥1 g of fat (or carbs). Omega-3 is stored
+  for USDA foods only; labels never list it (see the estimates below).
   Any new query that copies a snapshot must copy these four too.
   `scripts/backfill-quality.mjs` filled existing rows once (nulls only).
   Don't rebuild `store-foods.json` from scratch: it holds 40 hand fixes.
+- **Omega-3 estimates** (`lib/omega.ts`, 2026-12-23): plain packaged fish borrow
+  USDA's number for the same fish at read time, shown with "~" and named on the
+  food screen. Never stored, never for dishes (breaded, sauced, kits).
+- **Slow carbs include milk, yogurt and whole fruit** (2021 GI tables, ≤55); use
+  `carbSpeedOf` for carbs, because `speedOf` says "slow protein" for Greek yogurt.
+  Protein cereals and bars stay "other": nobody has measured their GI.
+- **Amount under a ticked row** (`Amount` in `add-search.tsx`): ½ serving or 10 g
+  steps, or typed. The add screen opens on Recent, not Favorites (his ask).
 - **Recent tab** (2026-12-23): the last three days with food come first, by meal.
   Tapping a food ticks it, Copy all takes the meal; both copy the entry's snapshot
   (`copyEntry`), not the food's numbers now. "Most used" is below.

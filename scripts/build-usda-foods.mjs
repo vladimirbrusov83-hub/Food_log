@@ -106,12 +106,15 @@ function resolve(terms, categoryHint) {
 /** Plants where USDA never measured EPA/DHA. Land plants have none, so 0 is known, not a guess. */
 const PLANT = new Set(["Farro", "Soy milk, unsweetened", "Coconut milk, canned", "Flour, whole wheat", "Wheat germ", "Cereal, puffed rice", "Tofu, firm", "Tofu, silken", "Tempeh", "Pumpkin seeds", "Chia seeds", "Hemp seeds", "Coconut, shredded, unsweetened", "Avocado oil"]);
 
+/** USDA left it out of this row; worked out from its other nonfat Greek row (3.24 g in 3.6 g of carbs). */
+const SUGAR = { "Greek yogurt, plain, nonfat": 3.1 };
+
 /** Saturated fat, sugar, omega-3. Three decimals: omega-3 is often under 0.1 g. null = not measured. */
 function quality(food, name) {
   const r3 = (n) => (n === null ? null : Math.round(n * 1000) / 1000);
   const epa = amount(food, NUTRIENT.epa), dha = amount(food, NUTRIENT.dha);
   return {
-    satFat: r3(amount(food, NUTRIENT.satFat)), sugar: r3(amount(food, NUTRIENT.sugar)),
+    satFat: r3(amount(food, NUTRIENT.satFat)), sugar: r3(amount(food, NUTRIENT.sugar)) ?? SUGAR[name] ?? null,
     omega3Fish: epa === null && dha === null ? (PLANT.has(name) ? 0 : null) : r3((epa ?? 0) + (dha ?? 0)),
     // ALA itself where USDA split it out, else all 18:3, which is nearly all ALA in food.
     omega3Plant: r3(amount(food, NUTRIENT.ala) ?? amount(food, NUTRIENT.pufa183)),

@@ -27,6 +27,8 @@ export function forGrams(per100g: Macros, grams: number): Macros {
  */
 export type MacroTotal = Omit<Macros, "fiber" | Quality> & Record<"fiber" | Quality, number> & {
   fiberComplete: boolean; satFatComplete: boolean; sugarComplete: boolean; omega3Complete: boolean;
+  /** Some of the omega-3 is borrowed from USDA (lib/omega.ts): shown with "~". */
+  omega3Estimated: boolean;
 };
 type Quality = "satFat" | "sugar" | "omega3Fish" | "omega3Plant";
 
@@ -36,12 +38,12 @@ type Quality = "satFat" | "sugar" | "omega3Fish" | "omega3Plant";
  * don't say bring at least a gram of fat (or carbs) between them: spinach with
  * no saturated fat listed doesn't spoil the day.
  */
-export function sumMacros(parts: Macros[]): MacroTotal {
+export function sumMacros(parts: (Macros & { omega3From?: string })[]): MacroTotal {
   const total = {
     kcal: 0, protein: 0, carb: 0, fat: 0, fiber: 0, fiberComplete: true,
     satFat: 0, sugar: 0, omega3Fish: 0, omega3Plant: 0,
   };
-  let noSat = 0, noSugar = 0, noOmega = 0;
+  let noSat = 0, noSugar = 0, noOmega = 0, guessed = false;
   for (const p of parts) {
     total.kcal += p.kcal;
     total.protein += p.protein;
@@ -52,9 +54,10 @@ export function sumMacros(parts: Macros[]): MacroTotal {
     if (p.satFat === null) noSat += p.fat;
     if (p.sugar === null) noSugar += p.carb;
     if (p.omega3Fish === null || p.omega3Plant === null) noOmega += p.fat;
+    if (p.omega3From) guessed = true;
     for (const k of ["satFat", "sugar", "omega3Fish", "omega3Plant"] as const) total[k] += p[k] ?? 0;
   }
-  return { ...total, satFatComplete: noSat < 1, sugarComplete: noSugar < 1, omega3Complete: noOmega < 1 };
+  return { ...total, satFatComplete: noSat < 1, sugarComplete: noSugar < 1, omega3Complete: noOmega < 1, omega3Estimated: guessed };
 }
 
 export const kcal = (n: number) => Math.round(n);

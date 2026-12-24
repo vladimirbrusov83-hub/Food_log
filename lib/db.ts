@@ -272,15 +272,15 @@ export async function copyMealEntries(fromMealId: number, day: string, mealName:
      ORDER BY created_at, id`;
 }
 
-/** Logged foods picked one by one from a past day: snapshots copied as they are, like a whole meal. */
-export async function copyEntry(entryId: number, day: string, mealName: string): Promise<void> {
+/** Logged foods picked one by one from a past day: the snapshot as it is, at the amount on screen. */
+export async function copyEntry(entryId: number, day: string, mealName: string, p: Portion): Promise<void> {
   const mealId = await findOrCreateMeal(day, mealName);
   await sql`
     INSERT INTO entries
       (day_meal_id, food_id, name, brand, grams, serving_label, serving_qty,
        kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
        satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g)
-    SELECT ${mealId}, food_id, name, brand, grams, serving_label, serving_qty,
+    SELECT ${mealId}, food_id, name, brand, ${p.grams}, ${p.servingLabel}, ${p.servingQty},
            kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
            satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g
       FROM entries WHERE id = ${entryId}`;

@@ -3,6 +3,7 @@ import { isDayString, shiftDay } from "@/lib/day";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
 import { FiberAndTargets, MacroDonut, MacroSplits } from "@/components/macro-bar";
 import { carbSplit } from "@/lib/absorb";
+import { withOmega } from "@/lib/omega";
 import { proteinSplit } from "@/lib/protein";
 import { MealCard } from "@/components/meal-card";
 import { TodayRedirect } from "@/components/today-redirect";
@@ -25,7 +26,10 @@ export default async function DayPage(
     getDay(d), getTargets(), getLoggedDaysBetween(shiftDay(d, -7), shiftDay(d, 7)),
   ]);
   const eaten = meals.flatMap((m) => m.entries);
-  const dayTotal = sumMacros(eaten.map((e) => forGrams(e, e.grams)));
+  const dayTotal = sumMacros(eaten.map((e) => {
+    const f = withOmega(e);
+    return { ...forGrams(f, e.grams), omega3From: f.omega3From };
+  }));
 
   return (
     <main className="mx-auto max-w-md px-4">
