@@ -11,7 +11,7 @@ import { mealNotes, SPEED_LABEL, speedOf } from "@/lib/absorb";
 import { PROTEIN_LABEL, proteinNotes, proteinTag } from "@/lib/protein";
 import { portionText } from "@/lib/servings";
 import type { Entry, Meal } from "@/lib/types";
-import { MacroInline } from "./macro-bar";
+import { MacroInline, MacroLine } from "./macro-bar";
 import { SwipeDelete, type Hold } from "./swipe-delete";
 import { Card, Icon } from "./ui";
 
@@ -149,6 +149,7 @@ export function MealCard({ meal, meals, day, custom }: { meal: Meal; meals: Meal
                 <MacroInline m={total} />
               </span>
             )}
+            {!empty && <MacroLine m={total} />}
             {batches.length > 0 && (
               <span className="block text-[0.8125rem] text-ink-faint">
                 {mine?.after

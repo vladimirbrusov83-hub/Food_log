@@ -28,13 +28,19 @@ export const sql = new Proxy((() => {}) as unknown as Neon, {
 type FoodRow = {
   id: number; name: string; brand: string | null; barcode: string | null;
   kcal_100g: number; protein_100g: number; carb_100g: number; fat_100g: number;
-  fiber_100g: number | null; source: Food["source"]; store: string | null;
+  fiber_100g: number | null; satfat_100g: number | null; sugar_100g: number | null;
+    omega3_fish_100g: number | null; omega3_plant_100g: number | null; source: Food["source"]; store: string | null;
 };
+
+/** The four "what kind of fat and carbs" numbers, null when the source didn't say. */
+const quality = (r: Pick<FoodRow, "satfat_100g" | "sugar_100g" | "omega3_fish_100g" | "omega3_plant_100g">) => ({
+  satFat: r.satfat_100g, sugar: r.sugar_100g, omega3Fish: r.omega3_fish_100g, omega3Plant: r.omega3_plant_100g,
+});
 
 const toFood = (r: FoodRow, servings: Serving[] = []): Food => ({
   id: Number(r.id), name: r.name, brand: r.brand, barcode: r.barcode,
   kcal: r.kcal_100g, protein: r.protein_100g, carb: r.carb_100g,
-  fat: r.fat_100g, fiber: r.fiber_100g, source: r.source, store: r.store ?? null, servings,
+  fat: r.fat_100g, fiber: r.fiber_100g, ...quality(r), source: r.source, store: r.store ?? null, servings,
 });
 
 async function withServings(rows: FoodRow[]): Promise<Food[]> {
@@ -67,6 +73,7 @@ export async function getDay(day: string): Promise<Meal[]> {
            e.id AS entry_id, e.food_id, e.name AS entry_name, e.brand, e.grams,
            e.serving_label, e.serving_qty,
            e.kcal_100g, e.protein_100g, e.carb_100g, e.fat_100g, e.fiber_100g,
+           e.satfat_100g, e.sugar_100g, e.omega3_fish_100g, e.omega3_plant_100g,
            e.created_at, e.eaten_at
       FROM day_meals m
       LEFT JOIN entries e ON e.day_meal_id = m.id
@@ -82,7 +89,8 @@ export async function getDay(day: string): Promise<Meal[]> {
     food_id: number | null; entry_name: string; brand: string | null; grams: number;
     serving_label: string | null; serving_qty: number | null;
     kcal_100g: number; protein_100g: number; carb_100g: number;
-    fat_100g: number; fiber_100g: number | null; created_at: Date | string | null;
+    fat_100g: number; fiber_100g: number | null; satfat_100g: number | null; sugar_100g: number | null;
+    omega3_fish_100g: number | null; omega3_plant_100g: number | null; created_at: Date | string | null;
   }[]) {
     const meal: Meal = meals.get(r.name) ?? { id: null, name: r.name, sortIndex: r.sort_index, entries: [] };
     meal.id = Number(r.id);
@@ -93,7 +101,7 @@ export async function getDay(day: string): Promise<Meal[]> {
         name: r.entry_name, brand: r.brand, grams: r.grams,
         servingLabel: r.serving_label, servingQty: r.serving_qty,
         kcal: r.kcal_100g, protein: r.protein_100g, carb: r.carb_100g,
-        fat: r.fat_100g, fiber: r.fiber_100g,
+        fat: r.fat_100g, fiber: r.fiber_100g, ...quality(r),
         loggedAt: r.created_at ? new Date(r.created_at).toISOString() : undefined,
         eatenAt: r.eaten_at ? new Date(r.eaten_at).toISOString() : null,
       });
@@ -127,10 +135,12 @@ export async function addEntry(
   const [row] = (await sql`
     INSERT INTO entries
       (day_meal_id, food_id, name, brand, grams, serving_label, serving_qty,
-       kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g)
+       kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g)
     VALUES (${mealId}, ${food.foodId}, ${food.name}, ${food.brand}, ${food.grams},
             ${food.servingLabel}, ${food.servingQty},
-            ${food.kcal}, ${food.protein}, ${food.carb}, ${food.fat}, ${food.fiber})
+            ${food.kcal}, ${food.protein}, ${food.carb}, ${food.fat}, ${food.fiber},
+            ${food.satFat}, ${food.sugar}, ${food.omega3Fish}, ${food.omega3Plant})
     RETURNING id`) as { id: number }[];
   return Number(row.id);
 }
@@ -151,7 +161,8 @@ export async function getEntry(entryId: number): Promise<(Entry & { day: string;
   const r = rows[0] as unknown as {
     id: number; food_id: number | null; name: string; brand: string | null; grams: number;
     serving_label: string | null; serving_qty: number | null; day: string; meal: string;
-    kcal_100g: number; protein_100g: number; carb_100g: number; fat_100g: number; fiber_100g: number | null;
+    kcal_100g: number; protein_100g: number; carb_100g: number; fat_100g: number; fiber_100g: number | null; satfat_100g: number | null; sugar_100g: number | null;
+    omega3_fish_100g: number | null; omega3_plant_100g: number | null;
   } | undefined;
   if (!r) return null;
   return {
@@ -159,7 +170,7 @@ export async function getEntry(entryId: number): Promise<(Entry & { day: string;
     name: r.name, brand: r.brand, grams: r.grams,
     servingLabel: r.serving_label, servingQty: r.serving_qty,
     kcal: r.kcal_100g, protein: r.protein_100g, carb: r.carb_100g,
-    fat: r.fat_100g, fiber: r.fiber_100g, day: r.day, meal: r.meal,
+    fat: r.fat_100g, fiber: r.fiber_100g, ...quality(r), day: r.day, meal: r.meal,
   };
 }
 
@@ -206,7 +217,8 @@ export async function getPastMeals(day: string, meal: string, limit = 24): Promi
     SELECT m.id, m.name, m.sort_index, to_char(m.day, 'YYYY-MM-DD') AS day,
            e.id AS entry_id, e.food_id, e.name AS entry_name, e.brand, e.grams,
            e.serving_label, e.serving_qty,
-           e.kcal_100g, e.protein_100g, e.carb_100g, e.fat_100g, e.fiber_100g
+           e.kcal_100g, e.protein_100g, e.carb_100g, e.fat_100g, e.fiber_100g,
+           e.satfat_100g, e.sugar_100g, e.omega3_fish_100g, e.omega3_plant_100g
       FROM day_meals m JOIN entries e ON e.day_meal_id = m.id
      WHERE m.day BETWEEN ${shiftDayIso(day, -14)} AND ${day}
        AND NOT (m.day = ${day} AND m.name = ${meal})
@@ -216,7 +228,8 @@ export async function getPastMeals(day: string, meal: string, limit = 24): Promi
     id: number; name: string; sort_index: number; day: string; entry_id: number;
     food_id: number | null; entry_name: string; brand: string | null; grams: number;
     serving_label: string | null; serving_qty: number | null;
-    kcal_100g: number; protein_100g: number; carb_100g: number; fat_100g: number; fiber_100g: number | null;
+    kcal_100g: number; protein_100g: number; carb_100g: number; fat_100g: number; fiber_100g: number | null; satfat_100g: number | null; sugar_100g: number | null;
+    omega3_fish_100g: number | null; omega3_plant_100g: number | null;
   }[]) {
     const id = Number(r.id);
     if (!out.has(id)) {
@@ -228,7 +241,7 @@ export async function getPastMeals(day: string, meal: string, limit = 24): Promi
       name: r.entry_name, brand: r.brand, grams: r.grams,
       servingLabel: r.serving_label, servingQty: r.serving_qty,
       kcal: r.kcal_100g, protein: r.protein_100g, carb: r.carb_100g,
-      fat: r.fat_100g, fiber: r.fiber_100g,
+      fat: r.fat_100g, fiber: r.fiber_100g, ...quality(r),
     });
   }
   return [...out.values()];
@@ -250,11 +263,27 @@ export async function copyMealEntries(fromMealId: number, day: string, mealName:
   await sql`
     INSERT INTO entries
       (day_meal_id, food_id, name, brand, grams, serving_label, serving_qty,
-       kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g)
+       kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g)
     SELECT ${mealId}, food_id, name, brand, grams, serving_label, serving_qty,
-           kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g
+           kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g
       FROM entries WHERE day_meal_id = ${fromMealId}
      ORDER BY created_at, id`;
+}
+
+/** Logged foods picked one by one from a past day: snapshots copied as they are, like a whole meal. */
+export async function copyEntry(entryId: number, day: string, mealName: string): Promise<void> {
+  const mealId = await findOrCreateMeal(day, mealName);
+  await sql`
+    INSERT INTO entries
+      (day_meal_id, food_id, name, brand, grams, serving_label, serving_qty,
+       kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g)
+    SELECT ${mealId}, food_id, name, brand, grams, serving_label, serving_qty,
+           kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+           satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g
+      FROM entries WHERE id = ${entryId}`;
 }
 
 export async function deleteMeal(mealId: number): Promise<void> {
@@ -390,13 +419,15 @@ export async function getMyFoods(): Promise<Food[]> {
 export async function createFood(f: {
   name: string; brand: string | null; barcode: string | null;
   kcal: number; protein: number; carb: number; fat: number; fiber: number | null;
+  satFat: number | null; sugar: number | null;
   source: Food["source"]; servings?: { label: string; grams: number }[];
 }): Promise<number> {
   const [row] = (await sql`
     INSERT INTO foods (name, brand, barcode, kcal_100g, protein_100g, carb_100g,
-                       fat_100g, fiber_100g, source)
+                       fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, source)
     VALUES (${f.name}, ${f.brand}, ${f.barcode}, ${f.kcal}, ${f.protein},
-            ${f.carb}, ${f.fat}, ${f.fiber}, ${f.source})
+            ${f.carb}, ${f.fat}, ${f.fiber}, ${f.satFat}, ${f.sugar}, ${f.source})
     ON CONFLICT (barcode) WHERE barcode IS NOT NULL
       DO UPDATE SET name = EXCLUDED.name
     RETURNING id`) as { id: number }[];
@@ -412,6 +443,7 @@ export async function createFood(f: {
 export async function updateFood(id: number, f: {
   name: string; brand: string | null;
   kcal: number; protein: number; carb: number; fat: number; fiber: number | null;
+  satFat: number | null; sugar: number | null;
   servings: { label: string; grams: number }[];
 }): Promise<void> {
   // Entries keep their own serving label, so replacing the list rewrites nothing logged.
@@ -426,7 +458,8 @@ export async function updateFood(id: number, f: {
     UPDATE foods
        SET name = ${f.name}, brand = ${f.brand}, kcal_100g = ${f.kcal},
            protein_100g = ${f.protein}, carb_100g = ${f.carb},
-           fat_100g = ${f.fat}, fiber_100g = ${f.fiber}
+           fat_100g = ${f.fat}, fiber_100g = ${f.fiber},
+           satfat_100g = ${f.satFat}, sugar_100g = ${f.sugar}
      WHERE id = ${id}`;
 }
 
@@ -446,7 +479,9 @@ export async function resnapshotEntries(foodId: number): Promise<void> {
     UPDATE entries e
        SET name = f.name, brand = f.brand, kcal_100g = f.kcal_100g,
            protein_100g = f.protein_100g, carb_100g = f.carb_100g,
-           fat_100g = f.fat_100g, fiber_100g = f.fiber_100g
+           fat_100g = f.fat_100g, fiber_100g = f.fiber_100g,
+           satfat_100g = f.satfat_100g, sugar_100g = f.sugar_100g,
+           omega3_fish_100g = f.omega3_fish_100g, omega3_plant_100g = f.omega3_plant_100g
       FROM foods f
      WHERE f.id = ${foodId} AND e.food_id = f.id`;
 }
@@ -485,7 +520,11 @@ export async function getFavorites(): Promise<Favorite[]> {
            CASE WHEN f.id IS NULL THEN fi.protein_100g ELSE f.protein_100g END AS protein,
            CASE WHEN f.id IS NULL THEN fi.carb_100g    ELSE f.carb_100g    END AS carb,
            CASE WHEN f.id IS NULL THEN fi.fat_100g     ELSE f.fat_100g     END AS fat,
-           CASE WHEN f.id IS NULL THEN fi.fiber_100g   ELSE f.fiber_100g   END AS fiber
+           CASE WHEN f.id IS NULL THEN fi.fiber_100g   ELSE f.fiber_100g   END AS fiber,
+           CASE WHEN f.id IS NULL THEN fi.satfat_100g ELSE f.satfat_100g END AS satfat_100g,
+           CASE WHEN f.id IS NULL THEN fi.sugar_100g ELSE f.sugar_100g END AS sugar_100g,
+           CASE WHEN f.id IS NULL THEN fi.omega3_fish_100g ELSE f.omega3_fish_100g END AS omega3_fish_100g,
+           CASE WHEN f.id IS NULL THEN fi.omega3_plant_100g ELSE f.omega3_plant_100g END AS omega3_plant_100g
       FROM favorites fv
       JOIN favorite_items fi ON fi.favorite_id = fv.id
       LEFT JOIN foods f ON f.id = fi.food_id
@@ -495,13 +534,14 @@ export async function getFavorites(): Promise<Favorite[]> {
     id: number; name: string; food_id: number | null; grams: number; serving_label: string | null;
     serving_qty: number | null; item_name: string; brand: string | null;
     kcal: number; protein: number; carb: number; fat: number; fiber: number | null;
+    satfat_100g: number | null; sugar_100g: number | null; omega3_fish_100g: number | null; omega3_plant_100g: number | null;
   }[]) {
     const id = Number(r.id);
     if (!out.has(id)) out.set(id, { id, name: r.name, items: [] });
     out.get(id)!.items.push({
       foodId: r.food_id === null ? null : Number(r.food_id), name: r.item_name, brand: r.brand,
       grams: r.grams, servingLabel: r.serving_label, servingQty: r.serving_qty,
-      kcal: r.kcal, protein: r.protein, carb: r.carb, fat: r.fat, fiber: r.fiber,
+      kcal: r.kcal, protein: r.protein, carb: r.carb, fat: r.fat, fiber: r.fiber, ...quality(r),
     });
   }
   return [...out.values()];
@@ -512,17 +552,33 @@ async function newFavorite(name: string): Promise<number> {
   return Number(row.id);
 }
 
+/** A ticked food on the add screen: from the library, or (entryId) a logged one from a past day. */
+export type PickedItem = { foodId: number | null; entryId?: number } & Portion;
+
 /** Foods at portions (one food, or several ticked on the add screen). */
-export async function saveFoodsFavorite(name: string, items: ({ foodId: number } & Portion)[]): Promise<number | null> {
+export async function saveFoodsFavorite(name: string, items: PickedItem[]): Promise<number | null> {
   if (!items.length) return null;
   const favId = await newFavorite(name);
   let pos = 0;
   for (const it of items) {
+    if (it.entryId) {
     await sql`
       INSERT INTO favorite_items (favorite_id, food_id, name, brand, grams, serving_label, serving_qty,
-                                  kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, position)
+                                  kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g, position)
+      SELECT ${favId}, food_id, name, brand, ${it.grams}, ${it.servingLabel}, ${it.servingQty},
+             kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g, ${pos++}
+        FROM entries WHERE id = ${it.entryId}`;
+      continue;
+    }
+    await sql`
+      INSERT INTO favorite_items (favorite_id, food_id, name, brand, grams, serving_label, serving_qty,
+                                  kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g, position)
       SELECT ${favId}, id, name, brand, ${it.grams}, ${it.servingLabel}, ${it.servingQty},
-             kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, ${pos++}
+             kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g, ${pos++}
         FROM foods WHERE id = ${it.foodId}`;
   }
   return favId;
@@ -535,9 +591,11 @@ export async function saveEntryFavorite(entryId: number, p: Portion): Promise<nu
   const favId = await newFavorite(e.name);
   await sql`
     INSERT INTO favorite_items (favorite_id, food_id, name, brand, grams, serving_label, serving_qty,
-                                kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, position)
+                                kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g, position)
     SELECT ${favId}, food_id, name, brand, ${p.grams}, ${p.servingLabel}, ${p.servingQty},
-           kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, 0
+           kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g, 0
       FROM entries WHERE id = ${entryId}`;
   return favId;
 }
@@ -547,9 +605,11 @@ export async function saveMealFavorite(name: string, mealId: number): Promise<nu
   const favId = await newFavorite(name);
   await sql`
     INSERT INTO favorite_items (favorite_id, food_id, name, brand, grams, serving_label, serving_qty,
-                                kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, position)
+                                kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g, position)
     SELECT ${favId}, food_id, name, brand, grams, serving_label, serving_qty,
            kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g,
            (row_number() OVER (ORDER BY created_at, id))::int
       FROM entries WHERE day_meal_id = ${mealId}`;
   return favId;
@@ -561,7 +621,8 @@ export async function addFavoriteToDay(favoriteId: number, day: string, mealName
   await sql`
     INSERT INTO entries
       (day_meal_id, food_id, name, brand, grams, serving_label, serving_qty,
-       kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g)
+       kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+       satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g)
     SELECT ${mealId}, fi.food_id, coalesce(f.name, fi.name),
            CASE WHEN f.id IS NULL THEN fi.brand ELSE f.brand END,
            fi.grams, fi.serving_label, fi.serving_qty,
@@ -569,7 +630,11 @@ export async function addFavoriteToDay(favoriteId: number, day: string, mealName
            CASE WHEN f.id IS NULL THEN fi.protein_100g ELSE f.protein_100g END,
            CASE WHEN f.id IS NULL THEN fi.carb_100g    ELSE f.carb_100g    END,
            CASE WHEN f.id IS NULL THEN fi.fat_100g     ELSE f.fat_100g     END,
-           CASE WHEN f.id IS NULL THEN fi.fiber_100g   ELSE f.fiber_100g   END
+           CASE WHEN f.id IS NULL THEN fi.fiber_100g   ELSE f.fiber_100g   END,
+           CASE WHEN f.id IS NULL THEN fi.satfat_100g ELSE f.satfat_100g END,
+           CASE WHEN f.id IS NULL THEN fi.sugar_100g ELSE f.sugar_100g END,
+           CASE WHEN f.id IS NULL THEN fi.omega3_fish_100g ELSE f.omega3_fish_100g END,
+           CASE WHEN f.id IS NULL THEN fi.omega3_plant_100g ELSE f.omega3_plant_100g END
       FROM favorite_items fi LEFT JOIN foods f ON f.id = fi.food_id
      WHERE fi.favorite_id = ${favoriteId}
      ORDER BY fi.position, fi.id`;

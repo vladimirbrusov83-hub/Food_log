@@ -1,7 +1,8 @@
 import { getDay, getLoggedDaysBetween, getTargets } from "@/lib/db";
 import { isDayString, shiftDay } from "@/lib/day";
 import { forGrams, kcal, sumMacros } from "@/lib/macros";
-import { MacroDonut, MacroTargets } from "@/components/macro-bar";
+import { FiberAndTargets, MacroDonut, MacroSplits } from "@/components/macro-bar";
+import { carbSplit } from "@/lib/absorb";
 import { proteinSplit } from "@/lib/protein";
 import { MealCard } from "@/components/meal-card";
 import { TodayRedirect } from "@/components/today-redirect";
@@ -23,7 +24,8 @@ export default async function DayPage(
   const [meals, targets, logged] = await Promise.all([
     getDay(d), getTargets(), getLoggedDaysBetween(shiftDay(d, -7), shiftDay(d, 7)),
   ]);
-  const dayTotal = sumMacros(meals.flatMap((m) => m.entries).map((e) => forGrams(e, e.grams)));
+  const eaten = meals.flatMap((m) => m.entries);
+  const dayTotal = sumMacros(eaten.map((e) => forGrams(e, e.grams)));
 
   return (
     <main className="mx-auto max-w-md px-4">
@@ -31,17 +33,18 @@ export default async function DayPage(
 
       <Card className="mt-4 p-5">
         <div className="flex items-center gap-5">
-          <MacroDonut total={dayTotal} size={116} stroke={11}>
-            <span className="tnum text-[1.75rem] font-bold leading-none tracking-[-0.03em]">
+          <MacroDonut total={dayTotal} size={104} stroke={10}>
+            <span className="tnum text-2xl font-bold leading-none tracking-[-0.03em]">
               {kcal(dayTotal.kcal).toLocaleString("en-US")}
             </span>
             <span className="mt-1 text-xs font-medium text-ink-dim">kcal</span>
           </MacroDonut>
-          <div className="min-w-0 flex-1">
-            <MacroTargets total={dayTotal} targets={targets} day={d} protein={proteinSplit(meals.flatMap((m) => m.entries))} />
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <LastDigest meals={meals} day={d} />
+            <FiberAndTargets total={dayTotal} day={d} />
           </div>
         </div>
-        <LastDigest meals={meals} day={d} />
+        <MacroSplits total={dayTotal} targets={targets} carbs={carbSplit(eaten)} protein={proteinSplit(eaten)} />
       </Card>
 
       <div className="mt-4 space-y-3 pb-6">

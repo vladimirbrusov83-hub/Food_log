@@ -33,7 +33,8 @@ if (!fs.existsSync(SRC)) {
   process.exit(1);
 }
 
-const NUTRIENT = { kcal: 1008, kj: 1062, protein: 1003, carb: 1005, fat: 1004, fiber: 1079 };
+const NUTRIENT = { kcal: 1008, kj: 1062, protein: 1003, carb: 1005, fat: 1004, fiber: 1079,
+  satFat: 1258, sugar: 2000, epa: 1278, dha: 1272, ala: 1404, pufa183: 1270 };
 
 /** Portions worth offering as a tap-target. USDA also lists things like
  *  "1 cubic inch" and "1 oz, boneless, cooked" — noise on a phone. */
@@ -102,6 +103,21 @@ function resolve(terms, categoryHint) {
   return pool[0].f;
 }
 
+/** Plants where USDA never measured EPA/DHA. Land plants have none, so 0 is known, not a guess. */
+const PLANT = new Set(["Farro", "Soy milk, unsweetened", "Coconut milk, canned", "Flour, whole wheat", "Wheat germ", "Cereal, puffed rice", "Tofu, firm", "Tofu, silken", "Tempeh", "Pumpkin seeds", "Chia seeds", "Hemp seeds", "Coconut, shredded, unsweetened", "Avocado oil"]);
+
+/** Saturated fat, sugar, omega-3. Three decimals: omega-3 is often under 0.1 g. null = not measured. */
+function quality(food, name) {
+  const r3 = (n) => (n === null ? null : Math.round(n * 1000) / 1000);
+  const epa = amount(food, NUTRIENT.epa), dha = amount(food, NUTRIENT.dha);
+  return {
+    satFat: r3(amount(food, NUTRIENT.satFat)), sugar: r3(amount(food, NUTRIENT.sugar)),
+    omega3Fish: epa === null && dha === null ? (PLANT.has(name) ? 0 : null) : r3((epa ?? 0) + (dha ?? 0)),
+    // ALA itself where USDA split it out, else all 18:3, which is nearly all ALA in food.
+    omega3Plant: r3(amount(food, NUTRIENT.ala) ?? amount(food, NUTRIENT.pufa183)),
+  };
+}
+
 const out = [];
 const missing = [];
 
@@ -139,6 +155,7 @@ for (const [name, terms, categoryHint] of FOODS) {
     fat: round(fat),
     // null, never 0, when USDA did not measure fiber for this food.
     fiber: amount(food, NUTRIENT.fiber) === null ? null : round(amount(food, NUTRIENT.fiber)),
+    ...quality(food, name),
     servings,
   });
 }

@@ -44,15 +44,20 @@ foods.push(...JSON.parse(readFileSync(new URL("../db/extra-foods.json", import.m
 // driver is one request per statement, and 434 foods with their servings is
 // ~1600 round trips — minutes of apparent silence on a first run.
 const seededRows = await sql`
-  INSERT INTO foods (name, kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, source)
+  INSERT INTO foods (name, kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g,
+                     satfat_100g, sugar_100g, omega3_fish_100g, omega3_plant_100g, source)
   SELECT * FROM unnest(
     ${foods.map((f) => f.name)}::text[],
     ${foods.map((f) => f.kcal)}::real[],
     ${foods.map((f) => f.protein)}::real[],
     ${foods.map((f) => f.carb)}::real[],
     ${foods.map((f) => f.fat)}::real[],
-    ${foods.map((f) => f.fiber)}::real[]
-  ) AS t(name, kcal, protein, carb, fat, fiber), (SELECT 'usda') AS s(source)
+    ${foods.map((f) => f.fiber)}::real[],
+    ${foods.map((f) => f.satFat ?? null)}::real[],
+    ${foods.map((f) => f.sugar ?? null)}::real[],
+    ${foods.map((f) => f.omega3Fish ?? null)}::real[],
+    ${foods.map((f) => f.omega3Plant ?? null)}::real[]
+  ) AS t(name, kcal, protein, carb, fat, fiber, satfat, sugar, o3fish, o3plant), (SELECT 'usda') AS s(source)
   ON CONFLICT (lower(name), source) WHERE source = 'usda' DO NOTHING
   RETURNING id, name`;
 
@@ -87,14 +92,15 @@ if (existsSync(storeFile)) {
   for (let i = 0; i < store.length; i += 1000) {
     const chunk = store.slice(i, i + 1000);
     const rows = await sql`
-      INSERT INTO foods (name, brand, barcode, store, kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, source)
+      INSERT INTO foods (name, brand, barcode, store, kcal_100g, protein_100g, carb_100g, fat_100g, fiber_100g, satfat_100g, sugar_100g, source)
       SELECT t.*, 'store' FROM unnest(
         ${chunk.map((f) => f.name)}::text[], ${chunk.map((f) => f.brand)}::text[],
         ${chunk.map((f) => f.barcode)}::text[], ${chunk.map((f) => f.store)}::text[],
         ${chunk.map((f) => f.kcal)}::real[], ${chunk.map((f) => f.protein)}::real[],
         ${chunk.map((f) => f.carb)}::real[], ${chunk.map((f) => f.fat)}::real[],
-        ${chunk.map((f) => f.fiber)}::real[]
-      ) AS t(name, brand, barcode, store, kcal, protein, carb, fat, fiber)
+        ${chunk.map((f) => f.fiber)}::real[], ${chunk.map((f) => f.satFat ?? null)}::real[],
+        ${chunk.map((f) => f.sugar ?? null)}::real[]
+      ) AS t(name, brand, barcode, store, kcal, protein, carb, fat, fiber, satfat, sugar)
       ON CONFLICT (barcode) WHERE barcode IS NOT NULL DO NOTHING
       RETURNING id, barcode`;
     const byCode = new Map(rows.map((r) => [r.barcode, Number(r.id)]));

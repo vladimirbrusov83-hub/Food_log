@@ -22,7 +22,7 @@ of things already decided and traps that look like bugs.
 - **The four standard meals are virtual** until something is logged into them.
   Do not seed `day_meals` rows on page render.
 - **Macro targets, and nothing more.** Originally he wanted no targets at all;
-  on 2026-09-29 he asked for protein/carb/fat lines that fill toward daily
+  on 2026-09-29 he asked for protein/carb/fat lines measured against daily
   targets he sets (`/targets`, one-row `targets` table, blank = no target).
   Still no calorie target, no "you have X left", no streaks, no suggestions.
   The ring on the day screen is the calorie *split* of P/C/F, not progress.
@@ -112,6 +112,21 @@ of things already decided and traps that look like bugs.
   food added to a meal he already ate starts "not eaten yet" with its own Ate
   it, and the stomach queue gets one item per (meal, eaten time).
   `day_meals.eaten_at` is no longer read. New entries always start null.
+- **Split bars** (`MacroSplits` in `components/macro-bar.tsx`, 2026-12-23, his
+  pick "B" over keeping the lines that filled toward targets): each macro bar is
+  the mix, full width; the target is only the number beside it. Fat = saturated /
+  omega-3 / other, carbs = fast / slow / other (`carbSplit`) + a sugar line,
+  protein = complete / incomplete / other. Facts only: no score, no red/green.
+- **`satfat_100g`, `sugar_100g`, `omega3_fish_100g` (EPA+DHA), `omega3_plant_100g`
+  (ALA)** are nullable like fiber, on foods, entries and favorite_items. "+" shows
+  only when foods with an unknown bring ≥1 g of fat (or carbs). Omega-3 is known
+  for USDA foods only; labels never list it, so an Aldi salmon says "not known".
+  Any new query that copies a snapshot must copy these four too.
+  `scripts/backfill-quality.mjs` filled existing rows once (nulls only).
+  Don't rebuild `store-foods.json` from scratch: it holds 40 hand fixes.
+- **Recent tab** (2026-12-23): the last three days with food come first, by meal.
+  Tapping a food ticks it, Copy all takes the meal; both copy the entry's snapshot
+  (`copyEntry`), not the food's numbers now. "Most used" is below.
 - Running `next build` while `npm run dev` is up deletes `.next` underneath it
   and the dev server then 500s on every request. Stop it, `rm -rf .next`,
   restart.

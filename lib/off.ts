@@ -13,7 +13,7 @@
  * the barcode is yours from then on.
  */
 
-const UA = "FoodLog/1.0 (personal food tracker; vladimirbrusov83@gmail.com)";
+const UA = "FoodLog/1.0 (personal food tracker; personal use)";
 
 export type OffProduct = {
   barcode: string;
@@ -24,6 +24,8 @@ export type OffProduct = {
   carb: number;
   fat: number;
   fiber: number | null;
+  satFat: number | null;
+  sugar: number | null;
   /** From OFF's free-text serving_size, when a gram number can be read out. */
   servingGrams: number | null;
   /** The label's own name for that serving: "1 container", else "1 serving". */
@@ -80,6 +82,9 @@ export function parseServingGrams(text: string | undefined): number | null {
   return Number.isFinite(grams) && grams > 0 && grams < 2000 ? grams : null;
 }
 
+/** Saturated fat can't be more than the fat, nor sugar more than the carbs: then it's a typo, so unknown. */
+const partOf = (v: number | null, whole: number) => (v !== null && v >= 0 && v <= whole + 0.1 ? v : null);
+
 function toProduct(barcode: string, p: Record<string, unknown>): OffProduct | null {
   const n = (p.nutriments ?? {}) as Nutriments;
 
@@ -108,6 +113,8 @@ function toProduct(barcode: string, p: Record<string, unknown>): OffProduct | nu
     kcal: Math.round(kcal),
     protein, carb, fat,
     fiber: num(n["fiber_100g"]),   // null, not 0, when OFF doesn't know
+    satFat: partOf(num(n["saturated-fat_100g"]), fat),
+    sugar: partOf(num(n["sugars_100g"]), carb),
     servingGrams: sensibleServing(num(p.serving_quantity) ?? parseServingGrams(p.serving_size as string | undefined)),
     servingLabel: parseServingLabel(p.serving_size as string | undefined),
     problem: checkNumbers({ kcal, protein, carb, fat, fiber: num(n["fiber_100g"]) }),

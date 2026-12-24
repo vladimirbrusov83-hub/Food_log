@@ -139,3 +139,20 @@ CREATE INDEX IF NOT EXISTS favorite_items_fav_idx ON favorite_items (favorite_id
 -- entries were copied from it ONCE by scripts/backfill-entry-eaten.mjs — never
 -- do that here, or every planned food would turn eaten on the next db:push.
 ALTER TABLE entries ADD COLUMN IF NOT EXISTS eaten_at timestamptz;
+
+-- What the fat and carbs are made of (2026-12-23). Per 100 g, nullable like
+-- fiber: null = not known, never 0. Omega-3 is only known for the USDA foods
+-- (labels don't list it): fish = EPA + DHA, plant = ALA. Existing rows were
+-- filled once by scripts/backfill-quality.mjs.
+ALTER TABLE foods ADD COLUMN IF NOT EXISTS satfat_100g real;
+ALTER TABLE foods ADD COLUMN IF NOT EXISTS sugar_100g real;
+ALTER TABLE foods ADD COLUMN IF NOT EXISTS omega3_fish_100g real;
+ALTER TABLE foods ADD COLUMN IF NOT EXISTS omega3_plant_100g real;
+ALTER TABLE entries ADD COLUMN IF NOT EXISTS satfat_100g real;
+ALTER TABLE entries ADD COLUMN IF NOT EXISTS sugar_100g real;
+ALTER TABLE entries ADD COLUMN IF NOT EXISTS omega3_fish_100g real;
+ALTER TABLE entries ADD COLUMN IF NOT EXISTS omega3_plant_100g real;
+ALTER TABLE favorite_items ADD COLUMN IF NOT EXISTS satfat_100g real;
+ALTER TABLE favorite_items ADD COLUMN IF NOT EXISTS sugar_100g real;
+ALTER TABLE favorite_items ADD COLUMN IF NOT EXISTS omega3_fish_100g real;
+ALTER TABLE favorite_items ADD COLUMN IF NOT EXISTS omega3_plant_100g real;

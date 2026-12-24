@@ -7,6 +7,10 @@
   "carb": 0,
   "fat": 2.6,
   "fiber": 0,
+  "satFat": 0.563,
+  "sugar": 0.0,
+  "omega3Fish": 0.007,
+  "omega3Plant": 0.013,
   "servings": [
    {
     "label": "4 oz",
@@ -30,6 +34,10 @@
   "carb": 0,
   "fat": 3.6,
   "fiber": 0,
+  "satFat": 1.01,
+  "sugar": 0.0,
+  "omega3Fish": 0.03,
+  "omega3Plant": 0.03,
   "servings": [
    {
     "label": "cup, chopped or diced",
@@ -49,6 +57,10 @@
   "carb": 0,
   "fat": 3.2,
   "fiber": 0,
+  "satFat": 0.992,
+  "sugar": 0.0,
+  "omega3Fish": 0.011,
+  "omega3Plant": 0.024,
   "servings": [
    {
     "label": "3 oz",
@@ -68,6 +80,10 @@
   "carb": 0,
   "fat": 7.8,
   "fiber": 0,
+  "satFat": 2.19,
+  "sugar": 0.0,
+  "omega3Fish": 0.04,
+  "omega3Plant": 0.06,
   "servings": [
    {
     "label": "breast, bone removed",
@@ -87,6 +103,10 @@
   "carb": 0,
   "fat": 4.1,
   "fiber": 0,
+  "satFat": 1.1,
+  "sugar": 0.0,
+  "omega3Fish": 0.009,
+  "omega3Plant": 0.03,
   "servings": [
    {
     "label": "4 oz",
@@ -106,6 +126,10 @@
   "carb": 0,
   "fat": 8.2,
   "fiber": 0,
+  "satFat": 2.31,
+  "sugar": 0.0,
+  "omega3Fish": 0.01,
+  "omega3Plant": 0.061,
   "servings": [
    {
     "label": "thigh with skin",
@@ -129,6 +153,10 @@
   "carb": 0,
   "fat": 5.7,
   "fiber": 0,
+  "satFat": 1.5,
+  "sugar": 0.0,
+  "omega3Fish": 0.011,
+  "omega3Plant": 0.04,
   "servings": [
    {
     "label": "3 oz",
@@ -144,6 +172,10 @@
   "carb": 0,
   "fat": 8.1,
   "fiber": 0,
+  "satFat": 2.26,
+  "sugar": 0.0,
+  "omega3Fish": 0.09,
+  "omega3Plant": 0.06,
   "servings": []
  },
  {
@@ -154,6 +186,10 @@
   "carb": 0,
   "fat": 8.1,
   "fiber": 0,
+  "satFat": 2.3,
+  "sugar": 0.0,
+  "omega3Fish": 0.031,
+  "omega3Plant": 0.057,
   "servings": [
    {
     "label": "4 oz",
@@ -169,6 +205,10 @@
   "carb": 0,
   "fat": 10.9,
   "fiber": 0,
+  "satFat": 3.11,
+  "sugar": 0.0,
+  "omega3Fish": 0.039,
+  "omega3Plant": 0.081,
   "servings": [
    {
     "label": "3 oz",
@@ -184,6 +224,10 @@
   "carb": 0.9,
   "fat": 6.5,
   "fiber": 0,
+  "satFat": 2.06,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.012,
   "servings": [
    {
     "label": "3 oz",
@@ -199,6 +243,10 @@
   "carb": 0,
   "fat": 3.6,
   "fiber": 0,
+  "satFat": 0.863,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.027,
   "servings": [
    {
     "label": "3 oz",
@@ -218,6 +266,10 @@
   "carb": 0,
   "fat": 2.1,
   "fiber": 0,
+  "satFat": 0.593,
+  "sugar": 0.0,
+  "omega3Fish": 0.008,
+  "omega3Plant": 0.02,
   "servings": [
    {
     "label": "3 oz",
@@ -237,6 +289,10 @@
   "carb": 0,
   "fat": 7.7,
   "fiber": 0,
+  "satFat": 2.02,
+  "sugar": 0.0,
+  "omega3Fish": 0.014,
+  "omega3Plant": 0.103,
   "servings": [
    {
     "label": "patty, 4 oz",
@@ -256,6 +312,10 @@
   "carb": 0,
   "fat": 10.4,
   "fiber": 0,
+  "satFat": 2.67,
+  "sugar": 0.0,
+  "omega3Fish": 0.019,
+  "omega3Plant": 0.136,
   "servings": [
    {
     "label": "3 oz",
@@ -275,6 +335,10 @@
   "carb": 0,
   "fat": 6,
   "fiber": 0,
+  "satFat": 1.81,
+  "sugar": 0.0,
+  "omega3Fish": 0.017,
+  "omega3Plant": 0.072,
   "servings": [
    {
     "label": "3 oz",
@@ -290,6 +354,10 @@
   "carb": 0,
   "fat": 11.2,
   "fiber": 0,
+  "satFat": 3.95,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.146,
   "servings": [
    {
     "label": "cup, chopped or diced",
@@ -305,6 +373,10 @@
   "carb": 0.7,
   "fat": 9.5,
   "fiber": 0,
+  "satFat": 3.13,
+  "sugar": 0.37,
+  "omega3Fish": 0.058,
+  "omega3Plant": 0.036,
   "servings": [
    {
     "label": "cup (4.86 large eggs)",
@@ -328,6 +400,10 @@
   "carb": 1.1,
   "fat": 10.6,
   "fiber": 0,
+  "satFat": 3.27,
+  "sugar": 1.12,
+  "omega3Fish": 0.043,
+  "omega3Plant": 0.035,
   "servings": [
    {
     "label": "tbsp",
@@ -351,6 +427,10 @@
   "carb": 0.8,
   "fat": 14.8,
   "fiber": 0,
+  "satFat": 4.32,
+  "sugar": 0.4,
+  "omega3Fish": 0.063,
+  "omega3Plant": 0.137,
   "servings": [
    {
     "label": "large",
@@ -366,6 +446,10 @@
   "carb": 1.6,
   "fat": 11,
   "fiber": 0,
+  "satFat": 3.33,
+  "sugar": 1.39,
+  "omega3Fish": 0.043,
+  "omega3Plant": 0.134,
   "servings": [
    {
     "label": "cup",
@@ -389,6 +473,10 @@
   "carb": 0.7,
   "fat": 0.2,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.71,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -408,6 +496,10 @@
   "carb": 3.6,
   "fat": 26.5,
   "fiber": 0,
+  "satFat": 9.55,
+  "sugar": 0.56,
+  "omega3Fish": 0.125,
+  "omega3Plant": 0.103,
   "servings": [
    {
     "label": "large",
@@ -427,6 +519,10 @@
   "carb": 2,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 2.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -446,6 +542,10 @@
   "carb": 0,
   "fat": 7,
   "fiber": 0,
+  "satFat": 2.88,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.031,
   "servings": [
    {
     "label": "4 oz",
@@ -461,6 +561,10 @@
   "carb": 0.1,
   "fat": 8,
   "fiber": 0,
+  "satFat": 3.29,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.009,
   "servings": [
    {
     "label": "3 oz",
@@ -476,6 +580,10 @@
   "carb": 0,
   "fat": 10,
   "fiber": 0,
+  "satFat": 3.93,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.036,
   "servings": [
    {
     "label": "4 oz",
@@ -491,6 +599,10 @@
   "carb": 0,
   "fat": 15,
   "fiber": 0,
+  "satFat": 5.72,
+  "sugar": 0.0,
+  "omega3Fish": 0.003,
+  "omega3Plant": 0.042,
   "servings": [
    {
     "label": "4 oz",
@@ -506,6 +618,10 @@
   "carb": 0,
   "fat": 14,
   "fiber": 0,
+  "satFat": 5.33,
+  "sugar": 0.0,
+  "omega3Fish": 0.004,
+  "omega3Plant": 0.047,
   "servings": [
    {
     "label": "3 oz",
@@ -525,6 +641,10 @@
   "carb": 0,
   "fat": 20,
   "fiber": 0,
+  "satFat": 7.58,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.051,
   "servings": [
    {
     "label": "4 oz",
@@ -540,6 +660,10 @@
   "carb": 0,
   "fat": 15.9,
   "fiber": 0,
+  "satFat": 6.03,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.009,
   "servings": [
    {
     "label": "3 oz",
@@ -555,6 +679,10 @@
   "carb": 0,
   "fat": 5,
   "fiber": 0,
+  "satFat": 2.18,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.029,
   "servings": [
    {
     "label": "4 oz",
@@ -570,6 +698,10 @@
   "carb": 0,
   "fat": 6.6,
   "fiber": 0,
+  "satFat": 2.5,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.019,
   "servings": [
    {
     "label": "3 oz",
@@ -585,6 +717,10 @@
   "carb": 0,
   "fat": 12.7,
   "fiber": 0,
+  "satFat": 4.93,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.08,
   "servings": [
    {
     "label": "3 oz",
@@ -600,6 +736,10 @@
   "carb": 0,
   "fat": 9.1,
   "fiber": 0,
+  "satFat": 3.46,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.024,
   "servings": [
    {
     "label": "3 oz",
@@ -615,6 +755,10 @@
   "carb": 0,
   "fat": 8.3,
   "fiber": 0,
+  "satFat": 3.45,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.082,
   "servings": [
    {
     "label": "3 oz",
@@ -630,6 +774,10 @@
   "carb": 0,
   "fat": 10.1,
   "fiber": 0,
+  "satFat": 3.85,
+  "sugar": 0.0,
+  "omega3Fish": null,
+  "omega3Plant": 0.03,
   "servings": [
    {
     "label": "3 oz",
@@ -645,6 +793,10 @@
   "carb": 0,
   "fat": 7.7,
   "fiber": 0,
+  "satFat": 2.9,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.018,
   "servings": [
    {
     "label": "3 oz",
@@ -660,6 +812,10 @@
   "carb": 0,
   "fat": 5.9,
   "fiber": 0,
+  "satFat": 2.24,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.014,
   "servings": [
    {
     "label": "3 oz",
@@ -675,6 +831,10 @@
   "carb": 0,
   "fat": 4.1,
   "fiber": 0,
+  "satFat": 1.42,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.012,
   "servings": [
    {
     "label": "3 oz",
@@ -690,6 +850,10 @@
   "carb": 5.1,
   "fat": 5.3,
   "fiber": 0,
+  "satFat": 2.95,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.017,
   "servings": [
    {
     "label": "3 oz",
@@ -709,6 +873,10 @@
   "carb": 11,
   "fat": 25.6,
   "fiber": 1.8,
+  "satFat": 10.8,
+  "sugar": 9.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.185,
   "servings": [
    {
     "label": "piece, large",
@@ -732,6 +900,10 @@
   "carb": 0.5,
   "fat": 19,
   "fiber": 0,
+  "satFat": 6.34,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.13,
   "servings": [
    {
     "label": "piece, cooked, excluding refuse (yield from 1 lb raw meat with refuse)",
@@ -751,6 +923,10 @@
   "carb": 0,
   "fat": 2.6,
   "fiber": 0,
+  "satFat": 1.01,
+  "sugar": 0.0,
+  "omega3Fish": 0.001,
+  "omega3Plant": 0.004,
   "servings": [
    {
     "label": "3 oz",
@@ -766,6 +942,10 @@
   "carb": 0,
   "fat": 9.7,
   "fiber": 0,
+  "satFat": 3.48,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.06,
   "servings": [
    {
     "label": "3 oz",
@@ -781,6 +961,10 @@
   "carb": 0,
   "fat": 19.6,
   "fiber": 0,
+  "satFat": 8.12,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.26,
   "servings": [
    {
     "label": "3 oz",
@@ -796,6 +980,10 @@
   "carb": 0,
   "fat": 6.7,
   "fiber": 0,
+  "satFat": 2.38,
+  "sugar": null,
+  "omega3Fish": null,
+  "omega3Plant": 0.04,
   "servings": [
    {
     "label": "piece, cooked, excluding refuse (yield from 1 lb raw meat with refuse)",
@@ -815,6 +1003,10 @@
   "carb": 0,
   "fat": 8.6,
   "fiber": 0,
+  "satFat": 3.49,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.045,
   "servings": [
    {
     "label": "3 oz",
@@ -830,6 +1022,10 @@
   "carb": 0,
   "fat": 3.2,
   "fiber": 0,
+  "satFat": 1.25,
+  "sugar": null,
+  "omega3Fish": null,
+  "omega3Plant": 0.09,
   "servings": [
    {
     "label": "piece, cooked (yield from 1 lb raw meat, boneless)",
@@ -849,6 +1045,10 @@
   "carb": 0,
   "fat": 9.6,
   "fiber": 0,
+  "satFat": 2.32,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.029,
   "servings": [
    {
     "label": "3 oz",
@@ -864,6 +1064,10 @@
   "carb": 0,
   "fat": 3.5,
   "fiber": 0,
+  "satFat": 1.2,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.013,
   "servings": [
    {
     "label": "3 oz",
@@ -883,6 +1087,10 @@
   "carb": 0,
   "fat": 9.6,
   "fiber": 0,
+  "satFat": 3.51,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.02,
   "servings": [
    {
     "label": "3 oz",
@@ -898,6 +1106,10 @@
   "carb": 0,
   "fat": 13.5,
   "fiber": 0,
+  "satFat": 4.79,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.04,
   "servings": [
    {
     "label": "cup, diced",
@@ -917,6 +1129,10 @@
   "carb": 0,
   "fat": 20.8,
   "fiber": 0,
+  "satFat": 7.72,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.07,
   "servings": [
    {
     "label": "3 oz",
@@ -932,6 +1148,10 @@
   "carb": 1.4,
   "fat": 43.3,
   "fiber": 0,
+  "satFat": 14.2,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.21,
   "servings": [
    {
     "label": "slice cooked",
@@ -951,6 +1171,10 @@
   "carb": 1.3,
   "fat": 2.6,
   "fiber": 0,
+  "satFat": 0.9,
+  "sugar": 0.9,
+  "omega3Fish": 0.002,
+  "omega3Plant": 0.012,
   "servings": [
    {
     "label": "slices (6 per 6-oz pkg.)",
@@ -974,6 +1198,10 @@
   "carb": 0.5,
   "fat": 4.9,
   "fiber": 0,
+  "satFat": 1.6,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 0.05,
   "servings": [
    {
     "label": "3 oz",
@@ -993,6 +1221,10 @@
   "carb": 0,
   "fat": 30.3,
   "fiber": 0,
+  "satFat": 11.1,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.11,
   "servings": [
    {
     "label": "piece, cooked, excluding refuse (yield from 1 lb raw meat with refuse)",
@@ -1012,6 +1244,10 @@
   "carb": 0.5,
   "fat": 7.7,
   "fiber": 0,
+  "satFat": 2.61,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.17,
   "servings": [
    {
     "label": "cup",
@@ -1031,6 +1267,10 @@
   "carb": 2.4,
   "fat": 25.9,
   "fiber": 0,
+  "satFat": 9.32,
+  "sugar": 0.96,
+  "omega3Fish": 0,
+  "omega3Plant": 0.126,
   "servings": [
    {
     "label": "slice round",
@@ -1046,6 +1286,10 @@
   "carb": 1.2,
   "fat": 46.3,
   "fiber": 0,
+  "satFat": 17.7,
+  "sugar": 0.0,
+  "omega3Fish": 0.008,
+  "omega3Plant": 0.164,
   "servings": [
    {
     "label": "piece",
@@ -1069,6 +1313,10 @@
   "carb": 2.9,
   "fat": 29.2,
   "fiber": 0,
+  "satFat": 10.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.099,
   "servings": [
    {
     "label": "link cooked",
@@ -1084,6 +1332,10 @@
   "carb": 1.9,
   "fat": 26.4,
   "fiber": 0,
+  "satFat": 9.03,
+  "sugar": 1.42,
+  "omega3Fish": 0.011,
+  "omega3Plant": 0.179,
   "servings": [
    {
     "label": "link",
@@ -1099,6 +1351,10 @@
   "carb": 2.7,
   "fat": 29.4,
   "fiber": 0,
+  "satFat": 11.6,
+  "sugar": 1.27,
+  "omega3Fish": 0,
+  "omega3Plant": 0.084,
   "servings": [
    {
     "label": "package",
@@ -1114,6 +1370,10 @@
   "carb": 2.6,
   "fat": 19.4,
   "fiber": 0,
+  "satFat": 7.12,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.299,
   "servings": []
  },
  {
@@ -1124,6 +1384,10 @@
   "carb": 2.2,
   "fat": 3.8,
   "fiber": 0,
+  "satFat": 0.906,
+  "sugar": 0.91,
+  "omega3Fish": 0.007,
+  "omega3Plant": 0.05,
   "servings": [
    {
     "label": "slice",
@@ -1139,6 +1403,10 @@
   "carb": 4.3,
   "fat": 26.1,
   "fiber": 0,
+  "satFat": 10.5,
+  "sugar": 2.05,
+  "omega3Fish": 0.004,
+  "omega3Plant": 0.096,
   "servings": [
    {
     "label": "slice",
@@ -1158,6 +1426,10 @@
   "carb": 3.8,
   "fat": 25.1,
   "fiber": 0,
+  "satFat": 8.6,
+  "sugar": 0.0,
+  "omega3Fish": 0.005,
+  "omega3Plant": 0.156,
   "servings": [
    {
     "label": "link (4\" long)",
@@ -1177,6 +1449,10 @@
   "carb": 0,
   "fat": 13.4,
   "fiber": 0,
+  "satFat": 3.05,
+  "sugar": 0.0,
+  "omega3Fish": 1.962,
+  "omega3Plant": 0.148,
   "servings": [
    {
     "label": "3 oz",
@@ -1196,6 +1472,10 @@
   "carb": 0,
   "fat": 12.4,
   "fiber": 0,
+  "satFat": 2.4,
+  "sugar": 0.0,
+  "omega3Fish": 2.15,
+  "omega3Plant": 0.113,
   "servings": [
    {
     "label": "fillet",
@@ -1215,6 +1495,10 @@
   "carb": 0,
   "fat": 5.6,
   "fiber": 0,
+  "satFat": 0.969,
+  "sugar": 0.0,
+  "omega3Fish": 0.859,
+  "omega3Plant": 0.058,
   "servings": [
    {
     "label": "3 oz",
@@ -1234,6 +1518,10 @@
   "carb": 0,
   "fat": 5,
   "fiber": 0,
+  "satFat": 0.895,
+  "sugar": 0.0,
+  "omega3Fish": 1.077,
+  "omega3Plant": 0.048,
   "servings": [
    {
     "label": "3 oz",
@@ -1249,6 +1537,10 @@
   "carb": 0,
   "fat": 4.3,
   "fiber": 0,
+  "satFat": 0.929,
+  "sugar": 0.0,
+  "omega3Fish": 0.45,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "3 oz",
@@ -1272,6 +1564,10 @@
   "carb": 0,
   "fat": 0.8,
   "fiber": 0,
+  "satFat": 0.234,
+  "sugar": 0.0,
+  "omega3Fish": 0.27,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "3 oz",
@@ -1287,6 +1583,10 @@
   "carb": 0,
   "fat": 8.2,
   "fiber": 0,
+  "satFat": 1.53,
+  "sugar": 0.0,
+  "omega3Fish": 0.128,
+  "omega3Plant": 0.074,
   "servings": [
    {
     "label": "1 oz",
@@ -1310,6 +1610,10 @@
   "carb": 0,
   "fat": 0.6,
   "fiber": 0,
+  "satFat": 0.205,
+  "sugar": 0.0,
+  "omega3Fish": 0.12,
+  "omega3Plant": 0.002,
   "servings": [
    {
     "label": "3 oz",
@@ -1325,6 +1629,10 @@
   "carb": 0,
   "fat": 0.9,
   "fiber": 0,
+  "satFat": 0.168,
+  "sugar": 0.0,
+  "omega3Fish": 0.158,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "3 oz",
@@ -1344,6 +1652,10 @@
   "carb": 0,
   "fat": 2.7,
   "fiber": 0,
+  "satFat": 0.94,
+  "sugar": 0.0,
+  "omega3Fish": 0.135,
+  "omega3Plant": 0.045,
   "servings": [
    {
     "label": "fillet",
@@ -1359,6 +1671,10 @@
   "carb": 0,
   "fat": 1.6,
   "fiber": 0,
+  "satFat": 0.354,
+  "sugar": 0.0,
+  "omega3Fish": 0.235,
+  "omega3Plant": 0.013,
   "servings": [
    {
     "label": "fillet",
@@ -1378,6 +1694,10 @@
   "carb": 0,
   "fat": 0.9,
   "fiber": 0,
+  "satFat": 0.241,
+  "sugar": null,
+  "omega3Fish": 0.139,
+  "omega3Plant": 0.006,
   "servings": [
    {
     "label": "3 oz",
@@ -1397,6 +1717,10 @@
   "carb": 0,
   "fat": 11.4,
   "fiber": 0,
+  "satFat": 1.53,
+  "sugar": 0.0,
+  "omega3Fish": 0.982,
+  "omega3Plant": 0.498,
   "servings": [
    {
     "label": "small (2-2/3\" x 1/2\" x 1/4\")",
@@ -1420,6 +1744,10 @@
   "carb": 0,
   "fat": 17.8,
   "fiber": 0,
+  "satFat": 4.18,
+  "sugar": null,
+  "omega3Fish": 1.203,
+  "omega3Plant": 0.113,
   "servings": [
    {
     "label": "3 oz",
@@ -1439,6 +1767,10 @@
   "carb": 0,
   "fat": 5.8,
   "fiber": 0,
+  "satFat": 1.62,
+  "sugar": null,
+  "omega3Fish": 0.988,
+  "omega3Plant": 0.187,
   "servings": [
    {
     "label": "fillet",
@@ -1458,6 +1790,10 @@
   "carb": 0,
   "fat": 0.5,
   "fiber": null,
+  "satFat": 0.101,
+  "sugar": null,
+  "omega3Fish": 0.061,
+  "omega3Plant": 0.002,
   "servings": [
    {
     "label": "3 oz",
@@ -1473,6 +1809,10 @@
   "carb": 0.2,
   "fat": 0.3,
   "fiber": null,
+  "satFat": 0.056,
+  "sugar": null,
+  "omega3Fish": 0.03,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "3 oz",
@@ -1488,6 +1828,10 @@
   "carb": 0,
   "fat": 0.7,
   "fiber": 0,
+  "satFat": 0.201,
+  "sugar": 0.0,
+  "omega3Fish": 0.168,
+  "omega3Plant": 0.009,
   "servings": [
    {
     "label": "cup (not packed)",
@@ -1511,6 +1855,10 @@
   "carb": 0,
   "fat": 0.9,
   "fiber": 0,
+  "satFat": 0.208,
+  "sugar": 0.0,
+  "omega3Fish": 0.195,
+  "omega3Plant": 0.05,
   "servings": [
    {
     "label": "cup",
@@ -1530,6 +1878,10 @@
   "carb": 5.4,
   "fat": 0.8,
   "fiber": 0,
+  "satFat": 0.218,
+  "sugar": 0.0,
+  "omega3Fish": 0.176,
+  "omega3Plant": 0.006,
   "servings": [
    {
     "label": "3 oz",
@@ -1545,6 +1897,10 @@
   "carb": 7.4,
   "fat": 4.5,
   "fiber": 0,
+  "satFat": 0.85,
+  "sugar": null,
+  "omega3Fish": 0.782,
+  "omega3Plant": 0.04,
   "servings": [
    {
     "label": "3 oz",
@@ -1560,6 +1916,10 @@
   "carb": 5,
   "fat": 2.3,
   "fiber": 0,
+  "satFat": 0.51,
+  "sugar": null,
+  "omega3Fish": 0.688,
+  "omega3Plant": 0.032,
   "servings": [
    {
     "label": "medium",
@@ -1579,6 +1939,10 @@
   "carb": 7.8,
   "fat": 7.5,
   "fiber": 0,
+  "satFat": 1.88,
+  "sugar": null,
+  "omega3Fish": 0.542,
+  "omega3Plant": 0.1,
   "servings": [
    {
     "label": "3 oz",
@@ -1594,6 +1958,10 @@
   "carb": 0,
   "fat": 9.7,
   "fiber": 0,
+  "satFat": 2.2,
+  "sugar": 0.0,
+  "omega3Fish": 2.053,
+  "omega3Plant": 0.017,
   "servings": [
    {
     "label": "1 oz",
@@ -1609,6 +1977,10 @@
   "carb": 4.8,
   "fat": 3.3,
   "fiber": 0,
+  "satFat": 1.86,
+  "sugar": 5.05,
+  "omega3Fish": 0,
+  "omega3Plant": 0.075,
   "servings": [
    {
     "label": "cup",
@@ -1628,6 +2000,10 @@
   "carb": 4.8,
   "fat": 2,
   "fiber": 0,
+  "satFat": 1.26,
+  "sugar": 5.06,
+  "omega3Fish": 0,
+  "omega3Plant": 0.008,
   "servings": [
    {
     "label": "cup",
@@ -1643,6 +2019,10 @@
   "carb": 5,
   "fat": 1,
   "fiber": 0,
+  "satFat": 0.633,
+  "sugar": 5.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.004,
   "servings": [
    {
     "label": "cup",
@@ -1658,6 +2038,10 @@
   "carb": 4.9,
   "fat": 0.2,
   "fiber": 0,
+  "satFat": 0.117,
+  "sugar": 4.85,
+  "omega3Fish": 0,
+  "omega3Plant": 0.002,
   "servings": [
    {
     "label": "cup",
@@ -1673,6 +2057,10 @@
   "carb": 12.1,
   "fat": 1.9,
   "fiber": 0.7,
+  "satFat": 1.18,
+  "sugar": 9.55,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -1688,6 +2076,10 @@
   "carb": 4.8,
   "fat": 1.1,
   "fiber": 0,
+  "satFat": 0.66,
+  "sugar": 5.36,
+  "omega3Fish": 0,
+  "omega3Plant": 0.013,
   "servings": [
    {
     "label": "cup",
@@ -1703,6 +2095,10 @@
   "carb": 2.8,
   "fat": 36.1,
   "fiber": 0,
+  "satFat": 23.0,
+  "sugar": 2.92,
+  "omega3Fish": 0.009,
+  "omega3Plant": 0.122,
   "servings": [
    {
     "label": "cup, whipped",
@@ -1722,6 +2118,10 @@
   "carb": 4.3,
   "fat": 11.5,
   "fiber": 0,
+  "satFat": 7.03,
+  "sugar": 4.13,
+  "omega3Fish": 0.003,
+  "omega3Plant": 0.04,
   "servings": [
    {
     "label": "tbsp",
@@ -1741,6 +2141,10 @@
   "carb": 4.6,
   "fat": 19.4,
   "fiber": 0,
+  "satFat": 10.1,
+  "sugar": 3.41,
+  "omega3Fish": 0.007,
+  "omega3Plant": 0.068,
   "servings": [
    {
     "label": "tbsp",
@@ -1760,6 +2164,10 @@
   "carb": 3.4,
   "fat": 0.2,
   "fiber": 0.2,
+  "satFat": 0.145,
+  "sugar": null,
+  "omega3Fish": null,
+  "omega3Plant": null,
   "servings": []
  },
  {
@@ -1770,6 +2178,10 @@
   "carb": 4,
   "fat": 5,
   "fiber": 0,
+  "satFat": 2.4,
+  "sugar": 4.0,
+  "omega3Fish": 0.004,
+  "omega3Plant": 0.023,
   "servings": []
  },
  {
@@ -1780,6 +2192,10 @@
   "carb": 3.9,
   "fat": 1.9,
   "fiber": 0,
+  "satFat": 1.23,
+  "sugar": 3.56,
+  "omega3Fish": 0,
+  "omega3Plant": 0.007,
   "servings": []
  },
  {
@@ -1790,6 +2206,10 @@
   "carb": 4.7,
   "fat": 3.3,
   "fiber": 0,
+  "satFat": 2.1,
+  "sugar": 4.66,
+  "omega3Fish": 0,
+  "omega3Plant": 0.027,
   "servings": [
    {
     "label": "cup (8 fl oz)",
@@ -1805,6 +2225,10 @@
   "carb": 7,
   "fat": 1.6,
   "fiber": 0,
+  "satFat": 1.0,
+  "sugar": 7.04,
+  "omega3Fish": 0,
+  "omega3Plant": 0.013,
   "servings": [
    {
     "label": "cup (8 fl oz)",
@@ -1820,6 +2244,10 @@
   "carb": 18.6,
   "fat": 1.2,
   "fiber": 0,
+  "satFat": 0.742,
+  "sugar": 18.6,
+  "omega3Fish": 0,
+  "omega3Plant": 0.01,
   "servings": [
    {
     "label": "cup (8 fl oz)",
@@ -1835,6 +2263,10 @@
   "carb": 4.8,
   "fat": 2.3,
   "fiber": 0,
+  "satFat": 1.24,
+  "sugar": 4.0,
+  "omega3Fish": 0.001,
+  "omega3Plant": 0.007,
   "servings": [
    {
     "label": "cup (not packed)",
@@ -1854,6 +2286,10 @@
   "carb": 2.7,
   "fat": 1,
   "fiber": 0,
+  "satFat": 0.645,
+  "sugar": 2.72,
+  "omega3Fish": 0,
+  "omega3Plant": 0.009,
   "servings": [
    {
     "label": "4 oz",
@@ -1873,6 +2309,10 @@
   "carb": 6.7,
   "fat": 0.3,
   "fiber": 0,
+  "satFat": 0.169,
+  "sugar": 1.85,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup (not packed)",
@@ -1892,6 +2332,10 @@
   "carb": 5.1,
   "fat": 7.9,
   "fiber": 0,
+  "satFat": 4.93,
+  "sugar": 0.31,
+  "omega3Fish": 0,
+  "omega3Plant": 0.07,
   "servings": [
    {
     "label": "cup",
@@ -1915,6 +2359,10 @@
   "carb": 2.1,
   "fat": 33.8,
   "fiber": 0,
+  "satFat": 19.4,
+  "sugar": 0.27,
+  "omega3Fish": 0.011,
+  "omega3Plant": 0.117,
   "servings": [
    {
     "label": "slice (1 oz)",
@@ -1938,6 +2386,10 @@
   "carb": 2.8,
   "fat": 15.9,
   "fiber": 0,
+  "satFat": 10.1,
+  "sugar": 1.13,
+  "omega3Fish": 0,
+  "omega3Plant": 0.137,
   "servings": [
    {
     "label": "1 oz",
@@ -1953,6 +2405,10 @@
   "carb": 2.4,
   "fat": 22.1,
   "fiber": 0,
+  "satFat": 13.9,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.372,
   "servings": [
    {
     "label": "1 oz",
@@ -1976,6 +2432,10 @@
   "carb": 13.9,
   "fat": 27.8,
   "fiber": 0,
+  "satFat": 15.4,
+  "sugar": 0.07,
+  "omega3Fish": 0,
+  "omega3Plant": 0.102,
   "servings": [
    {
     "label": "1 oz",
@@ -1999,6 +2459,10 @@
   "carb": 1.4,
   "fat": 31,
   "fiber": 0,
+  "satFat": 18.2,
+  "sugar": 0.0,
+  "omega3Fish": 0.009,
+  "omega3Plant": 0.125,
   "servings": [
    {
     "label": "cup, melted",
@@ -2022,6 +2486,10 @@
   "carb": 3.9,
   "fat": 21.5,
   "fiber": 0,
+  "satFat": 13.3,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.265,
   "servings": [
    {
     "label": "cup, crumbled",
@@ -2041,6 +2509,10 @@
   "carb": 0,
   "fat": 21.1,
   "fiber": 0,
+  "satFat": 14.6,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "1 oz",
@@ -2056,6 +2528,10 @@
   "carb": 5.5,
   "fat": 34.4,
   "fiber": 0,
+  "satFat": 20.2,
+  "sugar": 3.76,
+  "omega3Fish": 0.01,
+  "omega3Plant": 0.125,
   "servings": [
    {
     "label": "cup",
@@ -2079,6 +2555,10 @@
   "carb": 2.3,
   "fat": 28.7,
   "fiber": 0,
+  "satFat": 18.7,
+  "sugar": 0.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.264,
   "servings": [
    {
     "label": "1 oz",
@@ -2098,6 +2578,10 @@
   "carb": 2.1,
   "fat": 26.6,
   "fiber": 0,
+  "satFat": 17.1,
+  "sugar": 0.56,
+  "omega3Fish": 0,
+  "omega3Plant": 0.275,
   "servings": [
    {
     "label": "cup, diced",
@@ -2121,6 +2605,10 @@
   "carb": 3.7,
   "fat": 31.8,
   "fiber": 0,
+  "satFat": 18.1,
+  "sugar": 2.26,
+  "omega3Fish": 0.018,
+  "omega3Plant": 0.137,
   "servings": [
    {
     "label": "slice (1 oz)",
@@ -2144,6 +2632,10 @@
   "carb": 0.5,
   "fat": 27.7,
   "fiber": 0,
+  "satFat": 17.4,
+  "sugar": 0.45,
+  "omega3Fish": 0,
+  "omega3Plant": 0.313,
   "servings": [
    {
     "label": "cup, melted",
@@ -2167,6 +2659,10 @@
   "carb": 5.6,
   "fat": 19.8,
   "fiber": 0,
+  "satFat": 11.3,
+  "sugar": 1.9,
+  "omega3Fish": 0.005,
+  "omega3Plant": 0.071,
   "servings": [
    {
     "label": "1 oz",
@@ -2190,6 +2686,10 @@
   "carb": 0.1,
   "fat": 81.1,
   "fiber": 0,
+  "satFat": 51.4,
+  "sugar": 0.06,
+  "omega3Fish": 0,
+  "omega3Plant": 0.315,
   "servings": [
    {
     "label": "cup",
@@ -2209,6 +2709,10 @@
   "carb": 0.6,
   "fat": 80.7,
   "fiber": 0,
+  "satFat": 26.9,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 1.13,
   "servings": [
    {
     "label": "tablespoon",
@@ -2224,6 +2728,10 @@
   "carb": 0,
   "fat": 99.5,
   "fiber": 0,
+  "satFat": 61.9,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 1.45,
   "servings": [
    {
     "label": "cup",
@@ -2243,6 +2751,10 @@
   "carb": 12.5,
   "fat": 22.2,
   "fiber": 0,
+  "satFat": 13.8,
+  "sugar": 8.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.323,
   "servings": [
    {
     "label": "tbsp",
@@ -2262,6 +2774,10 @@
   "carb": 23.6,
   "fat": 11,
   "fiber": 0.7,
+  "satFat": 6.79,
+  "sugar": 21.2,
+  "omega3Fish": 0.003,
+  "omega3Plant": 0.175,
   "servings": [
    {
     "label": "serving 1/2 cup",
@@ -2277,6 +2793,10 @@
   "carb": 28.2,
   "fat": 11,
   "fiber": 1.2,
+  "satFat": 6.8,
+  "sugar": 25.4,
+  "omega3Fish": 0,
+  "omega3Plant": 0.15,
   "servings": [
    {
     "label": "cup (4 fl oz)",
@@ -2292,6 +2812,10 @@
   "carb": 4.8,
   "fat": 1,
   "fiber": 0,
+  "satFat": 0.658,
+  "sugar": 4.61,
+  "omega3Fish": 0,
+  "omega3Plant": 0.006,
   "servings": [
    {
     "label": "cup",
@@ -2307,6 +2831,10 @@
   "carb": 1.3,
   "fat": 1,
   "fiber": 0.2,
+  "satFat": 0.08,
+  "sugar": 0.81,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -2322,6 +2850,10 @@
   "carb": 1.7,
   "fat": 1.7,
   "fiber": 0.4,
+  "satFat": 0.206,
+  "sugar": 0.41,
+  "omega3Fish": 0,
+  "omega3Plant": null,
   "servings": [
    {
     "label": "cup",
@@ -2337,6 +2869,10 @@
   "carb": 2.9,
   "fat": 2.1,
   "fiber": 0,
+  "satFat": 2.08,
+  "sugar": 2.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -2352,6 +2888,10 @@
   "carb": 2.8,
   "fat": 21.3,
   "fiber": null,
+  "satFat": 18.9,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": null,
   "servings": [
    {
     "label": "cup",
@@ -2371,6 +2911,10 @@
   "carb": 28.2,
   "fat": 0.3,
   "fiber": 0.4,
+  "satFat": 0.077,
+  "sugar": 0.05,
+  "omega3Fish": 0,
+  "omega3Plant": 0.013,
   "servings": [
    {
     "label": "cup",
@@ -2386,6 +2930,10 @@
   "carb": 25.6,
   "fat": 1,
   "fiber": 1.6,
+  "satFat": 0.26,
+  "sugar": 0.24,
+  "omega3Fish": 0,
+  "omega3Plant": 0.011,
   "servings": [
    {
     "label": "cup",
@@ -2401,6 +2949,10 @@
   "carb": 26,
   "fat": 0.4,
   "fiber": 0.9,
+  "satFat": 0.074,
+  "sugar": 0.11,
+  "omega3Fish": 0,
+  "omega3Plant": 0.017,
   "servings": [
    {
     "label": "cup",
@@ -2416,6 +2968,10 @@
   "carb": 21.3,
   "fat": 0.3,
   "fiber": 1.8,
+  "satFat": 0.049,
+  "sugar": 0.73,
+  "omega3Fish": 0,
+  "omega3Plant": 0.095,
   "servings": [
    {
     "label": "cup",
@@ -2431,6 +2987,10 @@
   "carb": 21.3,
   "fat": 1.9,
   "fiber": 2.8,
+  "satFat": 0.231,
+  "sugar": 0.87,
+  "omega3Fish": 0.015,
+  "omega3Plant": 0.085,
   "servings": [
    {
     "label": "cup",
@@ -2446,6 +3006,10 @@
   "carb": 64.2,
   "fat": 6.1,
   "fiber": 7,
+  "satFat": 0.706,
+  "sugar": null,
+  "omega3Fish": 0.047,
+  "omega3Plant": 0.26,
   "servings": [
    {
     "label": "cup",
@@ -2461,6 +3025,10 @@
   "carb": 67.7,
   "fat": 6.5,
   "fiber": 10.1,
+  "satFat": 1.11,
+  "sugar": 0.99,
+  "omega3Fish": 0,
+  "omega3Plant": 0.1,
   "servings": [
    {
     "label": "cup",
@@ -2480,6 +3048,10 @@
   "carb": 12,
   "fat": 1.5,
   "fiber": 1.7,
+  "satFat": 0.31,
+  "sugar": 0.27,
+  "omega3Fish": 0,
+  "omega3Plant": 0.018,
   "servings": [
    {
     "label": "tbsp",
@@ -2503,6 +3075,10 @@
   "carb": 69.5,
   "fat": 6.9,
   "fiber": 10,
+  "satFat": 1.35,
+  "sugar": 1.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.07,
   "servings": []
  },
  {
@@ -2513,6 +3089,10 @@
   "carb": 30.6,
   "fat": 0.9,
   "fiber": 1.8,
+  "satFat": 0.176,
+  "sugar": 0.56,
+  "omega3Fish": 0,
+  "omega3Plant": 0.024,
   "servings": [
    {
     "label": "cup rotini",
@@ -2536,6 +3116,10 @@
   "carb": 30.1,
   "fat": 1.7,
   "fiber": 3.9,
+  "satFat": 0.243,
+  "sugar": 0.75,
+  "omega3Fish": 0,
+  "omega3Plant": 0.036,
   "servings": [
    {
     "label": "cup farfalle",
@@ -2559,6 +3143,10 @@
   "carb": 74.7,
   "fat": 1.5,
   "fiber": 3.2,
+  "satFat": 0.277,
+  "sugar": 2.67,
+  "omega3Fish": 0,
+  "omega3Plant": 0.024,
   "servings": [
    {
     "label": "cup shells",
@@ -2582,6 +3170,10 @@
   "carb": 23.2,
   "fat": 0.2,
   "fiber": 1.4,
+  "satFat": 0.029,
+  "sugar": 0.1,
+  "omega3Fish": 0,
+  "omega3Plant": 0.003,
   "servings": [
    {
     "label": "cup, cooked",
@@ -2597,6 +3189,10 @@
   "carb": 28.2,
   "fat": 0.4,
   "fiber": 3.8,
+  "satFat": 0.093,
+  "sugar": 0.28,
+  "omega3Fish": 0,
+  "omega3Plant": 0.021,
   "servings": [
    {
     "label": "cup",
@@ -2612,6 +3208,10 @@
   "carb": 19.9,
   "fat": 0.6,
   "fiber": 2.7,
+  "satFat": 0.134,
+  "sugar": 0.9,
+  "omega3Fish": 0,
+  "omega3Plant": 0.014,
   "servings": [
    {
     "label": "cup",
@@ -2627,6 +3227,10 @@
   "carb": 18.6,
   "fat": 0.2,
   "fiber": 4.5,
+  "satFat": 0.042,
+  "sugar": 0.1,
+  "omega3Fish": 0,
+  "omega3Plant": 0.004,
   "servings": [
    {
     "label": "cup",
@@ -2646,6 +3250,10 @@
   "carb": 26.4,
   "fat": 0.9,
   "fiber": 3.9,
+  "satFat": null,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": null,
   "servings": [
    {
     "label": "cup",
@@ -2661,6 +3269,10 @@
   "carb": 23.7,
   "fat": 1,
   "fiber": 1.3,
+  "satFat": 0.172,
+  "sugar": 0.13,
+  "omega3Fish": 0,
+  "omega3Plant": 0.028,
   "servings": [
    {
     "label": "cup",
@@ -2676,6 +3288,10 @@
   "carb": 79.4,
   "fat": 1.8,
   "fiber": 3.9,
+  "satFat": 0.22,
+  "sugar": 1.61,
+  "omega3Fish": 0,
+  "omega3Plant": 0.02,
   "servings": [
    {
     "label": "cup",
@@ -2691,6 +3307,10 @@
   "carb": 13.9,
   "fat": 0.4,
   "fiber": 0.7,
+  "satFat": 0.06,
+  "sugar": 0.09,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -2706,6 +3326,10 @@
   "carb": 76.3,
   "fat": 1,
   "fiber": 2.7,
+  "satFat": 0.155,
+  "sugar": 0.27,
+  "omega3Fish": 0,
+  "omega3Plant": 0.022,
   "servings": [
    {
     "label": "cup",
@@ -2721,6 +3345,10 @@
   "carb": 74.5,
   "fat": 2,
   "fiber": 13.1,
+  "satFat": 0.43,
+  "sugar": 1.02,
+  "omega3Fish": 0,
+  "omega3Plant": null,
   "servings": []
  },
  {
@@ -2731,6 +3359,10 @@
   "carb": 51.8,
   "fat": 9.7,
   "fiber": 13.2,
+  "satFat": 1.66,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 0.723,
   "servings": [
    {
     "label": "cup",
@@ -2746,6 +3378,10 @@
   "carb": 49.6,
   "fat": 3.6,
   "fiber": 2.3,
+  "satFat": 0.811,
+  "sugar": 4.31,
+  "omega3Fish": 0,
+  "omega3Plant": 0.035,
   "servings": [
    {
     "label": "slice, thin",
@@ -2769,6 +3405,10 @@
   "carb": 42.7,
   "fat": 3.5,
   "fiber": 6,
+  "satFat": 0.722,
+  "sugar": 4.34,
+  "omega3Fish": 0,
+  "omega3Plant": 0.137,
   "servings": [
    {
     "label": "1 oz",
@@ -2788,6 +3428,10 @@
   "carb": 43.3,
   "fat": 4.2,
   "fiber": 7.4,
+  "satFat": 0.872,
+  "sugar": 6.39,
+  "omega3Fish": 0,
+  "omega3Plant": 0.205,
   "servings": [
    {
     "label": "slice large",
@@ -2811,6 +3455,10 @@
   "carb": 48.3,
   "fat": 3.3,
   "fiber": 5.8,
+  "satFat": 0.626,
+  "sugar": 3.85,
+  "omega3Fish": 0,
+  "omega3Plant": 0.06,
   "servings": [
    {
     "label": "slice, snack-size",
@@ -2834,6 +3482,10 @@
   "carb": 51.9,
   "fat": 2.4,
   "fiber": 2.2,
+  "satFat": 0.529,
+  "sugar": 4.62,
+  "omega3Fish": 0,
+  "omega3Plant": 0.063,
   "servings": [
    {
     "label": "1 oz",
@@ -2853,6 +3505,10 @@
   "carb": 52.4,
   "fat": 1.3,
   "fiber": 1.6,
+  "satFat": 0.36,
+  "sugar": 8.43,
+  "omega3Fish": 0,
+  "omega3Plant": 0.024,
   "servings": [
    {
     "label": "medium bagel (3-1/2\" to 4\" dia)",
@@ -2876,6 +3532,10 @@
   "carb": 44.2,
   "fat": 1.7,
   "fiber": 3.5,
+  "satFat": 0.733,
+  "sugar": 3.53,
+  "omega3Fish": 0,
+  "omega3Plant": 0.048,
   "servings": [
    {
     "label": "1 oz",
@@ -2891,6 +3551,10 @@
   "carb": 49.3,
   "fat": 7.6,
   "fiber": 2.4,
+  "satFat": 1.22,
+  "sugar": 2.66,
+  "omega3Fish": 0,
+  "omega3Plant": 0.387,
   "servings": [
    {
     "label": "package",
@@ -2906,6 +3570,10 @@
   "carb": 44.6,
   "fat": 2.9,
   "fiber": 6.3,
+  "satFat": 0.453,
+  "sugar": 0.88,
+  "omega3Fish": 0,
+  "omega3Plant": 0.034,
   "servings": [
    {
     "label": "1 oz",
@@ -2921,6 +3589,10 @@
   "carb": 55.7,
   "fat": 1.2,
   "fiber": 2.2,
+  "satFat": 0.166,
+  "sugar": 1.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.024,
   "servings": []
  },
  {
@@ -2931,6 +3603,10 @@
   "carb": 50.4,
   "fat": 5.7,
   "fiber": 2.2,
+  "satFat": 1.39,
+  "sugar": 3.55,
+  "omega3Fish": 0,
+  "omega3Plant": 0.276,
   "servings": [
    {
     "label": "piece",
@@ -2946,6 +3622,10 @@
   "carb": 50.1,
   "fat": 3.9,
   "fiber": 1.8,
+  "satFat": 0.842,
+  "sugar": 7.28,
+  "omega3Fish": 0,
+  "omega3Plant": 0.176,
   "servings": [
    {
     "label": "1 oz",
@@ -2961,6 +3641,10 @@
   "carb": 47.3,
   "fat": 3.6,
   "fiber": 4.2,
+  "satFat": 0.746,
+  "sugar": 6.9,
+  "omega3Fish": 0,
+  "omega3Plant": 0.179,
   "servings": []
  },
  {
@@ -2971,6 +3655,10 @@
   "carb": 45.8,
   "fat": 21,
   "fiber": 2.6,
+  "satFat": 11.7,
+  "sugar": 11.3,
+  "omega3Fish": 0.005,
+  "omega3Plant": 0.289,
   "servings": [
    {
     "label": "1 oz",
@@ -2986,6 +3674,10 @@
   "carb": 51.6,
   "fat": 9.1,
   "fiber": 2.3,
+  "satFat": 3.65,
+  "sugar": 8.14,
+  "omega3Fish": 0,
+  "omega3Plant": 0.04,
   "servings": [
    {
     "label": "1 oz",
@@ -3001,6 +3693,10 @@
   "carb": 28.3,
   "fat": 9.7,
   "fiber": null,
+  "satFat": 2.12,
+  "sugar": null,
+  "omega3Fish": 0.005,
+  "omega3Plant": 0.51,
   "servings": [
    {
     "label": "1 oz",
@@ -3016,6 +3712,10 @@
   "carb": 43,
   "fat": 9.7,
   "fiber": 2.2,
+  "satFat": 1.53,
+  "sugar": 4.91,
+  "omega3Fish": 0.007,
+  "omega3Plant": 0.354,
   "servings": [
    {
     "label": "1 oz",
@@ -3031,6 +3731,10 @@
   "carb": 25,
   "fat": 10.8,
   "fiber": null,
+  "satFat": 2.72,
+  "sugar": null,
+  "omega3Fish": 0.011,
+  "omega3Plant": 0.115,
   "servings": [
    {
     "label": "1 oz",
@@ -3050,6 +3754,10 @@
   "carb": 74,
   "fat": 8.6,
   "fiber": 2.8,
+  "satFat": 1.65,
+  "sugar": 1.29,
+  "omega3Fish": 0,
+  "omega3Plant": 0.535,
   "servings": [
    {
     "label": "cup oyster crackers",
@@ -3069,6 +3777,10 @@
   "carb": 69.6,
   "fat": 14.1,
   "fiber": 10.3,
+  "satFat": 2.06,
+  "sugar": 1.19,
+  "omega3Fish": 0,
+  "omega3Plant": 0.831,
   "servings": [
    {
     "label": "serving",
@@ -3088,6 +3800,10 @@
   "carb": 81.5,
   "fat": 2.8,
   "fiber": 4.2,
+  "satFat": 0.57,
+  "sugar": 0.88,
+  "omega3Fish": 0,
+  "omega3Plant": 0.01,
   "servings": []
  },
  {
@@ -3098,6 +3814,10 @@
   "carb": 72,
   "fat": 5.3,
   "fiber": 4.5,
+  "satFat": 1.2,
+  "sugar": 6.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.186,
   "servings": [
    {
     "label": "cup",
@@ -3117,6 +3837,10 @@
   "carb": 88,
   "fat": 0.9,
   "fiber": 2.7,
+  "satFat": 0.227,
+  "sugar": 7.84,
+  "omega3Fish": 0,
+  "omega3Plant": 0.017,
   "servings": [
    {
     "label": "cup (1 NLEA serving)",
@@ -3132,6 +3856,10 @@
   "carb": 80.5,
   "fat": 2.1,
   "fiber": 18.3,
+  "satFat": 0.4,
+  "sugar": 18.6,
+  "omega3Fish": 0,
+  "omega3Plant": 0.087,
   "servings": [
    {
     "label": "cup (1 NLEA serving)",
@@ -3147,6 +3875,10 @@
   "carb": 53.9,
   "fat": 24.3,
   "fiber": 8.9,
+  "satFat": 3.96,
+  "sugar": 19.8,
+  "omega3Fish": 0.002,
+  "omega3Plant": 0.611,
   "servings": [
    {
     "label": "1 oz",
@@ -3166,6 +3898,10 @@
   "carb": 73.2,
   "fat": 6.6,
   "fiber": 10.1,
+  "satFat": 1.6,
+  "sugar": 4.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.068,
   "servings": [
    {
     "label": "cup (1 NLEA serving)",
@@ -3181,6 +3917,10 @@
   "carb": 81.4,
   "fat": 2.1,
   "fiber": 12.4,
+  "satFat": 0.4,
+  "sugar": 0.9,
+  "omega3Fish": 0,
+  "omega3Plant": 0.063,
   "servings": [
    {
     "label": "cup (1 NLEA serving)",
@@ -3196,6 +3936,10 @@
   "carb": 89.8,
   "fat": 0.5,
   "fiber": 1.7,
+  "satFat": 0.13,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": null,
   "servings": [
    {
     "label": "cup",
@@ -3211,6 +3955,10 @@
   "carb": 23.7,
   "fat": 0.5,
   "fiber": 8.7,
+  "satFat": 0.139,
+  "sugar": 0.32,
+  "omega3Fish": 0,
+  "omega3Plant": 0.105,
   "servings": [
    {
     "label": "cup",
@@ -3226,6 +3974,10 @@
   "carb": 16.6,
   "fat": 0.3,
   "fiber": 6.9,
+  "satFat": 0.075,
+  "sugar": 0.23,
+  "omega3Fish": 0,
+  "omega3Plant": 0.057,
   "servings": [
    {
     "label": "cup",
@@ -3241,6 +3993,10 @@
   "carb": 22.8,
   "fat": 0.5,
   "fiber": 7.4,
+  "satFat": 0.072,
+  "sugar": 0.32,
+  "omega3Fish": 0,
+  "omega3Plant": 0.168,
   "servings": [
    {
     "label": "tbsp",
@@ -3260,6 +4016,10 @@
   "carb": 26.2,
   "fat": 0.7,
   "fiber": 9,
+  "satFat": 0.136,
+  "sugar": 0.34,
+  "omega3Fish": 0,
+  "omega3Plant": 0.137,
   "servings": [
    {
     "label": "tbsp",
@@ -3279,6 +4039,10 @@
   "carb": 26,
   "fat": 0.6,
   "fiber": 10.5,
+  "satFat": 0.098,
+  "sugar": 0.37,
+  "omega3Fish": 0,
+  "omega3Plant": 0.177,
   "servings": [
    {
     "label": "cup",
@@ -3294,6 +4058,10 @@
   "carb": 25.1,
   "fat": 0.4,
   "fiber": 6.3,
+  "satFat": 0.091,
+  "sugar": 0.34,
+  "omega3Fish": 0,
+  "omega3Plant": 0.069,
   "servings": [
    {
     "label": "cup",
@@ -3313,6 +4081,10 @@
   "carb": 27.4,
   "fat": 2.6,
   "fiber": 7.6,
+  "satFat": 0.269,
+  "sugar": 4.8,
+  "omega3Fish": 0,
+  "omega3Plant": 0.043,
   "servings": [
    {
     "label": "cup",
@@ -3328,6 +4100,10 @@
   "carb": 22.5,
   "fat": 2.8,
   "fiber": 6.4,
+  "satFat": 0.214,
+  "sugar": 4.01,
+  "omega3Fish": 0,
+  "omega3Plant": 0.036,
   "servings": []
  },
  {
@@ -3338,6 +4114,10 @@
   "carb": 20.1,
   "fat": 0.4,
   "fiber": 7.9,
+  "satFat": 0.053,
+  "sugar": 1.8,
+  "omega3Fish": 0,
+  "omega3Plant": 0.037,
   "servings": [
    {
     "label": "cup",
@@ -3357,6 +4137,10 @@
   "carb": 21.1,
   "fat": 0.4,
   "fiber": 8.3,
+  "satFat": 0.054,
+  "sugar": 2.9,
+  "omega3Fish": 0,
+  "omega3Plant": 0.028,
   "servings": [
    {
     "label": "tbsp",
@@ -3376,6 +4160,10 @@
   "carb": 11,
   "fat": 6.4,
   "fiber": 4.2,
+  "satFat": 0.74,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 0.354,
   "servings": [
    {
     "label": "cup",
@@ -3391,6 +4179,10 @@
   "carb": 13.5,
   "fat": 0.5,
   "fiber": 4.7,
+  "satFat": 0.093,
+  "sugar": 0.61,
+  "omega3Fish": 0,
+  "omega3Plant": 0.153,
   "servings": [
    {
     "label": "cup",
@@ -3406,6 +4198,10 @@
   "carb": 21.1,
   "fat": 0.4,
   "fiber": 4.1,
+  "satFat": 0.071,
+  "sugar": 7.96,
+  "omega3Fish": 0,
+  "omega3Plant": 0.051,
   "servings": [
    {
     "label": "cup",
@@ -3421,6 +4217,10 @@
   "carb": 15,
   "fat": 17.8,
   "fiber": 5.5,
+  "satFat": 2.56,
+  "sugar": 0.62,
+  "omega3Fish": 0,
+  "omega3Plant": 0.711,
   "servings": [
    {
     "label": "tbsp",
@@ -3440,6 +4240,10 @@
   "carb": 2.8,
   "fat": 8.7,
   "fiber": 2.3,
+  "satFat": 1.26,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 0.582,
   "servings": [
    {
     "label": "cup",
@@ -3455,6 +4259,10 @@
   "carb": 2.4,
   "fat": 2.7,
   "fiber": 0.1,
+  "satFat": 0.406,
+  "sugar": 1.27,
+  "omega3Fish": 0,
+  "omega3Plant": null,
   "servings": [
    {
     "label": "slice",
@@ -3470,6 +4278,10 @@
   "carb": 7.6,
   "fat": 10.8,
   "fiber": null,
+  "satFat": 2.54,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 0.248,
   "servings": [
    {
     "label": "cup",
@@ -3485,6 +4297,10 @@
   "carb": 8.4,
   "fat": 9,
   "fiber": 6,
+  "satFat": 1.3,
+  "sugar": 3.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.598,
   "servings": [
    {
     "label": "cup",
@@ -3504,6 +4320,10 @@
   "carb": 22.3,
   "fat": 51.4,
   "fiber": 5,
+  "satFat": 10.3,
+  "sugar": 10.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.027,
   "servings": [
    {
     "label": "cup",
@@ -3523,6 +4343,10 @@
   "carb": 21.6,
   "fat": 49.9,
   "fiber": 8,
+  "satFat": 7.61,
+  "sugar": 8.41,
+  "omega3Fish": 0,
+  "omega3Plant": 0.078,
   "servings": [
    {
     "label": "tbsp",
@@ -3542,6 +4366,10 @@
   "carb": 21.3,
   "fat": 49.7,
   "fiber": 8.4,
+  "satFat": 7.72,
+  "sugar": 4.9,
+  "omega3Fish": 0,
+  "omega3Plant": 0.025,
   "servings": [
    {
     "label": "1 oz",
@@ -3557,6 +4385,10 @@
   "carb": 0,
   "fat": 3.4,
   "fiber": 0,
+  "satFat": 0.422,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.195,
   "servings": [
    {
     "label": "1 oz",
@@ -3572,6 +4404,10 @@
   "carb": 21,
   "fat": 52.5,
   "fiber": 10.9,
+  "satFat": 4.09,
+  "sugar": 4.86,
+  "omega3Fish": 0,
+  "omega3Plant": 0.006,
   "servings": [
    {
     "label": "1 oz",
@@ -3591,6 +4427,10 @@
   "carb": 21.6,
   "fat": 49.9,
   "fiber": 12.5,
+  "satFat": 3.8,
+  "sugar": 4.35,
+  "omega3Fish": 0,
+  "omega3Plant": 0.003,
   "servings": [
    {
     "label": "1 oz",
@@ -3614,6 +4454,10 @@
   "carb": 18.8,
   "fat": 55.5,
   "fiber": 10.3,
+  "satFat": 6.55,
+  "sugar": 6.27,
+  "omega3Fish": 0,
+  "omega3Plant": 0.007,
   "servings": [
    {
     "label": "tbsp",
@@ -3633,6 +4477,10 @@
   "carb": 13.7,
   "fat": 65.2,
   "fiber": 6.7,
+  "satFat": 6.13,
+  "sugar": 2.61,
+  "omega3Fish": 0,
+  "omega3Plant": 9.08,
   "servings": [
    {
     "label": "cup, ground",
@@ -3656,6 +4504,10 @@
   "carb": 13.9,
   "fat": 72,
   "fiber": 9.6,
+  "satFat": 6.18,
+  "sugar": 3.97,
+  "omega3Fish": 0,
+  "omega3Plant": 0.986,
   "servings": [
    {
     "label": "1 oz",
@@ -3679,6 +4531,10 @@
   "carb": 32.7,
   "fat": 46.4,
   "fiber": 3,
+  "satFat": 9.16,
+  "sugar": 5.01,
+  "omega3Fish": 0,
+  "omega3Plant": 0.161,
   "servings": [
    {
     "label": "1 oz",
@@ -3698,6 +4554,10 @@
   "carb": 30.3,
   "fat": 53,
   "fiber": 3,
+  "satFat": 10.6,
+  "sugar": 9.09,
+  "omega3Fish": 0,
+  "omega3Plant": 0.159,
   "servings": [
    {
     "label": "1 oz",
@@ -3717,6 +4577,10 @@
   "carb": 27.6,
   "fat": 45.8,
   "fiber": 10.3,
+  "satFat": 5.64,
+  "sugar": 7.74,
+  "omega3Fish": 0,
+  "omega3Plant": 0.212,
   "servings": [
    {
     "label": "1 oz",
@@ -3736,6 +4600,10 @@
   "carb": 13.8,
   "fat": 75.8,
   "fiber": 8.6,
+  "satFat": 12.1,
+  "sugar": 4.57,
+  "omega3Fish": 0,
+  "omega3Plant": 0.206,
   "servings": [
    {
     "label": "cup, whole or halves",
@@ -3755,6 +4623,10 @@
   "carb": 16.7,
   "fat": 60.8,
   "fiber": 9.7,
+  "satFat": 4.46,
+  "sugar": 4.34,
+  "omega3Fish": 0,
+  "omega3Plant": 0.087,
   "servings": [
    {
     "label": "cup, chopped",
@@ -3778,6 +4650,10 @@
   "carb": 11.7,
   "fat": 67.1,
   "fiber": 7.5,
+  "satFat": 16.1,
+  "sugar": 2.33,
+  "omega3Fish": 0,
+  "omega3Plant": 0.018,
   "servings": [
    {
     "label": "1 oz",
@@ -3797,6 +4673,10 @@
   "carb": 13.1,
   "fat": 68.4,
   "fiber": 3.7,
+  "satFat": 4.9,
+  "sugar": 3.59,
+  "omega3Fish": 0,
+  "omega3Plant": 0.112,
   "servings": [
    {
     "label": "1 oz",
@@ -3816,6 +4696,10 @@
   "carb": 24.1,
   "fat": 49.8,
   "fiber": 11.1,
+  "satFat": 5.22,
+  "sugar": 2.73,
+  "omega3Fish": 0,
+  "omega3Plant": 0.069,
   "servings": [
    {
     "label": "1 oz",
@@ -3835,6 +4719,10 @@
   "carb": 53.8,
   "fat": 19.4,
   "fiber": 18.4,
+  "satFat": 3.67,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 0.077,
   "servings": [
    {
     "label": "cup",
@@ -3854,6 +4742,10 @@
   "carb": 42.1,
   "fat": 30.7,
   "fiber": 34.4,
+  "satFat": 3.33,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 17.8,
   "servings": [
    {
     "label": "1 oz",
@@ -3869,6 +4761,10 @@
   "carb": 28.9,
   "fat": 42.2,
   "fiber": 27.3,
+  "satFat": 3.66,
+  "sugar": 1.55,
+  "omega3Fish": 0,
+  "omega3Plant": 22.8,
   "servings": [
    {
     "label": "tsp, ground",
@@ -3892,6 +4788,10 @@
   "carb": 23.4,
   "fat": 49.7,
   "fiber": 11.8,
+  "satFat": 6.96,
+  "sugar": 0.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.376,
   "servings": [
    {
     "label": "cup",
@@ -3911,6 +4811,10 @@
   "carb": 8.7,
   "fat": 48.8,
   "fiber": 4,
+  "satFat": 4.6,
+  "sugar": 1.5,
+  "omega3Fish": 0,
+  "omega3Plant": 8.68,
   "servings": [
    {
     "label": "tbsp",
@@ -3926,6 +4830,10 @@
   "carb": 21.5,
   "fat": 53,
   "fiber": 4.7,
+  "satFat": 7.42,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 0.401,
   "servings": [
    {
     "label": "tbsp",
@@ -3941,6 +4849,10 @@
   "carb": 44.4,
   "fat": 47,
   "fiber": null,
+  "satFat": 41.7,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": null,
   "servings": [
    {
     "label": "1 oz",
@@ -3956,6 +4868,10 @@
   "carb": 0,
   "fat": 100,
   "fiber": 0,
+  "satFat": 13.8,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.761,
   "servings": [
    {
     "label": "tablespoon",
@@ -3979,6 +4895,10 @@
   "carb": 0,
   "fat": 100,
   "fiber": 0,
+  "satFat": 7.36,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 9.14,
   "servings": [
    {
     "label": "tsp",
@@ -4002,6 +4922,10 @@
   "carb": 0,
   "fat": 100,
   "fiber": 0,
+  "satFat": 11.6,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 0.957,
   "servings": [
    {
     "label": "tsp",
@@ -4025,6 +4949,10 @@
   "carb": 0,
   "fat": 99.1,
   "fiber": 0,
+  "satFat": 82.5,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.019,
   "servings": [
    {
     "label": "cup",
@@ -4048,6 +4976,10 @@
   "carb": 0,
   "fat": 100,
   "fiber": 0,
+  "satFat": 15.6,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 6.79,
   "servings": [
    {
     "label": "tbsp",
@@ -4071,6 +5003,10 @@
   "carb": 0,
   "fat": 100,
   "fiber": 0,
+  "satFat": 14.2,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.3,
   "servings": [
    {
     "label": "tablespoon",
@@ -4094,6 +5030,10 @@
   "carb": 2.7,
   "fat": 79.4,
   "fiber": 0,
+  "satFat": 11.8,
+  "sugar": null,
+  "omega3Fish": null,
+  "omega3Plant": 4.2,
   "servings": [
    {
     "label": "cup",
@@ -4113,6 +5053,10 @@
   "carb": 9.2,
   "fat": 22.2,
   "fiber": 0,
+  "satFat": 3.45,
+  "sugar": 3.56,
+  "omega3Fish": 0.002,
+  "omega3Plant": 1.52,
   "servings": [
    {
     "label": "tablespoon",
@@ -4128,6 +5072,10 @@
   "carb": 5.9,
   "fat": 44.5,
   "fiber": 0,
+  "satFat": 6.96,
+  "sugar": 4.69,
+  "omega3Fish": 0.004,
+  "omega3Plant": 3.28,
   "servings": [
    {
     "label": "serving",
@@ -4147,6 +5095,10 @@
   "carb": 12.1,
   "fat": 21.1,
   "fiber": 0,
+  "satFat": 2.95,
+  "sugar": 10.8,
+  "omega3Fish": 0,
+  "omega3Plant": 1.43,
   "servings": [
    {
     "label": "cup",
@@ -4166,6 +5118,10 @@
   "carb": 3.3,
   "fat": 57.8,
   "fiber": 0.5,
+  "satFat": 8.79,
+  "sugar": 2.81,
+  "omega3Fish": 0.024,
+  "omega3Plant": 3.85,
   "servings": [
    {
     "label": "tbsp",
@@ -4189,6 +5145,10 @@
   "carb": 18.8,
   "fat": 39.1,
   "fiber": 2.4,
+  "satFat": 6.09,
+  "sugar": 17.4,
+  "omega3Fish": 0.001,
+  "omega3Plant": 2.78,
   "servings": [
    {
     "label": "cup",
@@ -4208,6 +5168,10 @@
   "carb": 20.7,
   "fat": 78.7,
   "fiber": 0,
+  "satFat": 5.02,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 7.19,
   "servings": []
  },
  {
@@ -4218,6 +5182,10 @@
   "carb": 6.6,
   "fat": 0.4,
   "fiber": 2.6,
+  "satFat": 0.114,
+  "sugar": 1.7,
+  "omega3Fish": 0,
+  "omega3Plant": 0.063,
   "servings": [
    {
     "label": "cup, chopped or diced",
@@ -4237,6 +5205,10 @@
   "carb": 7.2,
   "fat": 0.4,
   "fiber": 3.3,
+  "satFat": 0.079,
+  "sugar": 1.39,
+  "omega3Fish": null,
+  "omega3Plant": 0.119,
   "servings": [
    {
     "label": "cup, chopped",
@@ -4252,6 +5224,10 @@
   "carb": 5,
   "fat": 0.3,
   "fiber": 2,
+  "satFat": 0.13,
+  "sugar": 1.91,
+  "omega3Fish": 0,
+  "omega3Plant": 0.015,
   "servings": [
    {
     "label": "cup chopped (1/2\" pieces)",
@@ -4267,6 +5243,10 @@
   "carb": 4.1,
   "fat": 0.5,
   "fiber": 2.3,
+  "satFat": 0.07,
+  "sugar": 1.86,
+  "omega3Fish": null,
+  "omega3Plant": 0.167,
   "servings": [
    {
     "label": "cup (1\" pieces)",
@@ -4282,6 +5262,10 @@
   "carb": 3.6,
   "fat": 0.4,
   "fiber": 2.2,
+  "satFat": 0.063,
+  "sugar": 0.42,
+  "omega3Fish": 0,
+  "omega3Plant": 0.138,
   "servings": [
    {
     "label": "cup",
@@ -4301,6 +5285,10 @@
   "carb": 3.8,
   "fat": 0.3,
   "fiber": 2.4,
+  "satFat": 0.043,
+  "sugar": 0.43,
+  "omega3Fish": null,
+  "omega3Plant": 0.092,
   "servings": [
    {
     "label": "cup",
@@ -4316,6 +5304,10 @@
   "carb": 4.4,
   "fat": 1.5,
   "fiber": 4.1,
+  "satFat": 0.178,
+  "sugar": 0.99,
+  "omega3Fish": 0,
+  "omega3Plant": 0.378,
   "servings": [
    {
     "label": "cup",
@@ -4331,6 +5323,10 @@
   "carb": 3.3,
   "fat": 0.3,
   "fiber": 2.1,
+  "satFat": 0.039,
+  "sugar": 1.19,
+  "omega3Fish": 0,
+  "omega3Plant": 0.113,
   "servings": [
    {
     "label": "cup shredded",
@@ -4346,6 +5342,10 @@
   "carb": 3,
   "fat": 0.1,
   "fiber": 1.2,
+  "satFat": 0.018,
+  "sugar": 1.97,
+  "omega3Fish": 0,
+  "omega3Plant": 0.052,
   "servings": [
    {
     "label": "cup, chopped (1/2\" pieces, loosely packed)",
@@ -4365,6 +5365,10 @@
   "carb": 3.7,
   "fat": 0.7,
   "fiber": 1.6,
+  "satFat": 0.086,
+  "sugar": 2.05,
+  "omega3Fish": 0,
+  "omega3Plant": 0.17,
   "servings": [
    {
     "label": "cup",
@@ -4380,6 +5384,10 @@
   "carb": 5.8,
   "fat": 0.1,
   "fiber": 2.5,
+  "satFat": 0.034,
+  "sugar": 3.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup, chopped",
@@ -4399,6 +5407,10 @@
   "carb": 7.1,
   "fat": 0.5,
   "fiber": 2.6,
+  "satFat": 0.102,
+  "sugar": 1.74,
+  "omega3Fish": null,
+  "omega3Plant": 0.173,
   "servings": [
    {
     "label": "cup",
@@ -4414,6 +5426,10 @@
   "carb": 4.1,
   "fat": 0.2,
   "fiber": 2,
+  "satFat": 0.048,
+  "sugar": 1.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.029,
   "servings": [
    {
     "label": "cup",
@@ -4429,6 +5445,10 @@
   "carb": 7.9,
   "fat": 0.3,
   "fiber": 3.2,
+  "satFat": 0.064,
+  "sugar": 3.63,
+  "omega3Fish": null,
+  "omega3Plant": 0.089,
   "servings": [
    {
     "label": "cup",
@@ -4444,6 +5464,10 @@
   "carb": 9.6,
   "fat": 0.2,
   "fiber": 2.8,
+  "satFat": 0.032,
+  "sugar": 4.74,
+  "omega3Fish": 0,
+  "omega3Plant": 0.002,
   "servings": [
    {
     "label": "cup grated",
@@ -4467,6 +5491,10 @@
   "carb": 8.2,
   "fat": 0.2,
   "fiber": 3,
+  "satFat": 0.037,
+  "sugar": 3.45,
+  "omega3Fish": 0,
+  "omega3Plant": 0.002,
   "servings": [
    {
     "label": "tbsp",
@@ -4486,6 +5514,10 @@
   "carb": 6,
   "fat": 0.3,
   "fiber": 2.1,
+  "satFat": 0.059,
+  "sugar": 4.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.056,
   "servings": [
    {
     "label": "large (2-1/4 per pound, approx 3-3/4\" long, 3\" dia.)",
@@ -4509,6 +5541,10 @@
   "carb": 4.6,
   "fat": 0.2,
   "fiber": 1.7,
+  "satFat": 0.058,
+  "sugar": 2.4,
+  "omega3Fish": 0,
+  "omega3Plant": 0.008,
   "servings": [
    {
     "label": "cup, chopped",
@@ -4532,6 +5568,10 @@
   "carb": 6.5,
   "fat": 0.4,
   "fiber": 2.8,
+  "satFat": 0.092,
+  "sugar": 4.12,
+  "omega3Fish": 0,
+  "omega3Plant": 0.05,
   "servings": [
    {
     "label": "cup, sliced",
@@ -4547,6 +5587,10 @@
   "carb": 2.2,
   "fat": 0.2,
   "fiber": 0.7,
+  "satFat": 0.078,
+  "sugar": 1.38,
+  "omega3Fish": 0,
+  "omega3Plant": 0.01,
   "servings": [
    {
     "label": "slice",
@@ -4570,6 +5614,10 @@
   "carb": 3,
   "fat": 0.2,
   "fiber": 1.6,
+  "satFat": 0.042,
+  "sugar": 1.34,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tbsp",
@@ -4589,6 +5637,10 @@
   "carb": 3.9,
   "fat": 0.2,
   "fiber": 1.2,
+  "satFat": 0.028,
+  "sugar": 2.63,
+  "omega3Fish": 0,
+  "omega3Plant": 0.003,
   "servings": [
    {
     "label": "medium whole (2-3/5\" dia)",
@@ -4612,6 +5664,10 @@
   "carb": 55.8,
   "fat": 3,
   "fiber": 12.3,
+  "satFat": 0.426,
+  "sugar": 37.6,
+  "omega3Fish": 0,
+  "omega3Plant": 0.011,
   "servings": [
    {
     "label": "piece",
@@ -4631,6 +5687,10 @@
   "carb": 3.5,
   "fat": 0.3,
   "fiber": 1.9,
+  "satFat": 0.034,
+  "sugar": 2.55,
+  "omega3Fish": 0,
+  "omega3Plant": 0.004,
   "servings": [
    {
     "label": "cup",
@@ -4654,6 +5714,10 @@
   "carb": 18.9,
   "fat": 0.5,
   "fiber": 4.1,
+  "satFat": 0.1,
+  "sugar": 12.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.007,
   "servings": [
    {
     "label": "tbsp",
@@ -4677,6 +5741,10 @@
   "carb": 5.3,
   "fat": 0.3,
   "fiber": 1.5,
+  "satFat": 0.041,
+  "sugar": 3.56,
+  "omega3Fish": 0,
+  "omega3Plant": 0.005,
   "servings": [
    {
     "label": "cup",
@@ -4692,6 +5760,10 @@
   "carb": 6.6,
   "fat": 0.2,
   "fiber": 1.9,
+  "satFat": 0.021,
+  "sugar": 4.01,
+  "omega3Fish": 0,
+  "omega3Plant": 0.004,
   "servings": [
    {
     "label": "tbsp",
@@ -4715,6 +5787,10 @@
   "carb": 9.3,
   "fat": 0.1,
   "fiber": 1.7,
+  "satFat": 0.042,
+  "sugar": 4.24,
+  "omega3Fish": 0,
+  "omega3Plant": 0.004,
   "servings": [
    {
     "label": "cup, chopped",
@@ -4738,6 +5814,10 @@
   "carb": 9.6,
   "fat": 0.2,
   "fiber": 1.4,
+  "satFat": 0.031,
+  "sugar": 4.73,
+  "omega3Fish": 0,
+  "omega3Plant": 0.004,
   "servings": [
    {
     "label": "tbsp chopped",
@@ -4761,6 +5841,10 @@
   "carb": 7.3,
   "fat": 0.2,
   "fiber": 2.6,
+  "satFat": 0.032,
+  "sugar": 2.33,
+  "omega3Fish": 0,
+  "omega3Plant": 0.004,
   "servings": [
    {
     "label": "small (3\" long)",
@@ -4784,6 +5868,10 @@
   "carb": 33.1,
   "fat": 0.5,
   "fiber": 2.1,
+  "satFat": 0.089,
+  "sugar": 1.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.02,
   "servings": [
    {
     "label": "tsp",
@@ -4807,6 +5895,10 @@
   "carb": 3.3,
   "fat": 0.3,
   "fiber": 1,
+  "satFat": 0.05,
+  "sugar": 1.98,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "small",
@@ -4830,6 +5922,10 @@
   "carb": 5.3,
   "fat": 0.5,
   "fiber": 2.2,
+  "satFat": 0.061,
+  "sugar": 2.34,
+  "omega3Fish": null,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "tbsp",
@@ -4849,6 +5945,10 @@
   "carb": 3.1,
   "fat": 0.3,
   "fiber": 1,
+  "satFat": 0.084,
+  "sugar": 2.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.061,
   "servings": [
    {
     "label": "large",
@@ -4872,6 +5972,10 @@
   "carb": 2.7,
   "fat": 0.4,
   "fiber": 1,
+  "satFat": 0.072,
+  "sugar": 1.71,
+  "omega3Fish": null,
+  "omega3Plant": 0.094,
   "servings": [
    {
     "label": "cup slices",
@@ -4891,6 +5995,10 @@
   "carb": 10.5,
   "fat": 0.1,
   "fiber": 3.2,
+  "satFat": 0.019,
+  "sugar": 1.97,
+  "omega3Fish": null,
+  "omega3Plant": 0.024,
   "servings": [
    {
     "label": "cup, cubes",
@@ -4906,6 +6014,10 @@
   "carb": 8.1,
   "fat": 0.2,
   "fiber": 2.5,
+  "satFat": 0.044,
+  "sugar": 3.2,
+  "omega3Fish": null,
+  "omega3Plant": 0.015,
   "servings": [
    {
     "label": "cup (1\" cubes)",
@@ -4921,6 +6033,10 @@
   "carb": 10,
   "fat": 0.2,
   "fiber": 2,
+  "satFat": 0.028,
+  "sugar": 7.96,
+  "omega3Fish": 0,
+  "omega3Plant": 0.005,
   "servings": [
    {
     "label": "cup slices",
@@ -4936,6 +6052,10 @@
   "carb": 21,
   "fat": 1.5,
   "fiber": 2.4,
+  "satFat": 0.197,
+  "sugar": 4.54,
+  "omega3Fish": 0,
+  "omega3Plant": 0.018,
   "servings": [
    {
     "label": "cup",
@@ -4951,6 +6071,10 @@
   "carb": 14.3,
   "fat": 1.2,
   "fiber": 2,
+  "satFat": 0.245,
+  "sugar": 4.44,
+  "omega3Fish": 0,
+  "omega3Plant": 0.018,
   "servings": [
    {
     "label": "cup",
@@ -4966,6 +6090,10 @@
   "carb": 15.6,
   "fat": 0.2,
   "fiber": 5.5,
+  "satFat": 0.039,
+  "sugar": 5.93,
+  "omega3Fish": null,
+  "omega3Plant": 0.019,
   "servings": [
    {
     "label": "cup",
@@ -4981,6 +6109,10 @@
   "carb": 21.4,
   "fat": 0.1,
   "fiber": 2.3,
+  "satFat": 0.032,
+  "sugar": 1.08,
+  "omega3Fish": 0,
+  "omega3Plant": 0.013,
   "servings": []
  },
  {
@@ -4991,6 +6123,10 @@
   "carb": 20.1,
   "fat": 0.1,
   "fiber": 2,
+  "satFat": 0.026,
+  "sugar": 0.91,
+  "omega3Fish": 0,
+  "omega3Plant": 0.01,
   "servings": [
    {
     "label": "cup",
@@ -5006,6 +6142,10 @@
   "carb": 17.6,
   "fat": 0.6,
   "fiber": 1.5,
+  "satFat": 0.302,
+  "sugar": 1.48,
+  "omega3Fish": 0,
+  "omega3Plant": 0.02,
   "servings": [
    {
     "label": "cup",
@@ -5021,6 +6161,10 @@
   "carb": 31.7,
   "fat": 6.8,
   "fiber": 2.8,
+  "satFat": 1.27,
+  "sugar": 0.31,
+  "omega3Fish": 0,
+  "omega3Plant": 0.024,
   "servings": []
  },
  {
@@ -5031,6 +6175,10 @@
   "carb": 20.7,
   "fat": 0.2,
   "fiber": 3.3,
+  "satFat": 0.052,
+  "sugar": 6.48,
+  "omega3Fish": 0,
+  "omega3Plant": 0.006,
   "servings": [
    {
     "label": "cup, mashed",
@@ -5050,6 +6198,10 @@
   "carb": 17.7,
   "fat": 0.1,
   "fiber": 2.5,
+  "satFat": 0.031,
+  "sugar": 5.74,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "medium",
@@ -5069,6 +6221,10 @@
   "carb": 8.6,
   "fat": 15.4,
   "fiber": 6.8,
+  "satFat": 2.13,
+  "sugar": 0.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.111,
   "servings": [
    {
     "label": "cup, pureed",
@@ -5084,6 +6240,10 @@
   "carb": 6,
   "fat": 10.9,
   "fiber": 1.6,
+  "satFat": 2.28,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tbsp",
@@ -5107,6 +6267,10 @@
   "carb": 3.8,
   "fat": 15.3,
   "fiber": 3.3,
+  "satFat": 2.03,
+  "sugar": 0.54,
+  "omega3Fish": 0,
+  "omega3Plant": 0.092,
   "servings": []
  },
  {
@@ -5117,6 +6281,10 @@
   "carb": 2.4,
   "fat": 0.3,
   "fiber": 1,
+  "satFat": 0.079,
+  "sugar": 1.07,
+  "omega3Fish": 0,
+  "omega3Plant": 0.07,
   "servings": [
    {
     "label": "cup (about 23 slices)",
@@ -5140,6 +6308,10 @@
   "carb": 4.3,
   "fat": 0.1,
   "fiber": 2.9,
+  "satFat": 0.034,
+  "sugar": 1.78,
+  "omega3Fish": 0,
+  "omega3Plant": 0.033,
   "servings": [
    {
     "label": "cup",
@@ -5159,6 +6331,10 @@
   "carb": 2.4,
   "fat": 0.5,
   "fiber": 1.6,
+  "satFat": 0.067,
+  "sugar": 1.06,
+  "omega3Fish": 0,
+  "omega3Plant": 0.137,
   "servings": [
    {
     "label": "cup",
@@ -5174,6 +6350,10 @@
   "carb": 5.1,
   "fat": 0.3,
   "fiber": 0.3,
+  "satFat": 0.061,
+  "sugar": 0.49,
+  "omega3Fish": 0.08,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "tbsp (1/8 cup)",
@@ -5189,6 +6369,10 @@
   "carb": 5.9,
   "fat": 0.2,
   "fiber": 1.8,
+  "satFat": 0.046,
+  "sugar": 4.13,
+  "omega3Fish": 0,
+  "omega3Plant": 0.016,
   "servings": [
    {
     "label": "cup",
@@ -5208,6 +6392,10 @@
   "carb": 11.4,
   "fat": 0.3,
   "fiber": 5.7,
+  "satFat": 0.079,
+  "sugar": 0.99,
+  "omega3Fish": null,
+  "omega3Plant": 0.038,
   "servings": [
    {
     "label": "cup hearts",
@@ -5223,6 +6411,10 @@
   "carb": 4.5,
   "fat": 0.2,
   "fiber": 2.5,
+  "satFat": 0.045,
+  "sugar": 2.4,
+  "omega3Fish": null,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "cup slices",
@@ -5238,6 +6430,10 @@
   "carb": 3.4,
   "fat": 0.1,
   "fiber": 1.6,
+  "satFat": 0.032,
+  "sugar": 1.86,
+  "omega3Fish": 0,
+  "omega3Plant": 0.031,
   "servings": [
    {
     "label": "medium (3/4\" to 1\" dia)",
@@ -5261,6 +6457,10 @@
   "carb": 5.1,
   "fat": 0.1,
   "fiber": 2,
+  "satFat": 0.008,
+  "sugar": 2.99,
+  "omega3Fish": 0,
+  "omega3Plant": 0.032,
   "servings": [
    {
     "label": "cup, cubes",
@@ -5280,6 +6480,10 @@
   "carb": 8.1,
   "fat": 0.3,
   "fiber": 2.9,
+  "satFat": 0.146,
+  "sugar": 3.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.008,
   "servings": [
    {
     "label": "cup",
@@ -5295,6 +6499,10 @@
   "carb": 5.5,
   "fat": 0.1,
   "fiber": 1.9,
+  "satFat": 0.0,
+  "sugar": 2.79,
+  "omega3Fish": 0,
+  "omega3Plant": 0.014,
   "servings": [
    {
     "label": "cup, shredded",
@@ -5310,6 +6518,10 @@
   "carb": 13.6,
   "fat": 0.2,
   "fiber": 2.4,
+  "satFat": null,
+  "sugar": 10.0,
+  "omega3Fish": null,
+  "omega3Plant": null,
   "servings": [
    {
     "label": "large",
@@ -5333,6 +6545,10 @@
   "carb": 11.3,
   "fat": 0.1,
   "fiber": 1.1,
+  "satFat": 0.008,
+  "sugar": 9.39,
+  "omega3Fish": null,
+  "omega3Plant": 0.003,
   "servings": [
    {
     "label": "cup",
@@ -5348,6 +6564,10 @@
   "carb": 22.8,
   "fat": 0.3,
   "fiber": 2.6,
+  "satFat": 0.112,
+  "sugar": 12.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.027,
   "servings": [
    {
     "label": "large (8\" to 8-7/8\" long)",
@@ -5371,6 +6591,10 @@
   "carb": 11.8,
   "fat": 0.1,
   "fiber": 2.4,
+  "satFat": 0.015,
+  "sugar": 9.35,
+  "omega3Fish": 0,
+  "omega3Plant": 0.007,
   "servings": [
    {
     "label": "small (2-3/8\" dia)",
@@ -5394,6 +6618,10 @@
   "carb": 13.3,
   "fat": 0.3,
   "fiber": 1.8,
+  "satFat": 0.039,
+  "sugar": 10.6,
+  "omega3Fish": 0,
+  "omega3Plant": 0.018,
   "servings": [
    {
     "label": "medium (2-1/2\" dia)",
@@ -5417,6 +6645,10 @@
   "carb": 7.5,
   "fat": 0.1,
   "fiber": 1.1,
+  "satFat": 0.014,
+  "sugar": null,
+  "omega3Fish": 0,
+  "omega3Plant": 0.005,
   "servings": [
    {
     "label": "cup sections, with juice",
@@ -5432,6 +6664,10 @@
   "carb": 9.3,
   "fat": 0.3,
   "fiber": 2.8,
+  "satFat": 0.039,
+  "sugar": 2.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.026,
   "servings": [
    {
     "label": "cup, sections",
@@ -5447,6 +6683,10 @@
   "carb": 10.5,
   "fat": 0.2,
   "fiber": 2.8,
+  "satFat": 0.022,
+  "sugar": 1.69,
+  "omega3Fish": 0,
+  "omega3Plant": 0.019,
   "servings": []
  },
  {
@@ -5457,6 +6697,10 @@
   "carb": 7.7,
   "fat": 0.3,
   "fiber": 2,
+  "satFat": 0.015,
+  "sugar": 4.89,
+  "omega3Fish": 0,
+  "omega3Plant": 0.065,
   "servings": [
    {
     "label": "cup, pureed",
@@ -5480,6 +6724,10 @@
   "carb": 14.5,
   "fat": 0.3,
   "fiber": 2.4,
+  "satFat": 0.028,
+  "sugar": 9.96,
+  "omega3Fish": 0,
+  "omega3Plant": 0.058,
   "servings": [
    {
     "label": "cup",
@@ -5495,6 +6743,10 @@
   "carb": 11.9,
   "fat": 0.7,
   "fiber": 6.5,
+  "satFat": 0.019,
+  "sugar": 4.42,
+  "omega3Fish": 0,
+  "omega3Plant": 0.126,
   "servings": [
    {
     "label": "cup",
@@ -5510,6 +6762,10 @@
   "carb": 9.6,
   "fat": 0.5,
   "fiber": 5.3,
+  "satFat": 0.014,
+  "sugar": 4.88,
+  "omega3Fish": 0,
+  "omega3Plant": 0.094,
   "servings": [
    {
     "label": "cup",
@@ -5525,6 +6781,10 @@
   "carb": 18.1,
   "fat": 0.2,
   "fiber": 0.9,
+  "satFat": 0.054,
+  "sugar": 15.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.011,
   "servings": [
    {
     "label": "cup",
@@ -5540,6 +6800,10 @@
   "carb": 7.6,
   "fat": 0.2,
   "fiber": 0.4,
+  "satFat": 0.016,
+  "sugar": 6.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup, diced",
@@ -5559,6 +6823,10 @@
   "carb": 8.2,
   "fat": 0.2,
   "fiber": 0.9,
+  "satFat": 0.051,
+  "sugar": 7.86,
+  "omega3Fish": 0,
+  "omega3Plant": 0.046,
   "servings": [
    {
     "label": "cup, cubes",
@@ -5582,6 +6850,10 @@
   "carb": 9.1,
   "fat": 0.1,
   "fiber": 0.8,
+  "satFat": 0.038,
+  "sugar": 8.12,
+  "omega3Fish": 0,
+  "omega3Plant": 0.033,
   "servings": [
    {
     "label": "cup, balls",
@@ -5601,6 +6873,10 @@
   "carb": 13.1,
   "fat": 0.1,
   "fiber": 1.4,
+  "satFat": 0.009,
+  "sugar": 9.85,
+  "omega3Fish": 0,
+  "omega3Plant": 0.017,
   "servings": [
    {
     "label": "slice, thin (3-1/2\" dia x 1/2\" thick)",
@@ -5624,6 +6900,10 @@
   "carb": 15,
   "fat": 0.4,
   "fiber": 1.6,
+  "satFat": 0.092,
+  "sugar": 13.7,
+  "omega3Fish": 0,
+  "omega3Plant": 0.051,
   "servings": [
    {
     "label": "cup pieces",
@@ -5639,6 +6919,10 @@
   "carb": 10.8,
   "fat": 0.3,
   "fiber": 1.7,
+  "satFat": 0.081,
+  "sugar": 7.82,
+  "omega3Fish": 0,
+  "omega3Plant": 0.047,
   "servings": [
    {
     "label": "cup, mashed",
@@ -5658,6 +6942,10 @@
   "carb": 9.5,
   "fat": 0.3,
   "fiber": 1.5,
+  "satFat": 0.019,
+  "sugar": 8.39,
+  "omega3Fish": 0,
+  "omega3Plant": 0.002,
   "servings": [
    {
     "label": "small (2-1/2\" dia)",
@@ -5681,6 +6969,10 @@
   "carb": 15.2,
   "fat": 0.1,
   "fiber": 3.1,
+  "satFat": 0.022,
+  "sugar": 9.75,
+  "omega3Fish": 0,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "medium",
@@ -5704,6 +6996,10 @@
   "carb": 11.4,
   "fat": 0.3,
   "fiber": 1.4,
+  "satFat": 0.017,
+  "sugar": 9.92,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup, sliced",
@@ -5719,6 +7015,10 @@
   "carb": 16,
   "fat": 0.2,
   "fiber": 2.1,
+  "satFat": 0.038,
+  "sugar": 12.8,
+  "omega3Fish": 0,
+  "omega3Plant": 0.026,
   "servings": [
    {
     "label": "cup, without pits",
@@ -5734,6 +7034,10 @@
   "carb": 14.7,
   "fat": 0.5,
   "fiber": 3,
+  "satFat": 0.029,
+  "sugar": 8.99,
+  "omega3Fish": 0,
+  "omega3Plant": 0.042,
   "servings": [
    {
     "label": "cup, sliced",
@@ -5749,6 +7053,10 @@
   "carb": 18.7,
   "fat": 1.2,
   "fiber": 4,
+  "satFat": 0.12,
+  "sugar": 13.7,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup arils (seed/juice sacs)",
@@ -5764,6 +7072,10 @@
   "carb": 82.8,
   "fat": 1.1,
   "fiber": 5.3,
+  "satFat": 0.088,
+  "sugar": 72.6,
+  "omega3Fish": 0,
+  "omega3Plant": 0.023,
   "servings": [
    {
     "label": "cup",
@@ -5779,6 +7091,10 @@
   "carb": 79.3,
   "fat": 0.3,
   "fiber": 4.5,
+  "satFat": 0.094,
+  "sugar": 65.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.014,
   "servings": [
    {
     "label": "1 oz",
@@ -5802,6 +7118,10 @@
   "carb": 75,
   "fat": 0.2,
   "fiber": 6.7,
+  "satFat": null,
+  "sugar": 66.5,
+  "omega3Fish": null,
+  "omega3Plant": null,
   "servings": []
  },
  {
@@ -5812,6 +7132,10 @@
   "carb": 63.9,
   "fat": 0.4,
   "fiber": 7.1,
+  "satFat": 0.088,
+  "sugar": 38.1,
+  "omega3Fish": 0,
+  "omega3Plant": 0.017,
   "servings": [
    {
     "label": "cup, pitted",
@@ -5827,6 +7151,10 @@
   "carb": 62.6,
   "fat": 0.5,
   "fiber": 7.3,
+  "satFat": 0.017,
+  "sugar": 53.4,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup, halves",
@@ -5842,6 +7170,10 @@
   "carb": 63.9,
   "fat": 0.9,
   "fiber": 9.8,
+  "satFat": 0.144,
+  "sugar": 47.9,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -5857,6 +7189,10 @@
   "carb": 58.4,
   "fat": 33.6,
   "fiber": 7.7,
+  "satFat": 29.0,
+  "sugar": 35.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.01,
   "servings": [
    {
     "label": "1 oz",
@@ -5876,6 +7212,10 @@
   "carb": 11.9,
   "fat": 0,
   "fiber": 1,
+  "satFat": 0.001,
+  "sugar": 10.9,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -5891,6 +7231,10 @@
   "carb": 11.6,
   "fat": 0,
   "fiber": 1.3,
+  "satFat": 0.004,
+  "sugar": 10.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup, halves or slices",
@@ -5910,6 +7254,10 @@
   "carb": 15.6,
   "fat": 0.1,
   "fiber": 1.3,
+  "satFat": 0.008,
+  "sugar": 14.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.017,
   "servings": [
    {
     "label": "cup, sliced",
@@ -5933,6 +7281,10 @@
   "carb": 12.2,
   "fat": 0.6,
   "fiber": 2.7,
+  "satFat": 0.053,
+  "sugar": 8.45,
+  "omega3Fish": 0,
+  "omega3Plant": 0.112,
   "servings": [
    {
     "label": "package (20 oz)",
@@ -5952,6 +7304,10 @@
   "carb": 10.4,
   "fat": 0.2,
   "fiber": 0.2,
+  "satFat": 0.024,
+  "sugar": 8.4,
+  "omega3Fish": 0,
+  "omega3Plant": 0.011,
   "servings": [
    {
     "label": "cup",
@@ -5967,6 +7323,10 @@
   "carb": 11.3,
   "fat": 0.1,
   "fiber": 0.2,
+  "satFat": 0.022,
+  "sugar": 9.62,
+  "omega3Fish": 0,
+  "omega3Plant": 0.007,
   "servings": [
    {
     "label": "cup",
@@ -5982,6 +7342,10 @@
   "carb": 13.5,
   "fat": 0.1,
   "fiber": 0,
+  "satFat": 0.009,
+  "sugar": 11.9,
+  "omega3Fish": 0,
+  "omega3Plant": 0.023,
   "servings": [
    {
     "label": "cup (8 fl oz)",
@@ -5997,6 +7361,10 @@
   "carb": 14.8,
   "fat": 0.1,
   "fiber": 0.2,
+  "satFat": 0.025,
+  "sugar": 14.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.005,
   "servings": [
    {
     "label": "cup",
@@ -6012,6 +7380,10 @@
   "carb": 3.6,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 3.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup 8 fl oz",
@@ -6027,6 +7399,10 @@
   "carb": 0,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.002,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup (8 fl oz)",
@@ -6042,6 +7418,10 @@
   "carb": 1.7,
   "fat": 0.2,
   "fiber": 0,
+  "satFat": 0.092,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": []
  },
  {
@@ -6052,6 +7432,10 @@
   "carb": 0.3,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.002,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.003,
   "servings": [
    {
     "label": "cup (8 fl oz)",
@@ -6067,6 +7451,10 @@
   "carb": 0,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6082,6 +7470,10 @@
   "carb": 10.4,
   "fat": 0.3,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 9.94,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": []
  },
  {
@@ -6092,6 +7484,10 @@
   "carb": 0.3,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "serving medium 21 fl oz",
@@ -6115,6 +7511,10 @@
   "carb": 6.4,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 5.24,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": []
  },
  {
@@ -6125,6 +7525,10 @@
   "carb": 0.4,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": []
  },
  {
@@ -6135,6 +7539,10 @@
   "carb": 3.6,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": []
  },
  {
@@ -6145,6 +7553,10 @@
   "carb": 1.6,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.09,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": []
  },
  {
@@ -6155,6 +7567,10 @@
   "carb": 2.6,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.62,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "serving (5 fl oz)",
@@ -6170,6 +7586,10 @@
   "carb": 2.6,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.96,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "serving (5 fl oz)",
@@ -6185,6 +7605,10 @@
   "carb": 0,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": []
  },
  {
@@ -6195,6 +7619,10 @@
   "carb": 0,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6210,6 +7638,10 @@
   "carb": 27.4,
   "fat": 0.1,
   "fiber": 0.3,
+  "satFat": 0.014,
+  "sugar": 21.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "tbsp",
@@ -6229,6 +7661,10 @@
   "carb": 5.8,
   "fat": 3.3,
   "fiber": 4,
+  "satFat": 0.214,
+  "sugar": 0.92,
+  "omega3Fish": 0,
+  "omega3Plant": 0.373,
   "servings": [
    {
     "label": "cup",
@@ -6248,6 +7684,10 @@
   "carb": 4.9,
   "fat": 0.6,
   "fiber": 0.8,
+  "satFat": 0.073,
+  "sugar": 0.4,
+  "omega3Fish": 0,
+  "omega3Plant": 0.029,
   "servings": [
    {
     "label": "tbsp",
@@ -6271,6 +7711,10 @@
   "carb": 19.2,
   "fat": 0.9,
   "fiber": 2.2,
+  "satFat": null,
+  "sugar": 15.1,
+  "omega3Fish": null,
+  "omega3Plant": null,
   "servings": [
    {
     "label": "tsp",
@@ -6286,6 +7730,10 @@
   "carb": 40.8,
   "fat": 0.6,
   "fiber": 0.9,
+  "satFat": 0.045,
+  "sugar": 33.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.021,
   "servings": [
    {
     "label": "tbsp",
@@ -6309,6 +7757,10 @@
   "carb": 7.4,
   "fat": 1.6,
   "fiber": 1.8,
+  "satFat": 0.218,
+  "sugar": 4.91,
+  "omega3Fish": 0,
+  "omega3Plant": 0.082,
   "servings": [
    {
     "label": "serving 1/2 cup",
@@ -6324,6 +7776,10 @@
   "carb": 6.8,
   "fat": 13.3,
   "fiber": 0.5,
+  "satFat": 6.01,
+  "sugar": 0.42,
+  "omega3Fish": 0,
+  "omega3Plant": 0.23,
   "servings": [
    {
     "label": "cup",
@@ -6339,6 +7795,10 @@
   "carb": 15.6,
   "fat": 0,
   "fiber": 0.1,
+  "satFat": 0.0,
+  "sugar": 14.1,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tbsp",
@@ -6358,6 +7818,10 @@
   "carb": 19.2,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 10.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6377,6 +7841,10 @@
   "carb": 3.6,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.003,
+  "sugar": 3.64,
+  "omega3Fish": 0.003,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tbsp",
@@ -6392,6 +7860,10 @@
   "carb": 10.1,
   "fat": 37.6,
   "fiber": 1.8,
+  "satFat": 7.07,
+  "sugar": 6.33,
+  "omega3Fish": 0.002,
+  "omega3Plant": 1.27,
   "servings": [
    {
     "label": "cup",
@@ -6407,6 +7879,10 @@
   "carb": 17,
   "fat": 0,
   "fiber": null,
+  "satFat": 0.0,
+  "sugar": 15.0,
+  "omega3Fish": null,
+  "omega3Plant": null,
   "servings": [
    {
     "label": "tbsp",
@@ -6430,6 +7906,10 @@
   "carb": 0.9,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.4,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tsp",
@@ -6453,6 +7933,10 @@
   "carb": 0,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6476,6 +7960,10 @@
   "carb": 64,
   "fat": 3.3,
   "fiber": 25.3,
+  "satFat": 1.39,
+  "sugar": 0.64,
+  "omega3Fish": 0,
+  "omega3Plant": 0.152,
   "servings": [
    {
     "label": "tbsp, ground",
@@ -6499,6 +7987,10 @@
   "carb": 80.6,
   "fat": 1.2,
   "fiber": 53.1,
+  "satFat": 0.345,
+  "sugar": 2.17,
+  "omega3Fish": 0,
+  "omega3Plant": 0.011,
   "servings": [
    {
     "label": "tsp",
@@ -6518,6 +8010,10 @@
   "carb": 72.7,
   "fat": 0.7,
   "fiber": 9,
+  "satFat": 0.249,
+  "sugar": 2.43,
+  "omega3Fish": 0,
+  "omega3Plant": 0.012,
   "servings": [
    {
     "label": "tbsp",
@@ -6537,6 +8033,10 @@
   "carb": 79.1,
   "fat": 1,
   "fiber": 15.2,
+  "satFat": 0.219,
+  "sugar": 6.63,
+  "omega3Fish": 0,
+  "omega3Plant": 0.015,
   "servings": [
    {
     "label": "tbsp",
@@ -6556,6 +8056,10 @@
   "carb": 54,
   "fat": 12.9,
   "fiber": 34.9,
+  "satFat": 2.14,
+  "sugar": 10.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.453,
   "servings": [
    {
     "label": "tbsp",
@@ -6575,6 +8079,10 @@
   "carb": 44.2,
   "fat": 22.3,
   "fiber": 10.5,
+  "satFat": 1.54,
+  "sugar": 2.25,
+  "omega3Fish": 0,
+  "omega3Plant": 0.176,
   "servings": [
    {
     "label": "tsp, whole",
@@ -6594,6 +8102,10 @@
   "carb": 49.7,
   "fat": 14.3,
   "fiber": 34.8,
+  "satFat": 2.46,
+  "sugar": 7.19,
+  "omega3Fish": 0,
+  "omega3Plant": 0.519,
   "servings": [
    {
     "label": "tbsp",
@@ -6613,6 +8125,10 @@
   "carb": 68.9,
   "fat": 4.3,
   "fiber": 42.5,
+  "satFat": 1.55,
+  "sugar": 4.09,
+  "omega3Fish": 0,
+  "omega3Plant": 0.621,
   "servings": [
    {
     "label": "tsp, leaves",
@@ -6632,6 +8148,10 @@
   "carb": 2.7,
   "fat": 0.6,
   "fiber": 1.6,
+  "satFat": 0.041,
+  "sugar": 0.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.316,
   "servings": [
    {
     "label": "tbsp, chopped",
@@ -6651,6 +8171,10 @@
   "carb": 17.8,
   "fat": 0.8,
   "fiber": 2,
+  "satFat": 0.203,
+  "sugar": 1.7,
+  "omega3Fish": 0,
+  "omega3Plant": 0.034,
   "servings": [
    {
     "label": "slices (1\" dia)",
@@ -6674,6 +8198,10 @@
   "carb": 3.7,
   "fat": 0.5,
   "fiber": 2.8,
+  "satFat": 0.014,
+  "sugar": 0.87,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6689,6 +8217,10 @@
   "carb": 6.3,
   "fat": 0.8,
   "fiber": 3.3,
+  "satFat": 0.132,
+  "sugar": 0.85,
+  "omega3Fish": 0,
+  "omega3Plant": 0.008,
   "servings": [
    {
     "label": "cup chopped",
@@ -6708,6 +8240,10 @@
   "carb": 24.1,
   "fat": 0,
   "fiber": 0.2,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tsp",
@@ -6727,6 +8263,10 @@
   "carb": 0,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tsp",
@@ -6746,6 +8286,10 @@
   "carb": 57.9,
   "fat": 13.7,
   "fiber": 37,
+  "satFat": 8.07,
+  "sugar": 1.75,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tbsp",
@@ -6765,6 +8309,10 @@
   "carb": 12.6,
   "fat": 0.1,
   "fiber": 0,
+  "satFat": 0.01,
+  "sugar": 12.6,
+  "omega3Fish": 0,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "tsp",
@@ -6788,6 +8336,10 @@
   "carb": 0,
   "fat": 0.1,
   "fiber": 0,
+  "satFat": 0.07,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "package (1 oz)",
@@ -6803,6 +8355,10 @@
   "carb": 91.3,
   "fat": 0.1,
   "fiber": 0.9,
+  "satFat": 0.009,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6818,6 +8374,10 @@
   "carb": 0.4,
   "fat": 0.2,
   "fiber": 0,
+  "satFat": 0.013,
+  "sugar": 0.43,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6833,6 +8393,10 @@
   "carb": 0,
   "fat": 0.2,
   "fiber": 0,
+  "satFat": 0.11,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6848,6 +8412,10 @@
   "carb": 3.5,
   "fat": 1.2,
   "fiber": 0,
+  "satFat": 0.321,
+  "sugar": 1.58,
+  "omega3Fish": 0,
+  "omega3Plant": 0.009,
   "servings": [
    {
     "label": "cup",
@@ -6863,6 +8431,10 @@
   "carb": 100,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 99.8,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6886,6 +8458,10 @@
   "carb": 98.1,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 97.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup packed",
@@ -6909,6 +8485,10 @@
   "carb": 99.8,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 97.8,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup sifted",
@@ -6932,6 +8512,10 @@
   "carb": 82.4,
   "fat": 0,
   "fiber": 0.2,
+  "satFat": 0.0,
+  "sugar": 82.1,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup",
@@ -6951,6 +8535,10 @@
   "carb": 67,
   "fat": 0.1,
   "fiber": 0,
+  "satFat": 0.007,
+  "sugar": 60.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tbsp",
@@ -6974,6 +8562,10 @@
   "carb": 76.4,
   "fat": 0.5,
   "fiber": 0.2,
+  "satFat": 0.0,
+  "sugar": 68.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tsp",
@@ -6993,6 +8585,10 @@
   "carb": 74.7,
   "fat": 0.1,
   "fiber": 0,
+  "satFat": 0.018,
+  "sugar": 74.7,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "serving 1 tbsp",
@@ -7012,6 +8608,10 @@
   "carb": 61.5,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 21.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tbsp",
@@ -7031,6 +8631,10 @@
   "carb": 100,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "package",
@@ -7046,6 +8650,10 @@
   "carb": 91.2,
   "fat": 0,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 80.3,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "serving 1 packet",
@@ -7061,6 +8669,10 @@
   "carb": 68.9,
   "fat": 0.1,
   "fiber": 1.1,
+  "satFat": 0.01,
+  "sugar": 48.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "tbsp",
@@ -7076,6 +8688,10 @@
   "carb": 70,
   "fat": 0,
   "fiber": 1,
+  "satFat": 0.005,
+  "sugar": 51.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "serving 1 tbsp",
@@ -7091,6 +8707,10 @@
   "carb": 62.4,
   "fat": 29.7,
   "fiber": 5.4,
+  "satFat": 28.4,
+  "sugar": 54.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "serving 2 TBSP",
@@ -7106,6 +8726,10 @@
   "carb": 63.9,
   "fat": 30,
   "fiber": 5.9,
+  "satFat": 17.8,
+  "sugar": 54.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.068,
   "servings": [
    {
     "label": "cup mini chips",
@@ -7129,6 +8753,10 @@
   "carb": 45.9,
   "fat": 42.6,
   "fiber": 10.9,
+  "satFat": 24.5,
+  "sugar": 24.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.034,
   "servings": [
    {
     "label": "1 oz",
@@ -7148,6 +8776,10 @@
   "carb": 59.4,
   "fat": 29.7,
   "fiber": 3.4,
+  "satFat": 18.5,
+  "sugar": 51.5,
+  "omega3Fish": 0,
+  "omega3Plant": 0.122,
   "servings": [
    {
     "label": "bar, miniature",
@@ -7171,6 +8803,10 @@
   "carb": 59.2,
   "fat": 32.1,
   "fiber": 0.2,
+  "satFat": 19.4,
+  "sugar": 59.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.103,
   "servings": [
    {
     "label": "bar (3 oz)",
@@ -7194,6 +8830,10 @@
   "carb": 81.3,
   "fat": 0.2,
   "fiber": 0.1,
+  "satFat": 0.056,
+  "sugar": 57.6,
+  "omega3Fish": 0,
+  "omega3Plant": 0.001,
   "servings": [
    {
     "label": "cup of miniature",
@@ -7209,6 +8849,10 @@
   "carb": 98.9,
   "fat": 0,
   "fiber": 0.1,
+  "satFat": 0.0,
+  "sugar": 59.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "cup gumdrops",
@@ -7224,6 +8868,10 @@
   "carb": 98,
   "fat": 0.2,
   "fiber": 0,
+  "satFat": 0.0,
+  "sugar": 62.9,
+  "omega3Fish": 0,
+  "omega3Plant": 0.0,
   "servings": [
    {
     "label": "piece, small",
@@ -7247,6 +8895,10 @@
   "carb": 53.8,
   "fat": 34,
   "fiber": 3.1,
+  "satFat": 3.4,
+  "sugar": 0.33,
+  "omega3Fish": 0.001,
+  "omega3Plant": 0.34,
   "servings": [
    {
     "label": "1 oz",
@@ -7266,6 +8918,10 @@
   "carb": 67.8,
   "fat": 20.7,
   "fiber": 5.4,
+  "satFat": 2.81,
+  "sugar": 0.78,
+  "omega3Fish": 0,
+  "omega3Plant": 0.23,
   "servings": [
    {
     "label": "1 oz",
@@ -7281,6 +8937,10 @@
   "carb": 77.8,
   "fat": 4.5,
   "fiber": 14.5,
+  "satFat": 0.637,
+  "sugar": 0.87,
+  "omega3Fish": 0,
+  "omega3Plant": 0.054,
   "servings": [
    {
     "label": "cup",
@@ -7300,6 +8960,10 @@
   "carb": 76,
   "fat": 6.1,
   "fiber": 13.6,
+  "satFat": 1.18,
+  "sugar": 0.65,
+  "omega3Fish": 0,
+  "omega3Plant": 0.055,
   "servings": [
    {
     "label": "1 oz",
@@ -7315,6 +8979,10 @@
   "carb": 80.4,
   "fat": 2.9,
   "fiber": 3.4,
+  "satFat": 0.391,
+  "sugar": 2.21,
+  "omega3Fish": 0,
+  "omega3Plant": 0.063,
   "servings": [
    {
     "label": "1 oz",
@@ -7330,6 +8998,10 @@
   "carb": 44.9,
   "fat": 29.4,
   "fiber": null,
+  "satFat": 5.55,
+  "sugar": null,
+  "omega3Fish": null,
+  "omega3Plant": 0.07,
   "servings": [
    {
     "label": "cup",
@@ -7349,6 +9021,10 @@
   "carb": 64.4,
   "fat": 19.8,
   "fiber": 5.3,
+  "satFat": 2.37,
+  "sugar": 28.6,
+  "omega3Fish": 0,
+  "omega3Plant": 0.06,
   "servings": [
    {
     "label": "bar",
@@ -7372,6 +9048,10 @@
   "carb": 65.8,
   "fat": 19.8,
   "fiber": 1.8,
+  "satFat": 9.75,
+  "sugar": 37.1,
+  "omega3Fish": 0,
+  "omega3Plant": 0.051,
   "servings": [
    {
     "label": "1 oz",
@@ -7387,6 +9067,10 @@
   "carb": 68.7,
   "fat": 18.1,
   "fiber": 2.8,
+  "satFat": 4.52,
+  "sugar": 24.7,
+  "omega3Fish": 0,
+  "omega3Plant": 0.129,
   "servings": [
    {
     "label": "1 oz",
@@ -7406,6 +9090,10 @@
   "carb": 63.9,
   "fat": 16.3,
   "fiber": 2.1,
+  "satFat": 4.24,
+  "sugar": 36.6,
+  "omega3Fish": 0.001,
+  "omega3Plant": 0.159,
   "servings": [
    {
     "label": "package, Little Debbie (twin wrapped)",
@@ -7425,6 +9113,10 @@
   "carb": 55.4,
   "fat": 17.8,
   "fiber": 1.5,
+  "satFat": 5.79,
+  "sugar": 39.2,
+  "omega3Fish": 0,
+  "omega3Plant": 0.474,
   "servings": [
    {
     "label": "1 oz",
@@ -7448,6 +9140,10 @@
   "carb": 25.5,
   "fat": 22.5,
   "fiber": 0.4,
+  "satFat": 9.92,
+  "sugar": 21.8,
+  "omega3Fish": 0.005,
+  "omega3Plant": 0.223,
   "servings": [
    {
     "label": "1 oz",
@@ -7471,6 +9167,10 @@
   "carb": 47.9,
   "fat": 22.7,
   "fiber": 2.1,
+  "satFat": 9.45,
+  "sugar": 22.8,
+  "omega3Fish": 0.008,
+  "omega3Plant": 0.196,
   "servings": [
    {
     "label": "1 oz",
@@ -7486,6 +9186,10 @@
   "carb": 53,
   "fat": 16.1,
   "fiber": 1.1,
+  "satFat": 2.84,
+  "sugar": 31.5,
+  "omega3Fish": 0.008,
+  "omega3Plant": 1.02,
   "servings": [
    {
     "label": "1 oz",
@@ -7509,6 +9213,10 @@
   "carb": 44.5,
   "fat": 11.5,
   "fiber": 1.6,
+  "satFat": 2.31,
+  "sugar": 22.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.117,
   "servings": [
    {
     "label": "1 oz",
@@ -7528,6 +9236,10 @@
   "carb": 29,
   "fat": 12.3,
   "fiber": 2.2,
+  "satFat": 4.27,
+  "sugar": 3.57,
+  "omega3Fish": 0,
+  "omega3Plant": 0.167,
   "servings": [
    {
     "label": "serving 9 servings per 24 oz package",
@@ -7551,6 +9263,10 @@
   "carb": 24.7,
   "fat": 13.1,
   "fiber": 2,
+  "satFat": 4.83,
+  "sugar": 3.39,
+  "omega3Fish": 0.005,
+  "omega3Plant": 0.134,
   "servings": []
  },
  {
@@ -7561,6 +9277,10 @@
   "carb": 23.1,
   "fat": 5,
   "fiber": 1.2,
+  "satFat": 1.64,
+  "sugar": 1.57,
+  "omega3Fish": 0.012,
+  "omega3Plant": 0.229,
   "servings": [
    {
     "label": "cup prepared",
@@ -7576,6 +9296,10 @@
   "carb": 3,
   "fat": 0.8,
   "fiber": 0.5,
+  "satFat": 0.191,
+  "sugar": 0.0,
+  "omega3Fish": 0,
+  "omega3Plant": 0.007,
   "servings": [
    {
     "label": "serving 1 cup",
@@ -7591,6 +9315,10 @@
   "carb": 11.7,
   "fat": 2.6,
   "fiber": 0.2,
+  "satFat": 1.25,
+  "sugar": null,
+  "omega3Fish": null,
+  "omega3Plant": 0.08,
   "servings": [
    {
     "label": "cup (8 fl oz)",
@@ -7606,6 +9334,10 @@
   "carb": 13.2,
   "fat": 3.8,
   "fiber": 3.3,
+  "satFat": 1.13,
+  "sugar": 1.65,
+  "omega3Fish": 0,
+  "omega3Plant": 0.105,
   "servings": [
    {
     "label": "cup",
@@ -7625,6 +9357,10 @@
   "carb": 29.1,
   "fat": 1.2,
   "fiber": 0,
+  "satFat": 0.581,
+  "sugar": 1.16,
+  "omega3Fish": 0,
+  "omega3Plant": 0.003,
   "servings": [
    {
     "label": "scoop",

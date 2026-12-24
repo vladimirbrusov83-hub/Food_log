@@ -37,7 +37,8 @@ export function FoodForm(
   const [basis, setBasis] = useState<"100g" | "serving">("100g");
   const [vals, setVals] = useState<Record<Nutrient, string>>(() => {
     const v = (n: number | null | undefined) => (n === null || n === undefined ? "" : g(n));
-    return { kcal: v(food?.kcal), protein: v(food?.protein), carb: v(food?.carb), fat: v(food?.fat), fiber: v(food?.fiber) };
+    return { kcal: v(food?.kcal), protein: v(food?.protein), carb: v(food?.carb), fat: v(food?.fat), fiber: v(food?.fiber),
+      satFat: v(food?.satFat), sugar: v(food?.sugar) };
   });
 
   const first = rows[0];
@@ -159,13 +160,15 @@ function Field({ label, optional, children }: { label: string; optional?: boolea
   );
 }
 
-type Nutrient = "kcal" | "protein" | "carb" | "fat" | "fiber";
+type Nutrient = "kcal" | "protein" | "carb" | "fat" | "fiber" | "satFat" | "sugar";
 const NUTRIENTS: { name: Nutrient; label: string; unit: string; dot: string; required?: boolean; hint?: string }[] = [
   { name: "kcal", label: "Calories", unit: "kcal", dot: "var(--color-ink)", required: true },
   { name: "fat", label: "Fat", unit: "g", dot: "var(--color-fat)", required: true },
   { name: "carb", label: "Carbs", unit: "g", dot: "var(--color-carb)", required: true },
   { name: "protein", label: "Protein", unit: "g", dot: "var(--color-protein)", required: true },
   { name: "fiber", label: "Fiber", unit: "g", dot: "var(--color-fiber)", hint: "Leave blank if not listed" },
+  { name: "satFat", label: "Saturated fat", unit: "g", dot: "var(--color-fat-deep)", hint: "Leave blank if not listed" },
+  { name: "sugar", label: "Total sugars", unit: "g", dot: "var(--color-carb-deep)", hint: "Leave blank if not listed" },
 ];
 
 function Num({ name, label, unit, value, onChange, required, hint, dot }: {

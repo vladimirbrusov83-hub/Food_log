@@ -23,9 +23,14 @@ dot marks days with food logged); `‹` and `›` jump a week; **Today** comes b
 
 The summary card shows the day's calories inside a ring. The ring is the split
 of those calories between protein (blue), carbs (amber) and fat (coral). It is
-not progress toward anything. Beside it, three lines fill toward your daily
-protein, carb and fat targets. Set them with **Targets**; leave one blank and
-its line just shows grams. There is no calorie target.
+not progress toward anything. Below it, three bars show what the day was made
+of: fat (saturated, omega-3, other), carbs (fast, slow, other, plus sugar) and
+protein (complete, incomplete, other). A **+** means some food didn't say. Your
+daily target is the number beside each bar; set it with **Targets**, or leave it
+blank. There is no calorie target. Tap a food to see its own details.
+
+When you add food, **Recent** starts with your last three days. Tap foods to
+tick them, or **Copy all** to take a whole meal.
 
 Below that, one card per meal: **Breakfast, Lunch, Dinner, Snack**. Tap a
 meal's name to fold or unfold it; folded, it still shows its calories and

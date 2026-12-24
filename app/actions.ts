@@ -29,7 +29,8 @@ async function logPortion(day: string, meal: string, foodId: number, portion: Po
   return db.addEntry(day, meal, {
     foodId: food.id, name: food.name, brand: food.brand, ...portion,
     kcal: food.kcal, protein: food.protein, carb: food.carb,
-    fat: food.fat, fiber: food.fiber,
+    fat: food.fat, fiber: food.fiber, satFat: food.satFat, sugar: food.sugar,
+    omega3Fish: food.omega3Fish, omega3Plant: food.omega3Plant,
   });
 }
 
@@ -50,11 +51,13 @@ export async function logFood(formData: FormData) {
 export async function addMany(formData: FormData) {
   const day = String(formData.get("day"));
   const meal = String(formData.get("meal"));
-  const items = JSON.parse(String(formData.get("items") ?? "[]")) as ({ foodId: number } & Portion)[];
+  const items = JSON.parse(String(formData.get("items") ?? "[]")) as db.PickedItem[];
   if (!day || !meal) return;
   // In order, so they list in the order he ticked them.
   for (const it of items) {
     if (!(it.grams > 0)) continue;
+    // Ticked on a past day: the same snapshot again, quick adds included.
+    if (it.entryId) { await db.copyEntry(Number(it.entryId), day, meal); continue; }
     await logPortion(day, meal, Number(it.foodId), {
       grams: it.grams, servingLabel: it.servingLabel ?? null, servingQty: it.servingQty ?? null,
     });
@@ -130,7 +133,7 @@ export async function saveEntryFavorite(formData: FormData) {
 /** Ticked foods saved together, or a logged meal, under a name he typed. */
 export async function saveFavorite(
   name: string,
-  from: { foods: ({ foodId: number } & Portion)[] } | { mealId: number },
+  from: { foods: db.PickedItem[] } | { mealId: number },
 ) {
   if ("mealId" in from) await db.saveMealFavorite(favName(name, "Favorite meal"), Number(from.mealId));
   else await db.saveFoodsFavorite(favName(name, "Favorite"), from.foods.filter((f) => f.grams > 0));
@@ -183,7 +186,7 @@ export async function quickAdd(formData: FormData) {
   await db.addEntry(day, meal, {
     foodId: null, name: String(formData.get("name") ?? "").trim() || "Quick add", brand: null,
     grams: QUICK_GRAMS, servingLabel: QUICK_LABEL, servingQty: 1,
-    kcal, protein, carb, fat, fiber: null,
+    kcal, protein, carb, fat, fiber: null, satFat: null, sugar: null, omega3Fish: null, omega3Plant: null,
   });
   revalidatePath("/");
   redirect(`/?d=${day}`);
@@ -221,13 +224,13 @@ function readFoodForm(formData: FormData) {
     const v = num(formData.get(k));
     return Number.isFinite(v) && v >= 0 ? (v * 100) / basisGrams : 0;
   };
-  const rawFiber = String(formData.get("fiber") ?? "").trim();
+  // Left blank means "I don't know", which is not the same as zero.
+  const maybe = (k: string) => (String(formData.get(k) ?? "").trim() === "" ? null : per100(k));
   return {
     name: String(formData.get("name") ?? "").trim() || "Unnamed food",
     brand: String(formData.get("brand") ?? "").trim() || null,
     kcal: per100("kcal"), protein: per100("protein"), carb: per100("carb"), fat: per100("fat"),
-    // Left blank means "I don't know", which is not the same as zero.
-    fiber: rawFiber === "" ? null : per100("fiber"),
+    fiber: maybe("fiber"), satFat: maybe("satFat"), sugar: maybe("sugar"),
     servings,
   };
 }
@@ -294,7 +297,7 @@ export async function adoptOffProduct(formData: FormData) {
   const day = String(formData.get("day") ?? "");
   const meal = String(formData.get("meal") ?? "");
   const num = (k: string) => Number(formData.get(k)) || 0;
-  const rawFiber = String(formData.get("fiber") ?? "").trim();
+  const maybe = (k: string) => (String(formData.get(k) ?? "").trim() === "" ? null : Number(formData.get(k)));
   let servingGrams = Number(formData.get("servingGrams"));
   let servingLabel = String(formData.get("servingLabel") ?? "").trim();
   // Search results carry no serving size; the product itself does. One call, once.
@@ -309,7 +312,7 @@ export async function adoptOffProduct(formData: FormData) {
     brand: String(formData.get("brand") ?? "").trim() || null,
     barcode: barcode || null,
     kcal: num("kcal"), protein: num("protein"), carb: num("carb"), fat: num("fat"),
-    fiber: rawFiber === "" ? null : Number(rawFiber),
+    fiber: maybe("fiber"), satFat: maybe("satFat"), sugar: maybe("sugar"),
     source: "off",
     servings: Number.isFinite(servingGrams) && servingGrams > 0
       ? [{ label: servingLabel || "1 serving", grams: servingGrams }]

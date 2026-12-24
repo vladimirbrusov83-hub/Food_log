@@ -139,6 +139,19 @@ export function speedOf(name: string, per100g: Macros): Speed | null {
   return null;
 }
 
+/** Grams of carbs from fast foods, slow foods, and "other": foods with no speed tag. They add up to the total. */
+export function carbSplit(entries: (Macros & { name: string; grams: number })[]): { fast: number; slow: number; other: number } {
+  let fast = 0, slow = 0, other = 0;
+  for (const e of entries) {
+    const c = forGrams(e, e.grams).carb;
+    const s = speedOf(e.name, e);
+    if (s === "fast-sugar" || s === "fast-carbs") fast += c;
+    else if (s === "slow-carbs") slow += c;
+    else other += c;
+  }
+  return { fast, slow, other };
+}
+
 /**
  * One or two short lines for the meal card. Only when the grouped foods add up
  * to an amount that matters — a teaspoon of honey in tea says nothing.

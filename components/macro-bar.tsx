@@ -56,69 +56,111 @@ export function MacroDonut(
   );
 }
 
+type Part = { label: string; grams: number; color: string; plus?: boolean };
+
 /**
- * Protein, carbs and fat as lines that fill toward his daily targets. A macro
- * with no target shows its grams over an empty track. Past the target the line
- * stays full and the number says by how much.
+ * One macro cut into its parts (2026-12-23, his pick over lines that fill
+ * toward the target). The bar is the mix, always full width; the target is the
+ * number beside it. "Other" is whatever is left, including what isn't known.
  */
-export function MacroTargets(
-  { total, targets, day, protein }:
-  { total: MacroTotal; targets: Targets; day: string; protein?: { complete: number; incomplete: number; other: number } },
-) {
+function SplitBar({ name, total, target, parts, children }:
+  { name: string; total: number; target: number | null; parts: Part[]; children?: React.ReactNode }) {
+  const sum = parts.reduce((n, p) => n + p.grams, 0);
   return (
-    <div className="space-y-3">
-      {MACROS.map((m) => {
-        const value = total[m.key];
-        const target = targets[m.key];
-        const pct = target ? Math.min(1, value / target) : 0;
-        return (
-          <div key={m.key}>
-            <div className="mb-1.5 flex items-baseline justify-between text-[0.8125rem]">
-              <span className="flex items-center gap-2 font-medium">
-                <span className="h-2 w-2 rounded-full" style={{ background: m.color }} />
-                {m.label}
-              </span>
-              <span className="tnum text-ink-dim">
-                <span className="font-semibold text-ink">{g(value)}</span>
-                {target ? ` / ${g(target)} g` : " g"}
-              </span>
-            </div>
-            <div className="h-2 overflow-hidden rounded-full bg-sunken">
-              {pct > 0 && (
-                <div className="fill-in h-full rounded-full" style={{ width: `${pct * 100}%`, background: m.color }} />
-              )}
-            </div>
-            {m.key === "protein" && protein && protein.complete + protein.incomplete + protein.other >= 1 && (
-              // Each part stays whole: one line where it fits, wrapping on a narrow phone.
-              // Other = foods it can't sort; the three add up to the protein total.
-              <div className="tnum mt-1 flex flex-wrap gap-x-3 text-xs text-ink-faint">
-                <span className="whitespace-nowrap">Complete <span className="font-medium text-ink-dim">{Math.round(protein.complete)} g</span></span>
-                <span className="whitespace-nowrap">Incomplete <span className="font-medium text-ink-dim">{Math.round(protein.incomplete)} g</span></span>
-                {Math.round(protein.other) >= 1 && (
-                  <span className="whitespace-nowrap">Other <span className="font-medium text-ink-dim">{Math.round(protein.other)} g</span></span>
-                )}
-              </div>
-            )}
-          </div>
-        );
-      })}
-      <div className="flex items-center justify-between pt-0.5 text-[0.8125rem]">
-        <span className="tnum flex items-center gap-2 text-ink-dim">
-          <span className="h-2 w-2 rounded-full bg-fiber" />
-          Fiber <span className="font-semibold text-ink">{fiberLabel(total.fiber, total.fiberComplete)}</span>
+    <div>
+      <div className="mb-1.5 flex items-baseline justify-between text-sm">
+        <span className="font-semibold">{name}</span>
+        <span className="tnum text-ink-dim">
+          <span className="font-semibold text-ink">{g(total)}</span>{target ? ` / ${g(target)} g` : " g"}
         </span>
-        <Link href={`/targets?d=${day}`}
-              className="press -my-2 -mr-2 flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-2 font-medium text-accent-ink">
-          <Icon name="target" className="h-4 w-4" />
-          Targets
-        </Link>
       </div>
+      <div className="flex h-3.5 gap-0.5 overflow-hidden rounded-md bg-sunken">
+        {sum > 0 && parts.filter((p) => p.grams > 0).map((p) => (
+          <div key={p.label} className="fill-in h-full" style={{ width: `${(p.grams / sum) * 100}%`, background: p.color }} />
+        ))}
+      </div>
+      {sum > 0 && (
+        <div className="tnum mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[0.8125rem] text-ink-dim">
+          {parts.filter((p) => p.grams >= 0.05 || p.plus).map((p) => (
+            <span key={p.label} className="flex items-center gap-1.5 whitespace-nowrap">
+              <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
+              {p.label} <span className="font-semibold text-ink">{part(p.grams)}{p.plus ? "+" : ""} g</span>
+            </span>
+          ))}
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}
+
+/** Whole grams, but one decimal under 10: 3.1 g of omega-3 is not 3. */
+const part = (n: number) => (n < 9.95 ? g(n) : Math.round(n).toString());
+
+/** What the day's fat, carbs and protein were made of. */
+export function MacroSplits({ total, targets, carbs, protein }: {
+  total: MacroTotal; targets: Targets;
+  carbs: { fast: number; slow: number; other: number };
+  protein: { complete: number; incomplete: number; other: number };
+}) {
+  const omega = total.omega3Fish + total.omega3Plant;
+  return (
+    <div className="mt-4 space-y-4">
+      <SplitBar name="Fat" total={total.fat} target={targets.fat} parts={[
+        { label: "Saturated", grams: total.satFat, color: "var(--color-fat-deep)", plus: !total.satFatComplete },
+        { label: "Omega-3", grams: omega, color: "var(--color-omega)", plus: !total.omega3Complete },
+        { label: "Other", grams: Math.max(0, total.fat - total.satFat - omega), color: "var(--color-fat-soft)" },
+      ]} />
+      <SplitBar name="Carbs" total={total.carb} target={targets.carb} parts={[
+        { label: "Fast", grams: carbs.fast, color: "var(--color-carb-deep)" },
+        { label: "Slow", grams: carbs.slow, color: "var(--color-carb-mid)" },
+        { label: "Other", grams: carbs.other, color: "var(--color-carb-soft)" },
+      ]}>
+        {total.carb >= 1 && (
+          <p className="tnum mt-0.5 text-[0.8125rem] text-ink-dim">
+            Sugar in all of it: {part(total.sugar)}{total.sugarComplete ? "" : "+"} g
+          </p>
+        )}
+      </SplitBar>
+      <SplitBar name="Protein" total={total.protein} target={targets.protein} parts={[
+        { label: "Complete", grams: protein.complete, color: "var(--color-protein-deep)" },
+        { label: "Incomplete", grams: protein.incomplete, color: "var(--color-protein-mid)" },
+        { label: "Other", grams: protein.other, color: "var(--color-protein-soft)" },
+      ]} />
+    </div>
+  );
+}
+
+/** Where a meal's calories came from, as one thin line. */
+export function MacroLine({ m }: { m: Pick<Macros, "fat" | "carb" | "protein"> }) {
+  return (
+    <span aria-hidden className="mt-1.5 mb-1 flex h-1.5 max-w-60 gap-0.5 overflow-hidden rounded-full">
+      {MACROS.filter((x) => m[x.key] > 0).map((x) => (
+        <span key={x.key} style={{ flexGrow: m[x.key] * x.kcalPerG, background: x.color }} />
+      ))}
+    </span>
+  );
+}
+
+/** Fiber and the way into the targets, beside the day's ring. */
+export function FiberAndTargets({ total, day }: { total: MacroTotal; day: string }) {
+  return (
+    <div className="flex items-center justify-between text-[0.8125rem]">
+      <span className="tnum flex items-center gap-2 text-ink-dim">
+        <span className="h-2 w-2 rounded-full bg-fiber" />
+        Fiber <span className="font-semibold text-ink">{fiberLabel(total.fiber, total.fiberComplete)}</span>
+      </span>
+      <Link href={`/targets?d=${day}`}
+            className="press -my-2 -mr-2 flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-2 font-medium text-accent-ink">
+        <Icon name="target" className="h-4 w-4" />
+        Targets
+      </Link>
     </div>
   );
 }
 
 /** "Fat 8  Carb 30  Protein 24", with the names in their colours. For rows and cards. */
-export function MacroInline({ m, className = "" }: { m: Macros; className?: string }) {
+export function MacroInline({ m, className = "" }: { m: Pick<Macros, "fat" | "carb" | "protein">; className?: string }) {
   return (
     <span className={`tnum inline-flex flex-wrap gap-x-2.5 text-[0.8125rem] ${className}`}>
       {MACROS.map((x) => (

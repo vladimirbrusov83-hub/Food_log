@@ -13,7 +13,7 @@ import { createReadStream, writeFileSync } from "node:fs";
 import { createGunzip } from "node:zlib";
 import { createInterface } from "node:readline";
 
-const UA = "FoodLog/1.0 (personal food tracker; vladimirbrusov83@gmail.com)";
+const UA = "FoodLog/1.0 (personal food tracker; personal use)";
 
 /** Store → its own brands, as OFF brand tags, and how many of the most-scanned to take. */
 const STORES = {
@@ -62,6 +62,17 @@ function packGrams(q) {
   return m ? parseFloat(m[1].replace(",", ".")) : null;
 }
 
+/**
+ * A part can't be bigger than its whole; then it's a typo, so null. With a
+ * serving given (saturated fat): 0 g in a serving with over 7 g of fat is a
+ * blank typed as zero — every real fat is at least ~7% saturated.
+ */
+function partOf(v, whole, serving) {
+  if (v === null || v < 0 || v > whole + 0.1) return null;
+  if (v === 0 && serving && (whole * serving) / 100 > 7) return null;
+  return Math.round(v * 100) / 100;
+}
+
 function toFood(p, store, brandFallback) {
   const n = p.nutriments ?? {};
   let kcal = num(n["energy-kcal_100g"]);
@@ -94,7 +105,9 @@ function toFood(p, store, brandFallback) {
   return {
     barcode: String(p.code), store, brand, name,
     kcal: Math.round(kcal), protein: r1(protein), carb: r1(carb), fat: r1(fat),
-    fiber: fiber === null ? null : r1(fiber), servings,
+    fiber: fiber === null ? null : r1(fiber),
+    satFat: partOf(num(n["saturated-fat_100g"]), fat, servings[0]?.grams), sugar: partOf(num(n.sugars_100g), carb),
+    servings,
   };
 }
 
@@ -150,6 +163,7 @@ for (const [tag, list] of byBrand) {
         "energy-kcal_100g": num(get("energy-kcal_100g")), energy_100g: num(get("energy_100g")),
         proteins_100g: num(get("proteins_100g")), carbohydrates_100g: num(get("carbohydrates_100g")),
         fat_100g: num(get("fat_100g")), fiber_100g: num(get("fiber_100g")),
+        "saturated-fat_100g": num(get("saturated-fat_100g")), sugars_100g: num(get("sugars_100g")),
       },
     };
     const food = toFood(p, store, fallback);

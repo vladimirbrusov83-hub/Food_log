@@ -8,12 +8,15 @@ import type { Macros } from "./types";
 /** What `grams` of a food is worth. Fiber stays null if the food's fiber is. */
 export function forGrams(per100g: Macros, grams: number): Macros {
   const f = grams / 100;
+  const part = (v: number | null) => (v === null ? null : v * f);
   return {
     kcal: per100g.kcal * f,
     protein: per100g.protein * f,
     carb: per100g.carb * f,
     fat: per100g.fat * f,
-    fiber: per100g.fiber === null ? null : per100g.fiber * f,
+    fiber: part(per100g.fiber),
+    satFat: part(per100g.satFat), sugar: part(per100g.sugar),
+    omega3Fish: part(per100g.omega3Fish), omega3Plant: part(per100g.omega3Plant),
   };
 }
 
@@ -22,10 +25,23 @@ export function forGrams(per100g: Macros, grams: number): Macros {
  * a floor, not a value, so the sum is reported alongside `fiberComplete`.
  * Do not "fix" the nulls to zero — that quietly invents fiber nobody ate.
  */
-export type MacroTotal = Omit<Macros, "fiber"> & { fiber: number; fiberComplete: boolean };
+export type MacroTotal = Omit<Macros, "fiber" | Quality> & Record<"fiber" | Quality, number> & {
+  fiberComplete: boolean; satFatComplete: boolean; sugarComplete: boolean; omega3Complete: boolean;
+};
+type Quality = "satFat" | "sugar" | "omega3Fish" | "omega3Plant";
 
+/**
+ * Saturated fat and omega-3 can't be more than the food's fat, nor sugar more
+ * than its carbs. So an unknown only makes the total a "+" when the foods that
+ * don't say bring at least a gram of fat (or carbs) between them: spinach with
+ * no saturated fat listed doesn't spoil the day.
+ */
 export function sumMacros(parts: Macros[]): MacroTotal {
-  const total = { kcal: 0, protein: 0, carb: 0, fat: 0, fiber: 0, fiberComplete: true };
+  const total = {
+    kcal: 0, protein: 0, carb: 0, fat: 0, fiber: 0, fiberComplete: true,
+    satFat: 0, sugar: 0, omega3Fish: 0, omega3Plant: 0,
+  };
+  let noSat = 0, noSugar = 0, noOmega = 0;
   for (const p of parts) {
     total.kcal += p.kcal;
     total.protein += p.protein;
@@ -33,8 +49,12 @@ export function sumMacros(parts: Macros[]): MacroTotal {
     total.fat += p.fat;
     if (p.fiber === null) total.fiberComplete = false;
     else total.fiber += p.fiber;
+    if (p.satFat === null) noSat += p.fat;
+    if (p.sugar === null) noSugar += p.carb;
+    if (p.omega3Fish === null || p.omega3Plant === null) noOmega += p.fat;
+    for (const k of ["satFat", "sugar", "omega3Fish", "omega3Plant"] as const) total[k] += p[k] ?? 0;
   }
-  return total;
+  return { ...total, satFatComplete: noSat < 1, sugarComplete: noSugar < 1, omega3Complete: noOmega < 1 };
 }
 
 export const kcal = (n: number) => Math.round(n);

@@ -67,7 +67,7 @@ export default async function HistoryPage() {
                         <span key={x.key} style={{ width: `${(energy[i] / sum) * 100}%`, background: x.color }} />
                       ))}
                     </span>
-                    <MacroInline m={{ ...d, fiber: null }} className="mt-1.5" />
+                    <MacroInline m={d} className="mt-1.5" />
                   </Link>
                 </li>
               );

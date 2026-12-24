@@ -5,6 +5,12 @@ export type Macros = {
   carb: number;
   fat: number;
   fiber: number | null;
+  /** What the fat and carbs are made of. Same rule as fiber: null = not known. */
+  satFat: number | null;
+  sugar: number | null;
+  /** Omega-3 from fish (EPA + DHA) and from plants (ALA). Labels never list it. */
+  omega3Fish: number | null;
+  omega3Plant: number | null;
 };
 
 export type Food = Macros & {

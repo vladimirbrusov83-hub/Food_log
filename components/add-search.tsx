@@ -6,9 +6,9 @@ import { addFavorite, addMany, adoptOffProduct, copyMeal, removeFavorite, saveFa
 import { forGrams, g, kcal, sumMacros } from "@/lib/macros";
 import { dayLabel, toDayString } from "@/lib/day";
 import { portionText } from "@/lib/servings";
-import { type Food, type Meal, type Portion, type RecentFood } from "@/lib/types";
+import { type Entry, type Food, type Meal, type Portion, type RecentFood } from "@/lib/types";
 import type { OffProduct } from "@/lib/off";
-import type { Favorite, PastMeal } from "@/lib/db";
+import type { Favorite, PastMeal, PickedItem } from "@/lib/db";
 import { MacroInline } from "./macro-bar";
 import { Icon, LinkButton, List, SectionLabel } from "./ui";
 
@@ -29,7 +29,18 @@ import { Icon, LinkButton, List, SectionLabel } from "./ui";
  */
 
 /** A ticked food and the portion it will go in at. */
-type Ticked = { food: Food; portion: Portion };
+type Ticked = {
+  /** "f12" for a library food, "e340" for one food logged on a past day. */
+  key: string; name: string; kcal: number; item: PickedItem;
+};
+const foodTick = (food: Food, portion: Portion): Ticked => ({
+  key: `f${food.id}`, name: food.name, kcal: forGrams(food, portion.grams).kcal, item: { foodId: food.id, ...portion },
+});
+/** A past day's food goes in as it was logged, quick adds included. */
+const entryTick = (e: Entry): Ticked => ({
+  key: `e${e.id}`, name: e.name, kcal: forGrams(e, e.grams).kcal,
+  item: { foodId: e.foodId, entryId: e.id, grams: e.grams, servingLabel: e.servingLabel, servingQty: e.servingQty },
+});
 export function AddSearch(
   { day, meal, recent, mine, logged, past, favorites, initialTab }:
   { day: string; meal: string; recent: RecentFood[]; mine: Food[]; logged: Meal[]; past: PastMeal[];
@@ -39,11 +50,12 @@ export function AddSearch(
   const [tab, setTab] = useState<string>(
     initialTab ?? (favorites.length ? "fav" : recent.length || !mine.length ? "recent" : "mine"));
   const [picked, setPicked] = useState<Ticked[]>([]);
-  const isPicked = (id: number) => picked.some((p) => p.food.id === id);
-  const toggle = (food: Food, portion: Portion) =>
-    setPicked((list) => list.some((p) => p.food.id === food.id)
-      ? list.filter((p) => p.food.id !== food.id)
-      : [...list, { food, portion }]);
+  const isPicked = (id: number) => picked.some((p) => p.key === `f${id}`);
+  const toggleTick = (t: Ticked) =>
+    setPicked((list) => list.some((p) => p.key === t.key) ? list.filter((p) => p.key !== t.key) : [...list, t]);
+  const toggle = (food: Food, portion: Portion) => toggleTick(foodTick(food, portion));
+  // The last three days with food in them, for the top of Recent.
+  const lastDays = [...new Set(past.map((p) => p.day))].filter((d) => d < day).slice(0, 3);
   // "Today" unless the day being filled is another one. Read after mount: the
   // server does not know the phone's date.
   const [dayName, setDayName] = useState("Today");
@@ -148,10 +160,21 @@ export function AddSearch(
           <List>{past.map((pm) => <PastMealRow key={pm.id} past={pm} day={day} meal={meal} today={today} />)}</List>
         )
       ) : tab === "recent" ? (
-        recent.length === 0 ? (
+        recent.length === 0 && lastDays.length === 0 ? (
           <Hint>Foods you log show up here, with the amount you had last time. One tap on + logs it again.</Hint>
         ) : (
-          <List>{recent.map((f) => <RecentRow key={f.id} food={f} href={href(f.id)} picked={isPicked(f.id)} onPick={toggle} />)}</List>
+          <div className="space-y-5">
+            {lastDays.map((d) => (
+              <RecentDay key={d} title={today ? dayLabel(d, today) : d} meals={past.filter((p) => p.day === d)}
+                         day={day} meal={meal} picked={picked} onPick={toggleTick} />
+            ))}
+            {recent.length > 0 && (
+              <section>
+                <SectionLabel>Most used</SectionLabel>
+                <List>{recent.map((f) => <RecentRow key={f.id} food={f} href={href(f.id)} picked={isPicked(f.id)} onPick={toggle} />)}</List>
+              </section>
+            )}
+          </div>
         )
       ) : mine.length === 0 ? (
         <Hint>Foods you create or scan land here.</Hint>
@@ -168,14 +191,14 @@ export function AddSearch(
 /** The footer for ticked foods: one tap logs them all. */
 function AddPicked({ day, meal, picked, onClear, onSaved }:
   { day: string; meal: string; picked: Ticked[]; onClear: () => void; onSaved: () => void }) {
-  const total = picked.reduce((n, p) => n + forGrams(p.food, p.portion.grams).kcal, 0);
-  const items = picked.map((p) => ({ foodId: p.food.id, ...p.portion }));
+  const total = picked.reduce((n, p) => n + p.kcal, 0);
+  const items = picked.map((p) => p.item);
   const [naming, setNaming] = useState(false);
   return (<>
     {naming && (
       <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6.5rem)] z-40 px-4">
         <div className="mx-auto max-w-md rounded-2xl bg-surface p-3 shadow-float">
-          <NameFavorite initial={defaultName(picked.map((p) => p.food.name))}
+          <NameFavorite initial={defaultName(picked.map((p) => p.name))}
                         onCancel={() => setNaming(false)}
                         onSave={async (name) => { await saveFavorite(name, { foods: items }); setNaming(false); onSaved(); }} />
         </div>
@@ -206,16 +229,22 @@ function AddPicked({ day, meal, picked, onClear, onSaved }:
   </>);
 }
 
+function TickMark({ on }: { on: boolean }) {
+  return (
+    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+      on ? "border-accent bg-accent text-white" : "border-line text-transparent"
+      }`}>
+      <Icon name="check" className="h-4 w-4" strokeWidth={3} />
+    </span>
+  );
+}
+
 /** The round tick on a row. */
 function Tick({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on} aria-label={`${on ? "Untick" : "Tick"} ${label}`}
             className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
-      <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 transition-colors ${
-        on ? "border-accent bg-accent text-white" : "border-line text-transparent"
-      }`}>
-        <Icon name="check" className="h-4 w-4" strokeWidth={3} />
-      </span>
+      <TickMark on={on} />
     </button>
   );
 }
@@ -486,6 +515,60 @@ function RecentRow({ food, href, picked, onPick }:
   );
 }
 
+/**
+ * One of the last few days, meal by meal. Tap foods to tick them (the footer
+ * adds them all), or Copy a whole meal. Everything goes in at the amount he had
+ * that day; tapping the row ticks too, because copying is what this list is for.
+ */
+function RecentDay({ title, meals, day, meal, picked, onPick }: {
+  title: string; meals: PastMeal[]; day: string; meal: string; picked: Ticked[]; onPick: (t: Ticked) => void;
+}) {
+  const ordered = [...meals].sort((a, b) => a.sortIndex - b.sortIndex || a.id - b.id);
+  return (
+    <section>
+      <SectionLabel>{title}</SectionLabel>
+      <div className="overflow-hidden rounded-3xl bg-surface shadow-card">
+        {ordered.map((m) => (
+          <div key={m.id} className="border-t border-line first:border-0">
+            <form action={copyMeal} className="flex items-center justify-between gap-2 pl-5 pr-2 pt-2">
+              <input type="hidden" name="day" value={day} />
+              <input type="hidden" name="meal" value={meal} />
+              <input type="hidden" name="fromMealId" value={m.id} />
+              <span className="text-[0.8125rem] font-semibold text-ink-dim">
+                {m.name} <span className="tnum font-medium text-ink-faint">· {kcal(sumMacros(m.entries.map((e) => forGrams(e, e.grams))).kcal)} kcal</span>
+              </span>
+              {m.entries.length > 1 && (
+                <button type="submit" aria-label={`Copy all of ${title} ${m.name} into ${meal}`}
+                        className="press min-h-11 shrink-0 rounded-full px-3 text-sm font-semibold text-accent-ink">
+                  Copy all
+                </button>
+              )}
+            </form>
+            <ul className="pb-1.5">
+              {m.entries.map((e) => {
+                const t = entryTick(e);
+                const on = picked.some((p) => p.key === t.key);
+                return (
+                  <li key={e.id}>
+                    <button type="button" aria-pressed={on} onClick={() => onPick(t)}
+                            className="flex min-h-14 w-full items-center gap-3 py-1.5 pl-5 pr-4 text-left active:bg-sunken">
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[0.9375rem] font-medium">{e.name}</span>
+                        <span className="tnum block truncate text-[0.8125rem] text-ink-dim">{portionText(e)} · {kcal(t.kcal)} kcal</span>
+                      </span>
+                      <TickMark on={on} />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** An OFF hit is not in the database yet, so picking it posts it in first. */
 function OffRow({ product, day, meal }: { product: OffProduct; day: string; meal: string }) {
   return (
@@ -500,6 +583,8 @@ function OffRow({ product, day, meal }: { product: OffProduct; day: string; meal
       <input type="hidden" name="carb" value={product.carb} />
       <input type="hidden" name="fat" value={product.fat} />
       <input type="hidden" name="fiber" value={product.fiber ?? ""} />
+      <input type="hidden" name="satFat" value={product.satFat ?? ""} />
+      <input type="hidden" name="sugar" value={product.sugar ?? ""} />
       <input type="hidden" name="servingGrams" value={product.servingGrams ?? ""} />
       <input type="hidden" name="servingLabel" value={product.servingLabel} />
       <button type="submit" className="press flex w-full min-h-16 items-center gap-3 px-5 py-2.5 text-left active:bg-sunken">

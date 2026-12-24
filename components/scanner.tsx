@@ -90,6 +90,8 @@ export function Scanner({ day, meal }: { day: string; meal: string }) {
       fd.set("kcal", String(p.kcal)); fd.set("protein", String(p.protein));
       fd.set("carb", String(p.carb)); fd.set("fat", String(p.fat)); fd.set("servingLabel", p.servingLabel);
       fd.set("fiber", p.fiber === null ? "" : String(p.fiber));
+      fd.set("satFat", p.satFat === null ? "" : String(p.satFat));
+      fd.set("sugar", p.sugar === null ? "" : String(p.sugar));
       fd.set("servingGrams", p.servingGrams === null ? "" : String(p.servingGrams));
       await adoptOffProduct(fd);
       return;
@@ -260,6 +262,7 @@ function SuspectProduct(
   const food: Food = {
     id: 0, name: p.name, brand: p.brand, barcode: p.barcode,
     kcal: p.kcal, protein: p.protein, carb: p.carb, fat: p.fat, fiber: p.fiber,
+    satFat: p.satFat, sugar: p.sugar, omega3Fish: null, omega3Plant: null,
     source: "off", store: null,
     servings: p.servingGrams ? [{ id: 0, label: p.servingLabel, grams: p.servingGrams }] : [],
   };
