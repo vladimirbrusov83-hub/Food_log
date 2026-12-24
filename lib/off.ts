@@ -85,6 +85,10 @@ export function parseServingGrams(text: string | undefined): number | null {
 /** Saturated fat can't be more than the fat, nor sugar more than the carbs: then it's a typo, so unknown. */
 const partOf = (v: number | null, whole: number) => (v !== null && v >= 0 && v <= whole + 0.1 ? v : null);
 
+/** 0 g saturated in a serving with over 7 g of fat is a blank typed as zero (same rule as the store build). */
+const realSat = (v: number | null, fat: number, serving: number | null) =>
+  v === 0 && serving && (fat * serving) / 100 > 7 ? null : v;
+
 function toProduct(barcode: string, p: Record<string, unknown>): OffProduct | null {
   const n = (p.nutriments ?? {}) as Nutriments;
 
@@ -104,6 +108,7 @@ function toProduct(barcode: string, p: Record<string, unknown>): OffProduct | nu
   const name = text(p.product_name) || text(p.generic_name);
   if (!name) return null;
 
+  const servingGrams = sensibleServing(num(p.serving_quantity) ?? parseServingGrams(p.serving_size as string | undefined));
   return {
     barcode,
     name,
@@ -113,9 +118,9 @@ function toProduct(barcode: string, p: Record<string, unknown>): OffProduct | nu
     kcal: Math.round(kcal),
     protein, carb, fat,
     fiber: num(n["fiber_100g"]),   // null, not 0, when OFF doesn't know
-    satFat: partOf(num(n["saturated-fat_100g"]), fat),
+    satFat: realSat(partOf(num(n["saturated-fat_100g"]), fat), fat, servingGrams),
     sugar: partOf(num(n["sugars_100g"]), carb),
-    servingGrams: sensibleServing(num(p.serving_quantity) ?? parseServingGrams(p.serving_size as string | undefined)),
+    servingGrams,
     servingLabel: parseServingLabel(p.serving_size as string | undefined),
     problem: checkNumbers({ kcal, protein, carb, fat, fiber: num(n["fiber_100g"]) }),
   };

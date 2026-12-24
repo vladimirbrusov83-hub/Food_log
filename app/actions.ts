@@ -300,10 +300,13 @@ export async function adoptOffProduct(formData: FormData) {
   const maybe = (k: string) => (String(formData.get(k) ?? "").trim() === "" ? null : Number(formData.get(k)));
   let servingGrams = Number(formData.get("servingGrams"));
   let servingLabel = String(formData.get("servingLabel") ?? "").trim();
+  let satFat = maybe("satFat"), sugar = maybe("sugar");
   // Search results carry no serving size; the product itself does. One call, once.
   if (barcode && !(servingGrams > 0)) {
     const full = await lookupBarcode(barcode);
     if (full?.servingGrams) { servingGrams = full.servingGrams; servingLabel = full.servingLabel; }
+    satFat ??= full?.satFat ?? null;
+    sugar ??= full?.sugar ?? null;
   }
 
   const existing = barcode ? await db.getFoodByBarcode(barcode) : null;
@@ -312,7 +315,7 @@ export async function adoptOffProduct(formData: FormData) {
     brand: String(formData.get("brand") ?? "").trim() || null,
     barcode: barcode || null,
     kcal: num("kcal"), protein: num("protein"), carb: num("carb"), fat: num("fat"),
-    fiber: maybe("fiber"), satFat: maybe("satFat"), sugar: maybe("sugar"),
+    fiber: maybe("fiber"), satFat, sugar,
     source: "off",
     servings: Number.isFinite(servingGrams) && servingGrams > 0
       ? [{ label: servingLabel || "1 serving", grams: servingGrams }]
